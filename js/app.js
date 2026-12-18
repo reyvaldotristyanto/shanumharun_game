@@ -398,6 +398,7 @@ function layarBeranda() {
   const p = profil();
   const d = dataAnak();
   const pt = partnerAnak();
+  if (!pt) return layarPilihPartner(); // partner lama sudah tidak ada di pengaturan
   const tahap = tahapPartner(d.bintang);
   const batas = S.cfg.bintangTahap;
   const berikut = batas[tahap + 1];
@@ -423,6 +424,7 @@ function layarBeranda() {
       <div class="bar"><div style="width:${Math.max(4, persen)}%"></div></div>
       <p class="teks-prog">${esc(teks)}</p>
     </section>
+    ${daftarJurusHTML(pt, tahap)}
     <section class="menu-utama">
       <button class="tombol-besar hijau" data-aksi="belajar">📚 Belajar</button>
       <button class="tombol-besar kuning" data-aksi="album">🃏 Album Hewan <small>${d.kartu.length}/${semuaKoleksi().length}</small></button>
@@ -454,6 +456,34 @@ function layarBeranda() {
     Bunyi.klik();
     layarAlbum();
   });
+  on(".jurus-buka", (e, el) => {
+    const j = pt.jurus[+el.dataset.j];
+    const partner = $(".partner-besar");
+    partner.classList.remove("loncat");
+    void partner.offsetWidth;
+    partner.classList.add("loncat");
+    Bunyi.hadiah();
+    Suara.ucap(`${j.nama}! ${j.fakta}`);
+  });
+  on(".jurus-kunci", (e, el) => {
+    Suara.ucap(
+      `Jurus ini terbuka di tahap ${el.dataset.tahap}. Ayo kumpulkan bintang!`,
+    );
+  });
+}
+
+/* Daftar jurus partner: terbuka sesuai tahap, setiap jurus membawa satu fakta sains. */
+function daftarJurusHTML(pt, tahap) {
+  const jurus = pt.jurus || [];
+  if (!jurus.length) return "";
+  const isi = jurus
+    .map((j, i) =>
+      j.tahap <= tahap
+        ? `<button class="jurus-buka" data-j="${i}" style="--warna:${pt.warna}"><span class="petir-jurus">⚡</span><span><b>${esc(j.nama)}</b><small>${esc(j.fakta)}</small></span></button>`
+        : `<button class="jurus-kunci" data-tahap="${j.tahap}"><span class="petir-jurus">🔒</span><span><b>Jurus rahasia</b><small>Terbuka di tahap ${j.tahap}</small></span></button>`,
+    )
+    .join("");
+  return `<section class="daftar-jurus"><h3>Jurus ${esc(pt.nama[Math.max(1, tahap)])}</h3>${isi}</section>`;
 }
 
 /* ---------- Layar: pilih mata pelajaran ---------- */
@@ -875,6 +905,7 @@ async function layarHasil() {
       <div class="bintang-hasil">+${r.bintang} ⭐</div>
       <div class="partner-hasil" id="partnerHasil">${gambarPartner(pt, tahapLama)}</div>
       <div class="nama-partner" id="namaPartner">${esc(pt.nama[tahapLama])}</div>
+      <div class="jurus-baru" id="jurusBaru" hidden></div>
       <div id="wadahKartu">${kartu ? kartuHewanHTML(kartu) : '<p class="petunjuk-teks">Album hewanmu sudah lengkap! Hebat!</p>'}</div>
       <div class="menu-hasil">
         ${
@@ -934,6 +965,15 @@ async function layarHasil() {
         : `Wah! ${pt.nama[tahapLama]} tumbuh menjadi ${pt.nama[tahapBaru]}!`,
     );
     if (S.ronde !== r) return;
+    const baru = (pt.jurus || []).find((j) => j.tahap === tahapBaru);
+    const kotakJurus = $("#jurusBaru");
+    if (baru && kotakJurus) {
+      kotakJurus.hidden = false;
+      kotakJurus.innerHTML = `<span>⚡ Jurus baru</span><b>${esc(baru.nama)}</b><small>${esc(baru.fakta)}</small>`;
+      Bunyi.hadiah();
+      await Suara.ucap(`Jurus baru! ${baru.nama}! ${baru.fakta}`);
+      if (S.ronde !== r) return;
+    }
   }
   if (kartu) {
     await tunda(300);

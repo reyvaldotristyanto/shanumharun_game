@@ -1,48 +1,111 @@
 {
   "monster": [
     {
-      "id": "embun",
-      "elemen": "Air",
-      "warna": "#2477D6",
-      "sifat": "Tenang dan setia kawan",
-      "diAplikasi": true,
-      "nama": ["Telur Biru", "Embun", "Tirta", "Samudra"],
+      "id": "api",
+      "elemen": "Api",
+      "warna": "#E5533D",
+      "sifat": "Berani dan bersemangat",
+      "nama": [
+        "Telur Magma",
+        "Pijar",
+        "Dino Bara",
+        "Naga Surya"
+      ],
+      "gambar": [
+        "img/monster/api-0.webp",
+        "img/monster/api-1.webp",
+        "img/monster/api-2.webp",
+        "img/monster/api-3.webp"
+      ],
       "deskripsi": [
-        "Telur bermotif ombak yang terasa sejuk saat dipegang.",
-        "Bayi tetes air yang suka bermain di genangan.",
-        "Perenang cepat dengan sirip lebar dan ekor kuat.",
-        "Ksatria lautan berzirah yang melindungi semua makhluk air."
+        "Telur batu magma yang terasa hangat dan berasap.",
+        "Dinosaurus kecil berhelm baja yang suka berlari.",
+        "Dinosaurus api bertenaga mesin yang menyemburkan api.",
+        "Ksatria naga berzirah merah dengan pedang api."
       ],
       "jurus": [
         {
           "tahap": 1,
-          "nama": "Tembakan Embun",
-          "fakta": "Embun terbentuk saat uap air di udara mendingin pada pagi hari."
+          "nama": "Percikan Pijar",
+          "fakta": "Api butuh oksigen dari udara supaya tetap menyala."
         },
         {
           "tahap": 2,
-          "nama": "Pusaran Siklus Air",
-          "fakta": "Air laut menguap, menjadi awan, lalu turun lagi sebagai hujan."
+          "nama": "Semburan Bara",
+          "fakta": "Api butuh tiga hal: bahan bakar, oksigen, dan panas."
+        },
+        {
+          "tahap": 3,
+          "nama": "Pedang Surya",
+          "fakta": "Matahari adalah bola gas raksasa yang memberi panas dan cahaya untuk Bumi."
+        }
+      ],
+      "diAplikasi": true
+    },
+    {
+      "id": "air",
+      "elemen": "Air",
+      "warna": "#3F8EDB",
+      "sifat": "Ramah dan setia kawan",
+      "nama": [
+        "Telur Selam",
+        "Selam",
+        "Hiu Baja",
+        "Naga Samudra"
+      ],
+      "gambar": [
+        "img/monster/air-0.webp",
+        "img/monster/air-1.webp",
+        "img/monster/air-2.webp",
+        "img/monster/air-3.webp"
+      ],
+      "deskripsi": [
+        "Telur kapal selam berlapis baja.",
+        "Anjing laut penyelam yang selalu memakai helm selam.",
+        "Hiu robot yang melesat cepat di dalam laut.",
+        "Naga laut berzirah dengan trisula es."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Gelembung Selam",
+          "fakta": "Penyelam memakai tabung udara karena manusia tidak bisa bernapas di dalam air."
+        },
+        {
+          "tahap": 2,
+          "nama": "Sirip Hiu",
+          "fakta": "Hiu sudah hidup di Bumi sejak sebelum zaman dinosaurus."
         },
         {
           "tahap": 3,
           "nama": "Gelombang Samudra",
           "fakta": "Sekitar 97 persen air di Bumi berada di laut."
         }
-      ]
+      ],
+      "diAplikasi": true
     },
     {
-      "id": "tunas",
-      "elemen": "Hutan",
-      "warna": "#3C9A49",
+      "id": "alam",
+      "elemen": "Alam",
+      "warna": "#5DAA4A",
       "sifat": "Sabar dan penyayang",
-      "diAplikasi": true,
-      "nama": ["Telur Hijau", "Tunas", "Dahan", "Rimba"],
+      "nama": [
+        "Telur Akar",
+        "Ranting",
+        "Kumbang Jati",
+        "Titan Rimba"
+      ],
+      "gambar": [
+        "img/monster/alam-0.webp",
+        "img/monster/alam-1.webp",
+        "img/monster/alam-2.webp",
+        "img/monster/alam-3.webp"
+      ],
       "deskripsi": [
-        "Telur berhias daun. Kadang ada bunga kecil yang tumbuh di atasnya.",
-        "Bayi tunas yang selalu mencari sinar matahari.",
-        "Penjelajah hutan dengan tanduk ranting yang terus tumbuh.",
-        "Penjaga hutan berjubah daun dengan tanduk berbunga."
+        "Telur kayu yang dililit sulur dan akar.",
+        "Peri kayu kecil bersayap daun.",
+        "Kumbang kayu raksasa bertanduk tajam.",
+        "Raksasa hutan berbadan pohon yang melindungi rimba."
       ],
       "jurus": [
         {
@@ -52,139 +115,100 @@
         },
         {
           "tahap": 2,
-          "nama": "Sinar Fotosintesis",
-          "fakta": "Daun mengubah cahaya matahari menjadi makanan untuk tumbuhan."
+          "nama": "Tanduk Kumbang",
+          "fakta": "Kumbang badak bisa mengangkat benda yang jauh lebih berat dari tubuhnya."
         },
         {
           "tahap": 3,
           "nama": "Akar Raksasa",
           "fakta": "Akar pohon menyerap air dan menahan tanah supaya tidak longsor."
         }
-      ]
+      ],
+      "diAplikasi": true
     },
     {
-      "id": "awan",
-      "elemen": "Badai",
-      "warna": "#6C4FD6",
-      "sifat": "Ceria dan gesit",
-      "diAplikasi": true,
-      "nama": ["Telur Ungu", "Kabut", "Mega", "Guntur"],
+      "id": "listrik",
+      "elemen": "Listrik",
+      "warna": "#E0A800",
+      "sifat": "Lincah dan ceria",
+      "nama": [
+        "Telur Petir",
+        "Setrum",
+        "Macan Volt",
+        "Harimau Guntur"
+      ],
+      "gambar": [
+        "img/monster/listrik-0.webp",
+        "img/monster/listrik-1.webp",
+        "img/monster/listrik-2.webp",
+        "img/monster/listrik-3.webp"
+      ],
       "deskripsi": [
-        "Telur bergaris kilat. Kadang terdengar gemuruh kecil dari dalamnya.",
-        "Bayi awan berbulu lembut yang suka melayang.",
-        "Burung awan yang bisa membawa hujan.",
-        "Burung petir bersayap kilat yang menguasai langit."
+        "Telur kuning yang bergetar penuh listrik.",
+        "Anak macan lincah dengan ekor berbentuk colokan.",
+        "Macan robot bertaring panjang yang berlari kencang.",
+        "Harimau bersayap petir, raja langit badai."
       ],
       "jurus": [
         {
           "tahap": 1,
-          "nama": "Tiupan Kabut",
-          "fakta": "Kabut adalah awan yang berada sangat dekat dengan tanah."
+          "nama": "Setrum Kecil",
+          "fakta": "Listrik statis muncul saat dua benda bergesekan, misalnya balon dan rambut."
         },
         {
           "tahap": 2,
-          "nama": "Hujan Mega",
-          "fakta": "Hujan turun saat titik air di awan menjadi terlalu berat."
+          "nama": "Cakar Volt",
+          "fakta": "Listrik mengalir lewat logam, tetapi tidak lewat karet dan plastik."
         },
         {
           "tahap": 3,
           "nama": "Sambaran Petir",
           "fakta": "Petir bisa sekitar lima kali lebih panas dari permukaan Matahari."
         }
-      ]
+      ],
+      "diAplikasi": true
     },
     {
-      "id": "bara",
-      "elemen": "Gunung Api",
-      "warna": "#E0531C",
-      "sifat": "Berani dan bersemangat",
-      "diAplikasi": false,
-      "nama": ["Telur Lava", "Bara", "Kawah", "Vulkan"],
+      "id": "bayang",
+      "elemen": "Bayangan",
+      "warna": "#6B5B95",
+      "sifat": "Pendiam dan pemberani",
+      "nama": [
+        "Telur Rantai",
+        "Lawa",
+        "Serigala Bayang",
+        "Ksatria Gerhana"
+      ],
+      "gambar": [
+        "img/monster/bayang-0.webp",
+        "img/monster/bayang-1.webp",
+        "img/monster/bayang-2.webp",
+        "img/monster/bayang-3.webp"
+      ],
       "deskripsi": [
-        "Telur hangat dengan retakan oranye seperti lava.",
-        "Bayi gunung api dengan api mungil di kepalanya.",
-        "Pendaki tangguh berzirah batu dengan kawah menyala.",
-        "Raksasa gunung api dengan tinju magma yang membara."
+        "Telur baja berduri yang terikat rantai.",
+        "Kelelawar kecil berkacamata yang suka terbang malam.",
+        "Serigala bayangan berzirah yang setia menjaga.",
+        "Ksatria naga gelap bersayap dengan pedang ungu."
       ],
       "jurus": [
         {
           "tahap": 1,
-          "nama": "Percikan Bara",
-          "fakta": "Api butuh oksigen dari udara supaya tetap menyala."
+          "nama": "Gema Lawa",
+          "fakta": "Banyak jenis kelelawar menemukan jalan di tempat gelap dengan mendengar gema suaranya sendiri."
         },
         {
           "tahap": 2,
-          "nama": "Semburan Abu",
-          "fakta": "Abu gunung api sangat halus dan bisa terbawa angin sangat jauh."
+          "nama": "Lolongan Bayang",
+          "fakta": "Bayangan terbentuk saat cahaya terhalang oleh benda."
         },
         {
           "tahap": 3,
-          "nama": "Letusan Lava",
-          "fakta": "Magma yang keluar dari gunung disebut lava. Indonesia punya sekitar 127 gunung api aktif."
+          "nama": "Gerhana",
+          "fakta": "Gerhana Matahari terjadi saat Bulan lewat di antara Bumi dan Matahari."
         }
-      ]
-    },
-    {
-      "id": "kerlip",
-      "elemen": "Angkasa",
-      "warna": "#283593",
-      "sifat": "Penasaran dan suka bermimpi",
-      "diAplikasi": false,
-      "nama": ["Telur Bintang", "Kerlip", "Komet", "Galaksi"],
-      "deskripsi": [
-        "Telur berkilau seperti langit malam penuh bintang.",
-        "Bayi bintang yang bersinar saat sedang senang.",
-        "Pelari angkasa dengan rambut seperti ekor komet.",
-        "Penjaga angkasa bercincin planet dan bermahkota bintang."
       ],
-      "jurus": [
-        {
-          "tahap": 1,
-          "nama": "Cahaya Bintang",
-          "fakta": "Matahari adalah bintang yang paling dekat dengan Bumi."
-        },
-        {
-          "tahap": 2,
-          "nama": "Ekor Komet",
-          "fakta": "Ekor komet terbuat dari es dan debu, dan selalu mengarah menjauhi Matahari."
-        },
-        {
-          "tahap": 3,
-          "nama": "Tarikan Gravitasi",
-          "fakta": "Gravitasi membuat kita tetap di tanah dan membuat Bulan mengelilingi Bumi."
-        }
-      ]
-    },
-    {
-      "id": "baut",
-      "elemen": "Robot",
-      "warna": "#6F8796",
-      "sifat": "Cerdas dan suka mencoba",
-      "diAplikasi": false,
-      "nama": ["Telur Besi", "Baut", "Gerigi", "Titan"],
-      "deskripsi": [
-        "Telur logam dengan baut dan roda gigi kecil.",
-        "Bayi robot yang suka membongkar mainan.",
-        "Robot cerdas dengan roda gigi besar di punggungnya.",
-        "Ksatria mesin bertenaga roket dengan inti energi biru."
-      ],
-      "jurus": [
-        {
-          "tahap": 1,
-          "nama": "Tarikan Magnet",
-          "fakta": "Magnet menarik benda dari besi, tetapi tidak menarik kayu atau plastik."
-        },
-        {
-          "tahap": 2,
-          "nama": "Putaran Roda Gigi",
-          "fakta": "Roda gigi memindahkan putaran dari satu bagian ke bagian lain, seperti pada sepeda."
-        },
-        {
-          "tahap": 3,
-          "nama": "Dorongan Roket",
-          "fakta": "Roket menyemburkan gas ke bawah, sehingga tubuhnya terdorong ke atas."
-        }
-      ]
+      "diAplikasi": true
     }
   ]
 }

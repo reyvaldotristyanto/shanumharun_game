@@ -1,7 +1,7 @@
 /* Service worker: menyimpan aplikasi di perangkat supaya bisa dipakai offline.
    Setiap kali mengubah kode (js, css, html), naikkan angka VERSI agar perangkat mengambil versi baru.
    File data (.json) selalu dicoba ambil dari internet dulu, lalu memakai salinan offline jika gagal. */
-const VERSI = "jelajah-ilmu-v2";
+const VERSI = "jelajah-ilmu-v3";
 const ASET = [
   "./",
   "index.html",
@@ -20,6 +20,26 @@ const ASET = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
+  "img/monster/api-0.webp",
+  "img/monster/api-1.webp",
+  "img/monster/api-2.webp",
+  "img/monster/api-3.webp",
+  "img/monster/air-0.webp",
+  "img/monster/air-1.webp",
+  "img/monster/air-2.webp",
+  "img/monster/air-3.webp",
+  "img/monster/alam-0.webp",
+  "img/monster/alam-1.webp",
+  "img/monster/alam-2.webp",
+  "img/monster/alam-3.webp",
+  "img/monster/listrik-0.webp",
+  "img/monster/listrik-1.webp",
+  "img/monster/listrik-2.webp",
+  "img/monster/listrik-3.webp",
+  "img/monster/bayang-0.webp",
+  "img/monster/bayang-1.webp",
+  "img/monster/bayang-2.webp",
+  "img/monster/bayang-3.webp",
 ];
 
 self.addEventListener("install", (e) => {

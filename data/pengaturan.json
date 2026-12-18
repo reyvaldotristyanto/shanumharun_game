@@ -1,6 +1,6 @@
 {
   "namaAplikasi": "Jelajah Ilmu",
-  "versiKonten": "1.1.0",
+  "versiKonten": "1.2.0",
   "profil": [
     {
       "id": "harun",
@@ -29,42 +29,183 @@
   ],
   "partner": [
     {
-      "id": "embun",
-      "telur": "Telur Biru",
-      "petunjuk": "Telur biru ini berisi monster air. Kalau kamu rajin belajar, kelak ia menjadi ksatria lautan!",
-      "warna": "#4FC3F7",
-      "warnaGelap": "#0277BD",
+      "id": "api",
+      "telur": "Telur Magma",
+      "petunjuk": "Telur ini panas seperti batu magma. Di dalamnya ada dinosaurus api kecil!",
+      "warna": "#E5533D",
+      "warnaGelap": "#B71C1C",
       "nama": [
-        "Telur Biru",
-        "Embun",
-        "Tirta",
-        "Samudra"
+        "Telur Magma",
+        "Pijar",
+        "Dino Bara",
+        "Naga Surya"
+      ],
+      "gambar": [
+        "img/monster/api-0.webp",
+        "img/monster/api-1.webp",
+        "img/monster/api-2.webp",
+        "img/monster/api-3.webp"
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Percikan Pijar",
+          "fakta": "Api butuh oksigen dari udara supaya tetap menyala."
+        },
+        {
+          "tahap": 2,
+          "nama": "Semburan Bara",
+          "fakta": "Api butuh tiga hal: bahan bakar, oksigen, dan panas."
+        },
+        {
+          "tahap": 3,
+          "nama": "Pedang Surya",
+          "fakta": "Matahari adalah bola gas raksasa yang memberi panas dan cahaya untuk Bumi."
+        }
       ]
     },
     {
-      "id": "tunas",
-      "telur": "Telur Hijau",
-      "petunjuk": "Telur hijau ini berisi monster hutan. Kalau kamu rajin belajar, kelak ia menjadi penjaga hutan yang kuat!",
-      "warna": "#8BD46A",
-      "warnaGelap": "#2E7D32",
+      "id": "air",
+      "telur": "Telur Selam",
+      "petunjuk": "Telur ini berbentuk kapal selam. Di dalamnya ada penyelam laut yang lucu!",
+      "warna": "#3F8EDB",
+      "warnaGelap": "#1E5AA8",
       "nama": [
-        "Telur Hijau",
-        "Tunas",
-        "Dahan",
-        "Rimba"
+        "Telur Selam",
+        "Selam",
+        "Hiu Baja",
+        "Naga Samudra"
+      ],
+      "gambar": [
+        "img/monster/air-0.webp",
+        "img/monster/air-1.webp",
+        "img/monster/air-2.webp",
+        "img/monster/air-3.webp"
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Gelembung Selam",
+          "fakta": "Penyelam memakai tabung udara karena manusia tidak bisa bernapas di dalam air."
+        },
+        {
+          "tahap": 2,
+          "nama": "Sirip Hiu",
+          "fakta": "Hiu sudah hidup di Bumi sejak sebelum zaman dinosaurus."
+        },
+        {
+          "tahap": 3,
+          "nama": "Gelombang Samudra",
+          "fakta": "Sekitar 97 persen air di Bumi berada di laut."
+        }
       ]
     },
     {
-      "id": "awan",
-      "telur": "Telur Ungu",
-      "petunjuk": "Telur ungu ini berisi monster awan. Kalau kamu rajin belajar, kelak ia menjadi burung petir!",
-      "warna": "#B9A4F0",
-      "warnaGelap": "#5E35B1",
+      "id": "alam",
+      "telur": "Telur Akar",
+      "petunjuk": "Telur ini berbalut kayu dan akar. Di dalamnya ada penjaga hutan!",
+      "warna": "#5DAA4A",
+      "warnaGelap": "#2E6B2F",
       "nama": [
-        "Telur Ungu",
-        "Kabut",
-        "Mega",
-        "Guntur"
+        "Telur Akar",
+        "Ranting",
+        "Kumbang Jati",
+        "Titan Rimba"
+      ],
+      "gambar": [
+        "img/monster/alam-0.webp",
+        "img/monster/alam-1.webp",
+        "img/monster/alam-2.webp",
+        "img/monster/alam-3.webp"
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Lempar Biji",
+          "fakta": "Di dalam biji ada calon tumbuhan baru."
+        },
+        {
+          "tahap": 2,
+          "nama": "Tanduk Kumbang",
+          "fakta": "Kumbang badak bisa mengangkat benda yang jauh lebih berat dari tubuhnya."
+        },
+        {
+          "tahap": 3,
+          "nama": "Akar Raksasa",
+          "fakta": "Akar pohon menyerap air dan menahan tanah supaya tidak longsor."
+        }
+      ]
+    },
+    {
+      "id": "listrik",
+      "telur": "Telur Petir",
+      "petunjuk": "Telur ini penuh listrik. Di dalamnya ada anak macan yang lincah!",
+      "warna": "#E0A800",
+      "warnaGelap": "#8A6500",
+      "nama": [
+        "Telur Petir",
+        "Setrum",
+        "Macan Volt",
+        "Harimau Guntur"
+      ],
+      "gambar": [
+        "img/monster/listrik-0.webp",
+        "img/monster/listrik-1.webp",
+        "img/monster/listrik-2.webp",
+        "img/monster/listrik-3.webp"
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Setrum Kecil",
+          "fakta": "Listrik statis muncul saat dua benda bergesekan, misalnya balon dan rambut."
+        },
+        {
+          "tahap": 2,
+          "nama": "Cakar Volt",
+          "fakta": "Listrik mengalir lewat logam, tetapi tidak lewat karet dan plastik."
+        },
+        {
+          "tahap": 3,
+          "nama": "Sambaran Petir",
+          "fakta": "Petir bisa sekitar lima kali lebih panas dari permukaan Matahari."
+        }
+      ]
+    },
+    {
+      "id": "bayang",
+      "telur": "Telur Rantai",
+      "petunjuk": "Telur ini terikat rantai. Di dalamnya ada makhluk malam yang pemberani!",
+      "warna": "#6B5B95",
+      "warnaGelap": "#2D2440",
+      "nama": [
+        "Telur Rantai",
+        "Lawa",
+        "Serigala Bayang",
+        "Ksatria Gerhana"
+      ],
+      "gambar": [
+        "img/monster/bayang-0.webp",
+        "img/monster/bayang-1.webp",
+        "img/monster/bayang-2.webp",
+        "img/monster/bayang-3.webp"
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Gema Lawa",
+          "fakta": "Banyak jenis kelelawar menemukan jalan di tempat gelap dengan mendengar gema suaranya sendiri."
+        },
+        {
+          "tahap": 2,
+          "nama": "Lolongan Bayang",
+          "fakta": "Bayangan terbentuk saat cahaya terhalang oleh benda."
+        },
+        {
+          "tahap": 3,
+          "nama": "Gerhana",
+          "fakta": "Gerhana Matahari terjadi saat Bulan lewat di antara Bumi dan Matahari."
+        }
       ]
     }
   ],
