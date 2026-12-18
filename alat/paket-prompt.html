@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paket prompt Gemini monster Jelajah Ilmu</title>
+<meta name="claude:search" content="Paket prompt siap salin untuk membuat ulang lima garis monster partner aplikasi belajar anak di Gemini. Berisi panduan gaya, prompt lembar evolusi, dan prompt per tahap dengan tombol salin. Mirip lembar kerja produksi desain karakter anime.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F8FF,#0F1630);--kartu:light-dark(#fff,#18223F);--ink:light-dark(#1C1838,#EEF1FF);--redup:light-dark(#55607A,#A9B3D6);--garis:light-dark(#D6E2F0,#2A3760);--kode:light-dark(#F1F4FA,#0E1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,#E5533D,#E0A800 35%,#5DAA4A 55%,#3F8EDB 75%,#6B5B95);color:#fff;padding:28px 16px}
+header .isi{max-width:980px;margin:0 auto}
+header h1{font-size:clamp(30px,5.5vw,46px)}
+header p{margin:8px 0 0;font-weight:700;max-width:64ch}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:980px;margin:0 auto}
+nav.scroll a{flex:none;background:var(--kartu);border:1px solid var(--garis);border-radius:99px;padding:6px 14px;color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:8px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--kartu);border:1px solid var(--garis);border-radius:20px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:8px}
+ol.langkah{margin:0;padding-left:22px}
+ol.langkah li{margin:6px 0}
+.garis{border-top:8px solid var(--w)}
+.garis h2{color:var(--w)}
+.garis .sub{color:var(--redup);font-weight:700;margin:0 0 10px}
+.prompt{border:1px solid var(--garis);border-radius:14px;margin-top:12px;overflow:hidden}
+.prompt .judul{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--kode);flex-wrap:wrap}
+.prompt .judul b{font-size:16px}
+.prompt .judul small{color:var(--redup);font-weight:700}
+.salin{margin-left:auto;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--w,#3F8EDB);color:#fff;font:800 15px Nunito;cursor:pointer}
+.salin:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
+.prompt pre{margin:0;padding:12px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:220px;overflow:auto}
+.lencana{display:inline-block;background:var(--w);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+.catatan{color:var(--redup);font-size:14px}
+</style>
+<header>
+  <div class="isi">
+    <h1>Paket prompt Gemini: monster Jelajah Ilmu</h1>
+    <p>Lima garis monster, masing-masing satu lembar evolusi dan empat gambar tunggal. Salin, tempel di Gemini, lalu kirim hasilnya ke Claude untuk dipasang di game.</p>
+  </div>
+</header>
+<nav class="scroll" id="navGaris"></nav>
+<main>
+  <section class="panel">
+    <h2>Cara pakai</h2>
+    <ol class="langkah">
+      <li>Buka Gemini dan pilih fitur buat gambar. Mulai percakapan baru untuk setiap garis monster.</li>
+      <li>Salin <b>Langkah 1: lembar evolusi</b>, tempel, lalu kirim. Ulangi sampai desainnya Anda suka. Simpan gambar lembar itu.</li>
+      <li>Di percakapan yang sama, salin <b>Langkah 2</b> untuk tahap telur, lalu bayi, remaja, dan akhir. Jika Gemini lupa desainnya, unggah lagi gambar lembar evolusi bersama prompt.</li>
+      <li>Unduh setiap gambar dalam ukuran asli. Beri nama sesuai label, misalnya <b>api-1.png</b>, lalu kirim ke Claude.</li>
+      <li>Jika hasilnya terlihat mirip karakter terkenal, buat ulang. Monster di game harus desain sendiri.</li>
+    </ol>
+    <p class="catatan">Panduan gaya di bawah sudah otomatis masuk ke setiap prompt, jadi Anda tidak perlu menyalinnya terpisah.</p>
+  </section>
+  <section class="panel">
+    <h2>Panduan gaya</h2>
+    <div class="prompt" style="--w:#55607A"><pre id="gaya"></pre></div>
+  </section>
+  <div id="daftar"></div>
+</main>
+<script>
+{
+  const GAYA = 'Original creature design for a children\'s educational game. Japanese anime monster-collecting game art style: crisp clean dark line art, cel shading with two or three tones, vibrant saturated colors, soft rim light, large glossy expressive eyes with highlights, polished professional character-design quality. Friendly and cool, never scary or gory, suitable for children aged 5 to 8. Plain pure white background, no text, no letters, no logo, no watermark, no frame, no border. Must be a completely new design that does not resemble any existing franchise character.';
+
+  const GARIS = [
+    { id: 'api', elemen: 'Api', w: '#E5533D', nama: ['Telur Magma', 'Pijar', 'Dino Bara', 'Naga Surya'], d: [
+      'a dark volcanic basalt egg with glowing orange magma cracks that form a sun pattern, thin wisps of steam rising, resting on a small mound of black volcanic sand',
+      'a small chubby baby dinosaur standing on two legs, red-orange scales, cream belly, big golden eyes, a glowing ember gem on its forehead, tiny black basalt plates along its back, short tail ending in a glowing coal tip, cheerful grin with one tiny fang',
+      'a medium-sized muscular bipedal dinosaur, red-orange scales, black basalt rock armor on its shoulders and back with glowing magma seams, a larger ember gem on its forehead, tail ending in a glowing rock club, breathing a small burst of sparks, confident brave expression',
+      'a tall heroic dragon knight standing upright, crimson scales, polished obsidian and gold armor with a sun emblem on the chest, large wings with flame-orange membranes and golden spines, a crown of golden horns, holding a long blade made of solar fire, a glowing sun ring behind it, heroic pose',
+    ] },
+    { id: 'air', elemen: 'Air', w: '#3F8EDB', nama: ['Telur Selam', 'Selam', 'Hiu Baja', 'Naga Samudra'], d: [
+      'a deep-blue egg shaped like a tiny submarine, brass rivets, a round porthole window glowing aqua, a small propeller at the bottom, a few water droplets around it',
+      'a baby seal pup with soft blue and white fur, a small brass diving helmet pushed up on its head like goggles, a tiny air tank on its back, little flippers, playful smile, bubbles floating around',
+      'a streamlined armored shark with steel-blue hull plates, glowing aqua edges on its fins, small propeller jets on its sides, sharp but friendly confident eyes, dynamic swimming pose with a water splash',
+      'a majestic sea dragon warrior with a long serpentine body, sapphire scales and silver armor, a tall fin crest, glowing aqua eyes, holding a trident made of coral and ice, an ocean wave swirling around it',
+    ] },
+    { id: 'alam', elemen: 'Alam', w: '#5DAA4A', nama: ['Telur Akar', 'Ranting', 'Kumbang Jati', 'Titan Rimba'], d: [
+      'an egg carved from warm teak wood with glowing green leaf patterns, wrapped by roots and little sprouting leaves, one tiny pink flower on top',
+      'a tiny wooden forest sprite with a round acorn-shaped head, big glowing green eyes, two leaf wings, little twig arms and legs, a small sprout growing on its head, gentle smile',
+      'a large rhinoceros beetle with a polished teak-wood shell, patches of moss, one long curved horn, translucent leaf-shaped wings, glowing green eyes, six sturdy legs, proud pose',
+      'a giant forest guardian made of tree trunks and vines, mossy shoulders with tiny trees growing on them, a glowing green crystal core in its chest, holding a large wooden shield and a leaf-shaped blade, calm and powerful face',
+    ] },
+    { id: 'listrik', elemen: 'Listrik', w: '#E0A800', nama: ['Telur Petir', 'Setrum', 'Macan Volt', 'Harimau Guntur'], d: [
+      'a bright yellow egg with black zigzag stripes like a tiger, two small copper coil antennas on top, crackling blue sparks around it',
+      'a playful tiger cub with yellow fur and black lightning-bolt-shaped stripes, big bright blue eyes, a tail ending in a glowing blue spark ball, small sparks around it, bouncing happy pose',
+      'a sleek saber-toothed tiger with yellow and black armor plates, copper coils on its shoulders, glowing blue energy lines along its body, fast running pose',
+      'a majestic winged tiger in golden armor, wings made of metal feathers and crackling lightning, storm clouds swirling behind, roaring heroic pose',
+    ] },
+    { id: 'bayang', elemen: 'Bayangan', w: '#6B5B95', nama: ['Telur Rantai', 'Lawa', 'Serigala Bayang', 'Ksatria Gerhana'], d: [
+      'a dark gunmetal egg wrapped in shiny silver chains, a glowing violet crescent moon symbol on the front, tiny star sparkles around it',
+      'a cute baby bat with dark purple fur, big round glowing violet eyes, oversized ears, small wings, two tiny fangs, a crescent moon mark on its forehead, curious smile',
+      'a noble shadow wolf with dark indigo fur and silver armor plates, glowing violet eyes and claws, a crescent moon emblem on its shoulder, soft shadow mist trailing behind',
+      'a noble armored eclipse knight with a wolf-like helmet, dark armor with silver trim, large bat-like wings, a black sun disc with a glowing violet ring behind it, holding a violet energy sword, protective heroic stance',
+    ] },
+  ];
+  const TAHAP = ['egg', 'baby stage', 'teen stage', 'final stage'];
+  const LABEL = ['Telur', 'Bayi', 'Remaja', 'Akhir'];
+
+  const promptLembar = (g) =>
+    `${GAYA}\n\nCreate an evolution sheet for ONE original creature line. Draw four separate full-body illustrations in a single row from left to right, evenly spaced, growing in size from small to large, with the same color palette, markings and design details carried through every stage:\n1) Egg: ${g.d[0]}.\n2) Baby stage: ${g.d[1]}.\n3) Teen stage: ${g.d[2]}.\n4) Final stage: ${g.d[3]}.\nWide 16:9 image, white background, no labels.`;
+
+  const promptTunggal = (g, t) =>
+    `Use the evolution sheet from earlier in this chat (or the attached image) as the design reference. Draw ONLY the ${TAHAP[t]} as one large single illustration: ${g.d[t]}. Keep exactly the same colors, markings, shapes and features as in the sheet.\n\n${GAYA}\n\nSquare 1:1 image. Character centered, full body visible including feet and tail, filling about 80 percent of the frame, plain pure white background, small soft contact shadow only.`;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const kotak = (judul, kecil, teks, w) => `<div class="prompt" style="--w:${w}"><div class="judul"><b>${judul}</b><small>${kecil}</small><button class="salin" type="button">Salin</button></div><pre>${esc(teks)}</pre></div>`;
+
+  document.getElementById('gaya').textContent = GAYA;
+  document.getElementById('navGaris').innerHTML = GARIS.map((g) => `<a href="#${g.id}">${esc(g.elemen)}</a>`).join('');
+  document.getElementById('daftar').innerHTML = GARIS.map((g) => `
+    <section class="panel garis" id="${g.id}" style="--w:${g.w}">
+      <h2>${esc(g.elemen)}: ${g.nama.slice(1).map(esc).join(', ')}</h2>
+      <p class="sub">Telur: ${esc(g.nama[0])}</p>
+      ${kotak('Langkah 1: lembar evolusi', 'Simpan gambar ini sebagai referensi', promptLembar(g), g.w)}
+      ${[0, 1, 2, 3].map((t) => kotak(`Langkah 2: ${LABEL[t]} (${esc(g.nama[t])})`, `Simpan sebagai <span class="lencana">${g.id}-${t}.png</span>`, promptTunggal(g, t), g.w)).join('')}
+    </section>`).join('');
+
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('.salin');
+    if (!b) return;
+    const teks = b.closest('.prompt').querySelector('pre').textContent;
+    try {
+      await navigator.clipboard.writeText(teks);
+      b.textContent = 'Tersalin';
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(b.closest('.prompt').querySelector('pre'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = 'Tekan Ctrl+C';
+    }
+    setTimeout(() => { b.textContent = 'Salin'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
