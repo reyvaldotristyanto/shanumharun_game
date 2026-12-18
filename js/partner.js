@@ -1,164 +1,482 @@
-/* Gambar monster partner orisinal (SVG). Tahap 0 = telur, 1-3 = bentuk tumbuh.
-   Jenis bentuk diambil dari id partner: "embun" (tetes air), "tunas" (tumbuhan), "awan" (awan).
-   Partner baru dengan id lain memakai bentuk bulat dasar. */
+/* Monster partner orisinal bergaya anime (SVG).
+   Tahap 0 = telur, 1 = bayi, 2 = remaja, 3 = bentuk akhir.
+   Garis: Embun > Tirta > Samudra (air), Tunas > Dahan > Rimba (hutan), Kabut > Mega > Guntur (badai). */
 (function () {
   "use strict";
 
-  const SKALA = [1, 0.72, 0.86, 1];
+  const OL = "#1C1838";
 
-  function wajah(cx, cy, s, opsi) {
-    opsi = opsi || {};
-    const ex = 17 * s,
-      r = 9.5 * s;
-    let g = "";
-    for (const dx of [-ex, ex]) {
-      g += `<ellipse cx="${cx + dx}" cy="${cy}" rx="${r}" ry="${r * 1.18}" fill="#fff"/>`;
-      g += `<ellipse cx="${cx + dx + s}" cy="${cy + 1.8 * s}" rx="${r * 0.64}" ry="${r * 0.78}" fill="#1b1b2f"/>`;
-      g += `<circle cx="${cx + dx + 3.2 * s}" cy="${cy - 2.4 * s}" r="${r * 0.3}" fill="#fff"/>`;
+  const PALET = {
+    embun: {
+      base: "#5CC8FA",
+      shade: "#2477D6",
+      light: "#C9EEFF",
+      perut: "#EAF8FF",
+      aksen: "#FFC93C",
+      iris: "#0D47A1",
+      iris2: "#40C4FF",
+      aura: "#80D8FF",
+      permata: "#29B6F6",
+    },
+    tunas: {
+      base: "#8FD86C",
+      shade: "#3C9A49",
+      light: "#DDF7C9",
+      perut: "#F3FBEA",
+      aksen: "#FF7EB3",
+      iris: "#1B5E20",
+      iris2: "#C6FF00",
+      aura: "#B2FF59",
+      permata: "#64DD17",
+    },
+    awan: {
+      base: "#B6A0FA",
+      shade: "#6C4FD6",
+      light: "#EFE9FF",
+      perut: "#F7F4FF",
+      aksen: "#FFD54F",
+      iris: "#4527A0",
+      iris2: "#FFD740",
+      aura: "#B388FF",
+      permata: "#FFD740",
+    },
+  };
+
+  function palet(p) {
+    return (
+      PALET[p.id] || {
+        base: p.warna,
+        shade: p.warnaGelap,
+        light: "#ffffff",
+        perut: "#ffffff",
+        aksen: "#FFD54F",
+        iris: p.warnaGelap,
+        iris2: p.warna,
+        aura: p.warna,
+        permata: p.warna,
+      }
+    );
+  }
+
+  const cermin = (s) => `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+
+  function defs(k, c) {
+    return `<defs>
+      <linearGradient id="c-${k}" x1=".15" y1="0" x2=".85" y2="1">
+        <stop offset="0" stop-color="${c.light}"/><stop offset=".2" stop-color="${c.light}"/>
+        <stop offset=".2" stop-color="${c.base}"/><stop offset=".64" stop-color="${c.base}"/>
+        <stop offset=".64" stop-color="${c.shade}"/><stop offset="1" stop-color="${c.shade}"/>
+      </linearGradient>
+      <linearGradient id="i-${k}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#100C2C"/><stop offset=".42" stop-color="${c.iris}"/><stop offset="1" stop-color="${c.iris2}"/>
+      </linearGradient>
+      <radialGradient id="a-${k}" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="${c.aura}" stop-opacity=".75"/><stop offset=".6" stop-color="${c.aura}" stop-opacity=".25"/><stop offset="1" stop-color="${c.aura}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="t-${k}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFDF5"/><stop offset=".55" stop-color="#FFF3D6"/><stop offset="1" stop-color="#F2D9A8"/>
+      </linearGradient>
+    </defs>`;
+  }
+
+  /* ---------- Bagian wajah ---------- */
+  function mataKiri(ex, ey, s, k, garang, kulit) {
+    const w = 11 * s,
+      h = 14 * s;
+    const ix = ex + 2.2 * s,
+      iy = ey + 2 * s;
+    let g = `<ellipse cx="${ex}" cy="${ey}" rx="${w}" ry="${h}" fill="#fff" stroke="${OL}" stroke-width="${2 * s}"/>`;
+    g += `<ellipse cx="${ix}" cy="${iy}" rx="${w * 0.74}" ry="${h * 0.8}" fill="url(#i-${k})"/>`;
+    g += `<ellipse cx="${ix + 0.6 * s}" cy="${iy + 1.2 * s}" rx="${w * 0.32}" ry="${h * 0.38}" fill="#0B0820"/>`;
+    g += `<ellipse cx="${ix - 3.3 * s}" cy="${iy - 5 * s}" rx="${3.7 * s}" ry="${4.6 * s}" fill="#fff"/>`;
+    g += `<circle cx="${ix + 3.6 * s}" cy="${iy + 5.6 * s}" r="${1.9 * s}" fill="#fff" opacity=".9"/>`;
+    if (garang) {
+      g += `<path d="M${ex - w - 3} ${ey - h - 4} L${ex + w + 4} ${ey - h - 4} L${ex + w + 4} ${ey - h * 0.05} Q${ex} ${ey - h * 0.6} ${ex - w - 3} ${ey - h * 0.62} Z" fill="${kulit}"/>`;
+      g += `<path d="M${ex - w - 1} ${ey - h * 0.56} Q${ex} ${ey - h * 0.66} ${ex + w + 1} ${ey - h * 0.1}" stroke="${OL}" stroke-width="${4.2 * s}" fill="none" stroke-linecap="round"/>`;
+      g += `<path d="M${ex - w - 3} ${ey - h - 5} L${ex + w + 3} ${ey - h * 0.62}" stroke="${OL}" stroke-width="${4.6 * s}" stroke-linecap="round"/>`;
+    } else {
+      g += `<path d="M${ex - w - 1.2 * s} ${ey - 1.5 * s} Q${ex - w * 0.7} ${ey - h - 2.4 * s} ${ex + w * 0.2} ${ey - h - 1.2 * s} Q${ex + w * 0.85} ${ey - h - 0.4 * s} ${ex + w + 0.6 * s} ${ey - h * 0.4}" stroke="${OL}" stroke-width="${3.8 * s}" fill="none" stroke-linecap="round"/>`;
+      g += `<path d="M${ex - w - 1.2 * s} ${ey - 1.5 * s} l${-4.5 * s} ${-3.5 * s}" stroke="${OL}" stroke-width="${3 * s}" stroke-linecap="round"/>`;
     }
-    if (opsi.alis) {
-      g += `<path d="M${cx - ex - 9 * s} ${cy - 15 * s} L${cx - ex + 7 * s} ${cy - 11 * s} M${cx + ex + 9 * s} ${cy - 15 * s} L${cx + ex - 7 * s} ${cy - 11 * s}" stroke="#1b1b2f" stroke-width="${3 * s}" stroke-linecap="round"/>`;
-    }
-    g += `<ellipse cx="${cx - ex - 9 * s}" cy="${cy + 13 * s}" rx="${6.5 * s}" ry="${3.8 * s}" fill="#FF7FA8" opacity=".65"/>`;
-    g += `<ellipse cx="${cx + ex + 9 * s}" cy="${cy + 13 * s}" rx="${6.5 * s}" ry="${3.8 * s}" fill="#FF7FA8" opacity=".65"/>`;
-    g += `<path d="M${cx - 8 * s} ${cy + 14 * s} Q${cx} ${cy + 23 * s} ${cx + 8 * s} ${cy + 14 * s}" stroke="#1b1b2f" stroke-width="${2.8 * s}" fill="${opsi.mulutTerbuka ? "#E2475E" : "none"}" stroke-linecap="round"/>`;
     return g;
   }
 
-  function kaki(warna) {
-    return `<ellipse cx="80" cy="180" rx="15" ry="7" fill="${warna}"/><ellipse cx="120" cy="180" rx="15" ry="7" fill="${warna}"/>`;
+  function mata(cy, jarak, s, k, garang, kulit) {
+    const kiri = mataKiri(100 - jarak, cy, s, k, garang, kulit);
+    return kiri + cermin(kiri);
   }
 
-  function daun(x, y, sudut, panjang, isi, garis) {
-    const p = panjang;
+  function pipi(cy, jarak) {
     return (
-      `<path d="M0 0 C${p * 0.3} ${-p * 0.38} ${p * 0.75} ${-p * 0.32} ${p} 0 C${p * 0.75} ${p * 0.32} ${p * 0.3} ${p * 0.38} 0 0 Z" transform="translate(${x} ${y}) rotate(${sudut})" fill="${isi}" stroke="${garis}" stroke-width="3" stroke-linejoin="round"/>` +
-      `<path d="M0 0 L${p * 0.82} 0" transform="translate(${x} ${y}) rotate(${sudut})" stroke="${garis}" stroke-width="2" opacity=".55"/>`
+      `<ellipse cx="${100 - jarak - 8}" cy="${cy + 15}" rx="7" ry="4" fill="#FF7FA8" opacity=".6"/>` +
+      `<ellipse cx="${100 + jarak + 8}" cy="${cy + 15}" rx="7" ry="4" fill="#FF7FA8" opacity=".6"/>`
     );
   }
 
-  function kilau(x, y, r, warna) {
-    return `<path d="M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r} Z" fill="${warna}"/>`;
+  function mulutLucu(x, y) {
+    return `<path d="M${x - 7} ${y} Q${x - 3.5} ${y + 5} ${x} ${y} Q${x + 3.5} ${y + 5} ${x + 7} ${y}" stroke="${OL}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
-  function telur(p) {
+  function mulutTaring(x, y, lebar = 1) {
+    const w = 9 * lebar;
     return (
-      `<ellipse cx="100" cy="112" rx="56" ry="70" fill="#FFF8E7" stroke="${p.warnaGelap}" stroke-width="5"/>` +
-      `<circle cx="78" cy="88" r="13" fill="${p.warna}"/><circle cx="122" cy="122" r="17" fill="${p.warna}"/>` +
-      `<circle cx="84" cy="146" r="9" fill="${p.warna}"/><circle cx="118" cy="72" r="8" fill="${p.warna}"/>` +
-      `<ellipse cx="76" cy="66" rx="8" ry="14" fill="#fff" opacity=".8" transform="rotate(-25 76 66)"/>`
+      `<path d="M${x - w} ${y} Q${x} ${y + 2} ${x + w} ${y} Q${x + w * 0.65} ${y + 11} ${x} ${y + 11.5} Q${x - w * 0.65} ${y + 11} ${x - w} ${y} Z" fill="#7A1631" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<ellipse cx="${x + 1}" cy="${y + 8.6}" rx="${w * 0.48}" ry="2.8" fill="#FF6F91"/>` +
+      `<path d="M${x - w * 0.62} ${y + 0.8} L${x - w * 0.22} ${y + 1.2} L${x - w * 0.42} ${y + 5.4} Z" fill="#fff"/>`
     );
   }
 
-  function embun(p, t) {
-    const w = p.warna,
-      g = p.warnaGelap;
-    let s = "";
-    if (t >= 2) {
-      const k = t === 3 ? 1.3 : 1;
-      s += `<ellipse cx="${52 - 4 * k}" cy="128" rx="${14 * k}" ry="${24 * k}" transform="rotate(-35 50 128)" fill="${g}" opacity=".85"/>`;
-      s += `<ellipse cx="${148 + 4 * k}" cy="128" rx="${14 * k}" ry="${24 * k}" transform="rotate(35 150 128)" fill="${g}" opacity=".85"/>`;
-    }
-    s += kaki(g);
-    s += `<path d="M100 30 C112 55 150 88 150 126 C150 160 128 180 100 180 C72 180 50 160 50 126 C50 88 88 55 100 30 Z" fill="${w}" stroke="${g}" stroke-width="5" stroke-linejoin="round"/>`;
-    s += `<ellipse cx="74" cy="104" rx="8" ry="16" transform="rotate(25 74 104)" fill="#fff" opacity=".55"/>`;
-    if (t >= 2) {
-      s += `<path d="M100 30 C116 12 140 18 134 36 C128 28 116 30 112 42" fill="${w}" stroke="${g}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    }
-    if (t === 3) {
-      s += `<circle cx="72" cy="30" r="9" fill="#E1F5FE" stroke="${g}" stroke-width="3"/>`;
-      s += `<circle cx="100" cy="12" r="7" fill="#E1F5FE" stroke="${g}" stroke-width="3"/>`;
-      s += `<circle cx="150" cy="40" r="6" fill="#E1F5FE" stroke="${g}" stroke-width="3"/>`;
-      s += kilau(36, 70, 9, "#FFE082") + kilau(166, 92, 7, "#FFE082");
-    }
-    s += wajah(100, 130, 1, { alis: t === 3 });
-    return s;
-  }
-
-  function tunas(p, t) {
-    const w = p.warna,
-      g = p.warnaGelap;
-    let s = "";
-    if (t >= 2) {
-      const k = t === 3 ? 44 : 34;
-      s += daun(56, 132, 200, k, "#6FBF4A", g);
-      s += daun(144, 132, -20, k, "#6FBF4A", g);
-    }
-    s += kaki(g);
-    s += `<circle cx="100" cy="128" r="54" fill="${w}" stroke="${g}" stroke-width="5"/>`;
-    s += `<ellipse cx="100" cy="148" rx="32" ry="24" fill="#fff" opacity=".3"/>`;
-    s += `<path d="M100 76 Q97 60 100 46" stroke="${g}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    const pj = t === 1 ? 26 : 36;
-    s +=
-      daun(100, 50, 200, pj, "#7CCB52", g) +
-      daun(100, 50, -20, pj, "#7CCB52", g);
-    if (t === 3) {
-      const cx = 100,
-        cy = 40;
-      for (let i = 0; i < 6; i++) {
-        const a = (i * 60 * Math.PI) / 180;
-        s += `<ellipse cx="${cx + Math.cos(a) * 13}" cy="${cy + Math.sin(a) * 13}" rx="9" ry="7" transform="rotate(${i * 60} ${cx + Math.cos(a) * 13} ${cy + Math.sin(a) * 13})" fill="#FF8AB8" stroke="#C2185B" stroke-width="2"/>`;
-      }
-      s += `<circle cx="${cx}" cy="${cy}" r="8" fill="#FFD54F" stroke="#F9A825" stroke-width="2"/>`;
-      s += kilau(40, 80, 8, "#FFE082") + kilau(162, 70, 7, "#FFE082");
-    }
-    s += wajah(100, 128, 1, { alis: t === 3 });
-    return s;
-  }
-
-  function bentukAwan(isi, garis, tebal) {
-    const bentuk = `<circle cx="64" cy="128" r="34"/><circle cx="100" cy="102" r="46"/><circle cx="138" cy="126" r="36"/><rect x="38" y="118" width="124" height="58" rx="29"/>`;
-    return `<g fill="${garis}" stroke="${garis}" stroke-width="${tebal}">${bentuk}</g><g fill="${isi}">${bentuk}</g>`;
-  }
-
-  function awan(p, t) {
-    const w = t === 3 ? "#9C82E6" : p.warna,
-      g = p.warnaGelap;
-    let s = "";
-    if (t === 3) {
-      s += `<path d="M158 150 L186 132 L172 156 L196 150 L160 186 L172 162 L150 168 Z" fill="#FFD54F" stroke="#F57F17" stroke-width="3" stroke-linejoin="round"/>`;
-    }
-    s += kaki(g);
-    s += bentukAwan(w, g, 10);
-    s += `<ellipse cx="84" cy="88" rx="14" ry="8" fill="#fff" opacity=".55"/>`;
-    if (t >= 2) {
-      for (const [x, y] of [
-        [30, 150],
-        [22, 176],
-        [176, 108],
-      ]) {
-        if (t === 3 && x > 150) continue;
-        s += `<path d="M${x} ${y - 12} C${x + 3} ${y - 5} ${x + 7} ${y} ${x + 7} ${y + 4} A7 7 0 0 1 ${x - 7} ${y + 4} C${x - 7} ${y} ${x - 3} ${y - 5} ${x} ${y - 12} Z" fill="#4FC3F7" stroke="#0277BD" stroke-width="2"/>`;
-      }
-    }
-    if (t === 3)
-      s += kilau(40, 64, 9, "#FFE082") + kilau(160, 62, 7, "#FFE082");
-    s += wajah(100, 132, 1, { alis: t === 3 });
-    return s;
-  }
-
-  function bulat(p, t) {
+  function paruh(x, y, besar = 1) {
+    const w = 8 * besar,
+      h = 9 * besar;
     return (
-      kaki(p.warnaGelap) +
-      `<circle cx="100" cy="128" r="54" fill="${p.warna}" stroke="${p.warnaGelap}" stroke-width="5"/>` +
-      wajah(100, 128, 1, { alis: t === 3 })
+      `<path d="M${x - w} ${y} Q${x} ${y - 3} ${x + w} ${y} Q${x + w * 0.3} ${y + h * 0.6} ${x} ${y + h} Q${x - w * 0.3} ${y + h * 0.6} ${x - w} ${y} Z" fill="#FFA94D" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<path d="M${x - w * 0.7} ${y + 1.2} Q${x} ${y + 3.4} ${x + w * 0.7} ${y + 1.2}" stroke="#E8590C" stroke-width="1.6" fill="none"/>`
     );
+  }
+
+  /* ---------- Bentuk dasar ---------- */
+  const isi = (k) =>
+    `fill="url(#c-${k})" stroke="${OL}" stroke-width="3.6" stroke-linejoin="round"`;
+
+  function daun(x, y, sudut, p, warnaIsi, garis = OL, tebal = 3) {
+    return (
+      `<g transform="translate(${x} ${y}) rotate(${sudut})"><path d="M0 0 C${p * 0.3} ${-p * 0.4} ${p * 0.75} ${-p * 0.34} ${p} 0 C${p * 0.75} ${p * 0.34} ${p * 0.3} ${p * 0.4} 0 0 Z" fill="${warnaIsi}" stroke="${garis}" stroke-width="${tebal}" stroke-linejoin="round"/>` +
+      `<path d="M${p * 0.08} 0 L${p * 0.82} 0" stroke="${garis}" stroke-width="1.6" opacity=".5"/></g>`
+    );
+  }
+
+  function sirip(x, y, sudut, L, k, sinar = true) {
+    let s = `<g transform="translate(${x} ${y}) rotate(${sudut})"><path d="M0 -10 Q${L * 0.4} ${-L * 0.52} ${L} ${-L * 0.5} Q${L * 0.72} ${-L * 0.3} ${L * 0.86} ${-L * 0.08} Q${L * 0.6} ${L * 0.05} ${L * 0.72} ${L * 0.26} Q${L * 0.36} ${L * 0.24} 0 12 Z" ${isi(k)}/>`;
+    if (sinar)
+      s += `<path d="M4 -2 L${L * 0.72} ${-L * 0.36} M4 2 L${L * 0.62} ${-L * 0.06} M4 6 L${L * 0.5} ${L * 0.16}" stroke="${OL}" stroke-width="1.6" opacity=".45"/>`;
+    return s + "</g>";
+  }
+
+  function ranting(d, tebal = 6) {
+    return (
+      `<path d="${d}" stroke="${OL}" stroke-width="${tebal + 3.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${d}" stroke="#8D6E63" stroke-width="${tebal}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    );
+  }
+
+  function bunga(x, y, r, warna) {
+    let s = "";
+    for (let i = 0; i < 5; i++) {
+      const a = ((i * 72 - 90) * Math.PI) / 180;
+      s += `<circle cx="${(x + Math.cos(a) * r).toFixed(1)}" cy="${(y + Math.sin(a) * r).toFixed(1)}" r="${r * 0.78}" fill="${warna}" stroke="${OL}" stroke-width="1.8"/>`;
+    }
+    return (
+      s +
+      `<circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="#FFE066" stroke="${OL}" stroke-width="1.6"/>`
+    );
+  }
+
+  function kilau(x, y, r, warna = "#FFF59D") {
+    return `<path d="M${x} ${y - r} Q${x + r * 0.16} ${y - r * 0.16} ${x + r} ${y} Q${x + r * 0.16} ${y + r * 0.16} ${x} ${y + r} Q${x - r * 0.16} ${y + r * 0.16} ${x - r} ${y} Q${x - r * 0.16} ${y - r * 0.16} ${x} ${y - r} Z" fill="${warna}" stroke="${OL}" stroke-width="1.2"/>`;
+  }
+
+  function petir(x, y, s, sudut = 0) {
+    return `<path d="M0 0 L10 -2 L4 12 L13 10 L-2 34 L3 17 L-6 18 Z" transform="translate(${x} ${y}) rotate(${sudut}) scale(${s})" fill="#FFE34D" stroke="${OL}" stroke-width="${2.4 / s}" stroke-linejoin="round"/>`;
+  }
+
+  function tetes(x, y, r, isiWarna, garis = OL) {
+    return `<path d="M${x} ${y - r * 1.7} C${x + r * 0.4} ${y - r * 0.8} ${x + r} ${y - r * 0.3} ${x + r} ${y + r * 0.2} A${r} ${r} 0 0 1 ${x - r} ${y + r * 0.2} C${x - r} ${y - r * 0.3} ${x - r * 0.4} ${y - r * 0.8} ${x} ${y - r * 1.7} Z" fill="${isiWarna}" stroke="${garis}" stroke-width="2"/>`;
+  }
+
+  function permataDada(x, y, c, r = 9) {
+    return (
+      `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="#FFC93C" stroke="${OL}" stroke-width="2.6"/>` +
+      `<path d="M${x} ${y - r} L${x + r * 0.85} ${y} L${x} ${y + r} L${x - r * 0.85} ${y} Z" fill="${c.permata}" stroke="${OL}" stroke-width="2"/>` +
+      `<path d="M${x - r * 0.3} ${y - r * 0.45} L${x} ${y - r * 0.75} L${x + r * 0.25} ${y - r * 0.4}" fill="#fff" opacity=".85"/>`
+    );
+  }
+
+  const aura = (k, cy = 108, r = 96) =>
+    `<circle cx="100" cy="${cy}" r="${r}" fill="url(#a-${k})"/>`;
+
+  /* ---------- Kerangka tubuh per tahap ---------- */
+  function tubuhBayi(k, c) {
+    return (
+      `<ellipse cx="80" cy="179" rx="15" ry="8" fill="${c.shade}" stroke="${OL}" stroke-width="3.2"/>` +
+      `<ellipse cx="120" cy="179" rx="15" ry="8" fill="${c.shade}" stroke="${OL}" stroke-width="3.2"/>` +
+      `<circle cx="100" cy="128" r="50" ${isi(k)}/>` +
+      `<ellipse cx="100" cy="152" rx="27" ry="18" fill="${c.perut}" opacity=".9"/>`
+    );
+  }
+
+  function badanRemaja(k, c) {
+    return (
+      `<ellipse cx="82" cy="180" rx="16" ry="8.5" fill="${c.shade}" stroke="${OL}" stroke-width="3.2"/>` +
+      `<ellipse cx="118" cy="180" rx="16" ry="8.5" fill="${c.shade}" stroke="${OL}" stroke-width="3.2"/>` +
+      `<ellipse cx="100" cy="150" rx="33" ry="29" ${isi(k)}/>` +
+      `<ellipse cx="100" cy="157" rx="20" ry="18" fill="${c.perut}"/>`
+    );
+  }
+  function lenganRemaja(k) {
+    const l = `<ellipse cx="68" cy="148" rx="10" ry="15" transform="rotate(28 68 148)" ${isi(k)}/>`;
+    return l + cermin(l);
+  }
+  const kepalaRemaja = (k) => `<circle cx="100" cy="90" r="43" ${isi(k)}/>`;
+
+  function badanAkhir(k, c) {
+    return (
+      `<ellipse cx="79" cy="177" rx="18" ry="10" fill="${c.shade}" stroke="${OL}" stroke-width="3.4"/>` +
+      `<ellipse cx="121" cy="177" rx="18" ry="10" fill="${c.shade}" stroke="${OL}" stroke-width="3.4"/>` +
+      `<path d="M66 122 Q60 160 76 172 L124 172 Q140 160 134 122 Q100 106 66 122 Z" ${isi(k)}/>` +
+      `<path d="M82 134 Q100 128 118 134 Q120 158 100 166 Q80 158 82 134 Z" fill="${c.perut}"/>`
+    );
+  }
+  function lenganAkhir(k, cakar = true) {
+    let l = `<path d="M70 124 Q48 128 46 152 Q50 164 60 160 Q62 144 74 140 Z" ${isi(k)}/>`;
+    if (cakar)
+      l += `<path d="M47 156 l-5 6 M52 160 l-3 7 M57 161 l0 7" stroke="${OL}" stroke-width="2.6" stroke-linecap="round"/>`;
+    return l + cermin(l);
+  }
+  const kepalaAkhir = (k) => `<circle cx="100" cy="78" r="38" ${isi(k)}/>`;
+
+  /* ---------- Garis air: Embun > Tirta > Samudra ---------- */
+  function embun(k, c, t) {
+    let s = "";
+    if (t === 1) {
+      s += `<path d="M140 156 Q162 158 170 140 Q174 158 166 170 Q176 172 182 184 Q160 182 144 170 Z" ${isi(k)}/>`;
+      s += tetes(100, 78, 15, `url(#c-${k})`);
+      s += tubuhBayi(k, c);
+      s += sirip(58, 112, 205, 34, k) + cermin(sirip(58, 112, 205, 34, k));
+      s +=
+        mata(124, 20, 1.08, k, false, c.base) +
+        pipi(124, 20) +
+        mulutLucu(100, 147);
+    } else if (t === 2) {
+      s +=
+        `<path d="M120 166 C150 182 172 166 174 140" stroke="${OL}" stroke-width="21" fill="none" stroke-linecap="round"/>` +
+        `<path d="M120 166 C150 182 172 166 174 140" stroke="${c.base}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+      s += sirip(174, 140, -80, 34, k);
+      s += badanRemaja(k, c) + lenganRemaja(k);
+      s +=
+        sirip(66, 150, 150, 18, k, false) +
+        cermin(sirip(66, 150, 150, 18, k, false));
+      s += `<path d="M84 54 C86 24 122 16 132 38 C120 30 108 34 108 50 Z" ${isi(k)}/>`;
+      s += kepalaRemaja(k);
+      s += sirip(62, 84, 200, 42, k) + cermin(sirip(62, 84, 200, 42, k));
+      s += `<path d="M90 140 Q100 146 110 140 M88 152 Q100 158 112 152" stroke="${c.shade}" stroke-width="2" fill="none" opacity=".6"/>`;
+      s += mata(90, 18, 0.98, k, false, c.base) + mulutTaring(100, 108, 0.8);
+    } else {
+      s += aura(k);
+      s += `<ellipse cx="100" cy="182" rx="76" ry="11" fill="none" stroke="${c.aura}" stroke-width="4" opacity=".8"/>`;
+      s +=
+        `<path d="M126 160 C160 178 186 160 184 126" stroke="${OL}" stroke-width="25" fill="none" stroke-linecap="round"/>` +
+        `<path d="M126 160 C160 178 186 160 184 126" stroke="${c.base}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+      s += sirip(184, 128, -84, 46, k);
+      s += `<path d="M76 46 C70 14 92 2 110 10 C98 14 94 24 98 36 C106 18 128 12 140 24 C124 26 118 38 120 50 Z" ${isi(k)}/>`;
+      s += badanAkhir(k, c) + lenganAkhir(k, false);
+      s +=
+        sirip(54, 136, 200, 26, k, false) +
+        cermin(sirip(54, 136, 200, 26, k, false));
+      const bahu = `<path d="M58 116 Q66 98 90 108 Q80 112 78 124 Q66 128 58 116 Z" fill="${c.shade}" stroke="${OL}" stroke-width="3"/><path d="M62 114 Q70 104 84 109" stroke="#FFC93C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      s += bahu + cermin(bahu);
+      s += permataDada(100, 142, c);
+      s += kepalaAkhir(k);
+      s += sirip(66, 72, 196, 50, k) + cermin(sirip(66, 72, 196, 50, k));
+      s += mata(80, 16, 0.92, k, true, c.base) + mulutTaring(100, 96, 0.85);
+      s +=
+        tetes(28, 60, 6, c.light) +
+        tetes(172, 52, 5, c.light) +
+        tetes(38, 118, 4, c.light);
+      s += kilau(30, 30, 7) + kilau(170, 92, 6);
+    }
+    return s;
+  }
+
+  /* ---------- Garis hutan: Tunas > Dahan > Rimba ---------- */
+  function tunas(k, c, t) {
+    let s = "";
+    const hijauTua = "#2F7D35";
+    if (t === 1) {
+      s += daun(140, 162, -20, 34, c.base);
+      s +=
+        daun(62, 98, 212, 36, `url(#c-${k})`) +
+        cermin(daun(62, 98, 212, 36, `url(#c-${k})`));
+      s += tubuhBayi(k, c);
+      s += `<circle cx="66" cy="132" r="4" fill="${c.light}"/><circle cx="72" cy="146" r="3" fill="${c.light}"/><circle cx="134" cy="132" r="4" fill="${c.light}"/><circle cx="128" cy="146" r="3" fill="${c.light}"/>`;
+      s += ranting("M100 80 Q98 66 100 56", 4);
+      s +=
+        daun(100, 58, 205, 26, "#7CCB52") + daun(100, 58, -25, 26, "#7CCB52");
+      s +=
+        mata(124, 20, 1.08, k, false, c.base) +
+        pipi(124, 20) +
+        mulutLucu(100, 147);
+    } else if (t === 2) {
+      s += daun(124, 162, -30, 44, c.base) + daun(130, 166, -2, 36, "#6FBF4A");
+      s += badanRemaja(k, c);
+      s += `<path d="M70 126 Q100 140 130 126 Q132 136 122 140 Q100 150 78 140 Q68 136 70 126 Z" fill="${hijauTua}" stroke="${OL}" stroke-width="3"/>`;
+      s += daun(112, 134, 60, 22, "#5DB045");
+      s += lenganRemaja(k);
+      const tanduk = "M84 60 Q78 40 66 26 M76 42 Q66 40 58 44";
+      s += ranting(tanduk) + cermin(ranting(tanduk));
+      s +=
+        daun(66, 26, 230, 18, "#7CCB52") +
+        cermin(daun(66, 26, 230, 18, "#7CCB52"));
+      s +=
+        daun(58, 44, 190, 14, "#7CCB52") +
+        cermin(daun(58, 44, 190, 14, "#7CCB52"));
+      s += kepalaRemaja(k);
+      s +=
+        daun(64, 80, 205, 40, `url(#c-${k})`) +
+        cermin(daun(64, 80, 205, 40, `url(#c-${k})`));
+      s += mata(90, 18, 0.98, k, false, c.base) + mulutTaring(100, 108, 0.8);
+    } else {
+      s += aura(k);
+      s += `<path d="M64 112 Q36 146 40 186 Q52 176 60 186 Q70 176 80 186 Q90 176 100 186 Q110 176 120 186 Q130 176 140 186 Q148 176 160 186 Q164 146 136 112 Z" fill="${hijauTua}" stroke="${OL}" stroke-width="3.6" stroke-linejoin="round"/>`;
+      s += badanAkhir(k, c) + lenganAkhir(k);
+      const bahu = `<path d="M56 118 Q62 98 90 106 Q82 114 80 126 Q64 130 56 118 Z" fill="#8D6E63" stroke="${OL}" stroke-width="3"/><path d="M62 116 Q70 108 82 110 M64 122 Q72 116 80 118" stroke="#5D4037" stroke-width="1.8" fill="none"/>`;
+      s += bahu + cermin(bahu);
+      s += permataDada(100, 144, c);
+      const tanduk =
+        "M86 46 Q78 26 62 12 M76 30 Q60 30 48 34 M70 22 Q68 10 72 2";
+      s += ranting(tanduk, 6.5) + cermin(ranting(tanduk, 6.5));
+      s +=
+        daun(48, 34, 200, 16, "#7CCB52") +
+        cermin(daun(48, 34, 200, 16, "#7CCB52"));
+      s += bunga(62, 12, 5, c.aksen) + cermin(bunga(62, 12, 5, c.aksen));
+      s += bunga(72, 4, 3.6, "#FFFFFF") + cermin(bunga(72, 4, 3.6, "#FFFFFF"));
+      s += kepalaAkhir(k);
+      s +=
+        daun(68, 68, 205, 42, `url(#c-${k})`) +
+        cermin(daun(68, 68, 205, 42, `url(#c-${k})`));
+      s += mata(80, 16, 0.92, k, true, c.base) + mulutTaring(100, 96, 0.85);
+      s +=
+        daun(26, 70, -30, 14, "#9CCC65") +
+        daun(170, 120, 40, 12, "#9CCC65") +
+        daun(176, 40, 160, 12, "#9CCC65");
+      s += kilau(30, 120, 6) + kilau(166, 70, 7);
+    }
+    return s;
+  }
+
+  /* ---------- Garis badai: Kabut > Mega > Guntur ---------- */
+  /* Sayap kiri berupa kipas bulu dari bahu (x, y). Sayap kanan dibuat dengan cermin(). */
+  function sayap(k, c, x, y, skala, kilat) {
+    const sudut = [-190, -172, -154, -136, -118];
+    const panjang = [50, 62, 68, 66, 58];
+    let s = `<g transform="translate(${x} ${y}) scale(${skala})">`;
+    sudut.forEach((a, i) => {
+      const isiBulu = i % 2 ? c.light : `url(#c-${k})`;
+      s += bulu(0, 0, a, panjang[i], isiBulu, kilat ? c.aksen : c.shade, 0.26);
+    });
+    if (kilat) s += petir(-44, -40, 0.55, 30);
+    return (
+      s +
+      `<circle cx="0" cy="0" r="9" fill="${c.base}" stroke="${OL}" stroke-width="3"/></g>`
+    );
+  }
+  function bulu(x, y, sudut, p, isiWarna, ujung, lebar = 0.22) {
+    const w = p * lebar;
+    return (
+      `<g transform="translate(${x} ${y}) rotate(${sudut})"><path d="M0 0 C${p * 0.3} ${-w} ${p * 0.8} ${-w * 0.82} ${p} 0 C${p * 0.8} ${w * 0.82} ${p * 0.3} ${w} 0 0 Z" fill="${isiWarna}" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/>` +
+      (ujung
+        ? `<path d="M${p * 0.62} ${-p * 0.12} C${p * 0.8} ${-p * 0.1} ${p * 0.95} ${-p * 0.03} ${p} 0 C${p * 0.9} ${p * 0.05} ${p * 0.78} ${p * 0.1} ${p * 0.62} ${p * 0.12} Z" fill="${ujung}"/>`
+        : "") +
+      "</g>"
+    );
+  }
+
+  function awan(k, c, t) {
+    let s = "";
+    if (t === 1) {
+      s += bulu(138, 164, -20, 28, c.light) + bulu(140, 170, 5, 24, c.light);
+      const sayapKecil = `<circle cx="52" cy="128" r="14" ${isi(k)}/><circle cx="46" cy="144" r="11" ${isi(k)}/>`;
+      s += sayapKecil + cermin(sayapKecil);
+      s += `<circle cx="86" cy="82" r="13" fill="${c.light}" stroke="${OL}" stroke-width="3"/><circle cx="102" cy="74" r="15" fill="${c.light}" stroke="${OL}" stroke-width="3"/><circle cx="116" cy="84" r="11" fill="${c.light}" stroke="${OL}" stroke-width="3"/>`;
+      s += tubuhBayi(k, c);
+      s +=
+        mata(122, 20, 1.08, k, false, c.base) +
+        pipi(122, 20) +
+        paruh(100, 140, 0.9);
+    } else if (t === 2) {
+      s +=
+        bulu(126, 164, -30, 40, c.base, c.aksen) +
+        bulu(128, 170, -5, 34, c.light, c.aksen);
+      s +=
+        sayap(k, c, 74, 140, 0.68, false) +
+        cermin(sayap(k, c, 74, 140, 0.68, false));
+      s += badanRemaja(k, c);
+      s += `<path d="M96 146 L104 146 L99 156 L106 156 L94 170 L98 158 L92 158 Z" fill="#FFE34D" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>`;
+      s += lenganRemaja(k);
+      s +=
+        bulu(96, 56, -112, 34, c.light, c.aksen) +
+        bulu(104, 54, -82, 30, c.base, c.aksen) +
+        bulu(90, 60, -140, 26, c.base);
+      s += kepalaRemaja(k);
+      s += mata(88, 18, 0.98, k, false, c.base) + paruh(100, 104, 1);
+    } else {
+      s += aura(k, 104, 98);
+      s += petir(16, 36, 1, -10) + petir(176, 20, 0.85, 12);
+      s +=
+        bulu(124, 162, -24, 50, c.base, c.aksen) +
+        bulu(128, 170, 2, 42, c.light, c.aksen);
+      s +=
+        sayap(k, c, 72, 126, 1.02, true) +
+        cermin(sayap(k, c, 72, 126, 1.02, true));
+      s += badanAkhir(k, c) + lenganAkhir(k);
+      s += `<path d="M82 128 L100 140 L118 128 L114 140 L100 152 L86 140 Z" fill="${c.light}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      s += permataDada(100, 160, c, 7);
+      s +=
+        bulu(92, 48, -122, 40, `url(#c-${k})`, c.aksen, 0.2) +
+        bulu(108, 48, -58, 40, `url(#c-${k})`, c.aksen, 0.2) +
+        bulu(100, 46, -90, 44, c.light, c.aksen, 0.2);
+      s += kepalaAkhir(k);
+      const telinga = `<path d="M64 70 Q58 60 52 64 Q58 70 66 78 Z" fill="${c.shade}" stroke="${OL}" stroke-width="2.4"/>`;
+      s += telinga + cermin(telinga);
+      s += mata(78, 16, 0.92, k, true, c.base) + paruh(100, 92, 1.15);
+      s += kilau(40, 170, 6) + kilau(164, 168, 5);
+    }
+    return s;
+  }
+
+  /* ---------- Telur ---------- */
+  function telur(k, c, id) {
+    let s = `<ellipse cx="100" cy="112" rx="56" ry="70" fill="url(#t-${k})" stroke="${OL}" stroke-width="4"/>`;
+    if (id === "embun") {
+      s += `<path d="M46 112 Q60 100 73 112 T100 112 T127 112 T154 112" stroke="${c.base}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+      s += `<path d="M52 140 Q64 130 76 140 T100 140 T124 140 T148 140" stroke="${c.shade}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+      s += tetes(100, 74, 10, c.base);
+    } else if (id === "tunas") {
+      s +=
+        daun(56, 118, -30, 34, c.base) +
+        daun(144, 118, 210, 34, c.base) +
+        daun(100, 150, -90, 28, c.shade);
+      s += `<circle cx="100" cy="80" r="9" fill="${c.aksen}" stroke="${OL}" stroke-width="2"/>`;
+    } else {
+      s += `<path d="M46 106 L68 94 L80 112 L100 96 L118 114 L136 96 L154 108 L154 124 L136 112 L118 130 L100 112 L80 128 L68 110 L46 122 Z" fill="${c.base}" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      s += petir(96, 128, 0.7);
+      s += `<circle cx="84" cy="72" r="8" fill="${c.light}" stroke="${OL}" stroke-width="2"/><circle cx="96" cy="66" r="10" fill="${c.light}" stroke="${OL}" stroke-width="2"/>`;
+    }
+    s += `<ellipse cx="74" cy="72" rx="9" ry="17" fill="#fff" opacity=".85" transform="rotate(-25 74 72)"/>`;
+    return s;
   }
 
   function gambarPartner(p, tahap) {
     if (!p) return "";
     const t = Math.max(0, Math.min(3, tahap | 0));
-    let isi;
-    if (t === 0) isi = telur(p);
-    else if (p.id === "embun") isi = embun(p, t);
-    else if (p.id === "tunas") isi = tunas(p, t);
-    else if (p.id === "awan") isi = awan(p, t);
-    else isi = bulat(p, t);
-    const k = SKALA[t];
+    const c = palet(p);
+    const k = `${p.id}${t}`;
+    let isiGambar;
+    if (t === 0) isiGambar = telur(k, c, p.id);
+    else if (p.id === "embun") isiGambar = embun(k, c, t);
+    else if (p.id === "tunas") isiGambar = tunas(k, c, t);
+    else if (p.id === "awan") isiGambar = awan(k, c, t);
+    else
+      isiGambar =
+        tubuhBayi(k, c) +
+        mata(124, 20, 1.08, k, t === 3, c.base) +
+        mulutLucu(100, 147);
+    const skala = [1, 0.8, 0.9, 1][t];
     return (
       `<svg class="svg-partner tahap-${t}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.nama ? p.nama[t] : ""}">` +
-      `<ellipse cx="100" cy="186" rx="${54 * k}" ry="8" fill="#000" opacity=".12"/>` +
-      `<g transform="translate(100 184) scale(${k}) translate(-100 -184)">${isi}</g></svg>`
+      defs(k, c) +
+      `<ellipse cx="100" cy="188" rx="${58 * skala}" ry="8" fill="#000" opacity=".14"/>` +
+      `<g transform="translate(100 186) scale(${skala}) translate(-100 -186)">${isiGambar}</g></svg>`
     );
   }
 

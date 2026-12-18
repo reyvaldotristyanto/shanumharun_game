@@ -1,11 +1,13 @@
 {
   "namaAplikasi": "Jelajah Ilmu",
-  "versiKonten": "1.0.0",
+  "versiKonten": "1.1.0",
   "profil": [
     {
       "id": "harun",
       "nama": "Harun",
-      "level": [1],
+      "level": [
+        1
+      ],
       "warna": "#2E9BFF",
       "kecepatanSuara": 0.85,
       "soalPerRonde": 5,
@@ -15,7 +17,9 @@
     {
       "id": "shanum",
       "nama": "Shanum",
-      "level": [2],
+      "level": [
+        2
+      ],
       "warna": "#FF5C9A",
       "kecepatanSuara": 1.0,
       "soalPerRonde": 6,
@@ -27,29 +31,49 @@
     {
       "id": "embun",
       "telur": "Telur Biru",
-      "petunjuk": "Telur biru ini berisi monster air yang suka berenang.",
+      "petunjuk": "Telur biru ini berisi monster air. Kalau kamu rajin belajar, kelak ia menjadi ksatria lautan!",
       "warna": "#4FC3F7",
       "warnaGelap": "#0277BD",
-      "nama": ["Telur Biru", "Embun", "Tirta", "Samudra"]
+      "nama": [
+        "Telur Biru",
+        "Embun",
+        "Tirta",
+        "Samudra"
+      ]
     },
     {
       "id": "tunas",
       "telur": "Telur Hijau",
-      "petunjuk": "Telur hijau ini berisi monster tumbuhan yang suka matahari.",
+      "petunjuk": "Telur hijau ini berisi monster hutan. Kalau kamu rajin belajar, kelak ia menjadi penjaga hutan yang kuat!",
       "warna": "#8BD46A",
       "warnaGelap": "#2E7D32",
-      "nama": ["Telur Hijau", "Tunas", "Dahan", "Rimba"]
+      "nama": [
+        "Telur Hijau",
+        "Tunas",
+        "Dahan",
+        "Rimba"
+      ]
     },
     {
       "id": "awan",
       "telur": "Telur Ungu",
-      "petunjuk": "Telur ungu ini berisi monster awan yang bisa membuat hujan.",
+      "petunjuk": "Telur ungu ini berisi monster awan. Kalau kamu rajin belajar, kelak ia menjadi burung petir!",
       "warna": "#B9A4F0",
       "warnaGelap": "#5E35B1",
-      "nama": ["Telur Ungu", "Kabut", "Mega", "Guntur"]
+      "nama": [
+        "Telur Ungu",
+        "Kabut",
+        "Mega",
+        "Guntur"
+      ]
     }
   ],
-  "bintangTahap": [0, 3, 40, 120],
+  "bintangTahap": [
+    0,
+    3,
+    40,
+    120
+  ],
   "bonusRonde": 2,
   "peluangKartuLangka": 0.25,
   "pujian": [
