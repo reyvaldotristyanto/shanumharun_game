@@ -1,0 +1,190 @@
+{
+  "monster": [
+    {
+      "id": "embun",
+      "elemen": "Air",
+      "warna": "#2477D6",
+      "sifat": "Tenang dan setia kawan",
+      "diAplikasi": true,
+      "nama": ["Telur Biru", "Embun", "Tirta", "Samudra"],
+      "deskripsi": [
+        "Telur bermotif ombak yang terasa sejuk saat dipegang.",
+        "Bayi tetes air yang suka bermain di genangan.",
+        "Perenang cepat dengan sirip lebar dan ekor kuat.",
+        "Ksatria lautan berzirah yang melindungi semua makhluk air."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Tembakan Embun",
+          "fakta": "Embun terbentuk saat uap air di udara mendingin pada pagi hari."
+        },
+        {
+          "tahap": 2,
+          "nama": "Pusaran Siklus Air",
+          "fakta": "Air laut menguap, menjadi awan, lalu turun lagi sebagai hujan."
+        },
+        {
+          "tahap": 3,
+          "nama": "Gelombang Samudra",
+          "fakta": "Sekitar 97 persen air di Bumi berada di laut."
+        }
+      ]
+    },
+    {
+      "id": "tunas",
+      "elemen": "Hutan",
+      "warna": "#3C9A49",
+      "sifat": "Sabar dan penyayang",
+      "diAplikasi": true,
+      "nama": ["Telur Hijau", "Tunas", "Dahan", "Rimba"],
+      "deskripsi": [
+        "Telur berhias daun. Kadang ada bunga kecil yang tumbuh di atasnya.",
+        "Bayi tunas yang selalu mencari sinar matahari.",
+        "Penjelajah hutan dengan tanduk ranting yang terus tumbuh.",
+        "Penjaga hutan berjubah daun dengan tanduk berbunga."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Lempar Biji",
+          "fakta": "Di dalam biji ada calon tumbuhan baru."
+        },
+        {
+          "tahap": 2,
+          "nama": "Sinar Fotosintesis",
+          "fakta": "Daun mengubah cahaya matahari menjadi makanan untuk tumbuhan."
+        },
+        {
+          "tahap": 3,
+          "nama": "Akar Raksasa",
+          "fakta": "Akar pohon menyerap air dan menahan tanah supaya tidak longsor."
+        }
+      ]
+    },
+    {
+      "id": "awan",
+      "elemen": "Badai",
+      "warna": "#6C4FD6",
+      "sifat": "Ceria dan gesit",
+      "diAplikasi": true,
+      "nama": ["Telur Ungu", "Kabut", "Mega", "Guntur"],
+      "deskripsi": [
+        "Telur bergaris kilat. Kadang terdengar gemuruh kecil dari dalamnya.",
+        "Bayi awan berbulu lembut yang suka melayang.",
+        "Burung awan yang bisa membawa hujan.",
+        "Burung petir bersayap kilat yang menguasai langit."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Tiupan Kabut",
+          "fakta": "Kabut adalah awan yang berada sangat dekat dengan tanah."
+        },
+        {
+          "tahap": 2,
+          "nama": "Hujan Mega",
+          "fakta": "Hujan turun saat titik air di awan menjadi terlalu berat."
+        },
+        {
+          "tahap": 3,
+          "nama": "Sambaran Petir",
+          "fakta": "Petir bisa sekitar lima kali lebih panas dari permukaan Matahari."
+        }
+      ]
+    },
+    {
+      "id": "bara",
+      "elemen": "Gunung Api",
+      "warna": "#E0531C",
+      "sifat": "Berani dan bersemangat",
+      "diAplikasi": false,
+      "nama": ["Telur Lava", "Bara", "Kawah", "Vulkan"],
+      "deskripsi": [
+        "Telur hangat dengan retakan oranye seperti lava.",
+        "Bayi gunung api dengan api mungil di kepalanya.",
+        "Pendaki tangguh berzirah batu dengan kawah menyala.",
+        "Raksasa gunung api dengan tinju magma yang membara."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Percikan Bara",
+          "fakta": "Api butuh oksigen dari udara supaya tetap menyala."
+        },
+        {
+          "tahap": 2,
+          "nama": "Semburan Abu",
+          "fakta": "Abu gunung api sangat halus dan bisa terbawa angin sangat jauh."
+        },
+        {
+          "tahap": 3,
+          "nama": "Letusan Lava",
+          "fakta": "Magma yang keluar dari gunung disebut lava. Indonesia punya sekitar 127 gunung api aktif."
+        }
+      ]
+    },
+    {
+      "id": "kerlip",
+      "elemen": "Angkasa",
+      "warna": "#283593",
+      "sifat": "Penasaran dan suka bermimpi",
+      "diAplikasi": false,
+      "nama": ["Telur Bintang", "Kerlip", "Komet", "Galaksi"],
+      "deskripsi": [
+        "Telur berkilau seperti langit malam penuh bintang.",
+        "Bayi bintang yang bersinar saat sedang senang.",
+        "Pelari angkasa dengan rambut seperti ekor komet.",
+        "Penjaga angkasa bercincin planet dan bermahkota bintang."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Cahaya Bintang",
+          "fakta": "Matahari adalah bintang yang paling dekat dengan Bumi."
+        },
+        {
+          "tahap": 2,
+          "nama": "Ekor Komet",
+          "fakta": "Ekor komet terbuat dari es dan debu, dan selalu mengarah menjauhi Matahari."
+        },
+        {
+          "tahap": 3,
+          "nama": "Tarikan Gravitasi",
+          "fakta": "Gravitasi membuat kita tetap di tanah dan membuat Bulan mengelilingi Bumi."
+        }
+      ]
+    },
+    {
+      "id": "baut",
+      "elemen": "Robot",
+      "warna": "#6F8796",
+      "sifat": "Cerdas dan suka mencoba",
+      "diAplikasi": false,
+      "nama": ["Telur Besi", "Baut", "Gerigi", "Titan"],
+      "deskripsi": [
+        "Telur logam dengan baut dan roda gigi kecil.",
+        "Bayi robot yang suka membongkar mainan.",
+        "Robot cerdas dengan roda gigi besar di punggungnya.",
+        "Ksatria mesin bertenaga roket dengan inti energi biru."
+      ],
+      "jurus": [
+        {
+          "tahap": 1,
+          "nama": "Tarikan Magnet",
+          "fakta": "Magnet menarik benda dari besi, tetapi tidak menarik kayu atau plastik."
+        },
+        {
+          "tahap": 2,
+          "nama": "Putaran Roda Gigi",
+          "fakta": "Roda gigi memindahkan putaran dari satu bagian ke bagian lain, seperti pada sepeda."
+        },
+        {
+          "tahap": 3,
+          "nama": "Dorongan Roket",
+          "fakta": "Roket menyemburkan gas ke bawah, sehingga tubuhnya terdorong ke atas."
+        }
+      ]
+    }
+  ]
+}

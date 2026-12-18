@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog monster Jelajah Ilmu</title>
+<meta name="claude:search" content="Katalog enam garis monster partner orisinal bergaya anime untuk aplikasi belajar anak. Setiap garis menampilkan telur dan tiga tahap evolusi, deskripsi, serta tiga jurus yang masing-masing mengajarkan satu fakta sains. Mirip lembar desain karakter permainan monster koleksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EAF6FF,#0F1630);--kartu:light-dark(#ffffff,#18223F);--ink:light-dark(#1C1838,#EEF1FF);--redup:light-dark(#55607A,#A9B3D6);--garis:light-dark(#D6E2F0,#2A3760);--panggung:light-dark(#F3F8FF,#111a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.atas{background:linear-gradient(135deg,#2E9BFF,#7E57C2 55%,#FF5C9A);color:#fff;padding:28px 16px 0}
+.atas .isi{max-width:1240px;margin:0 auto}
+.atas h1{font-size:clamp(32px,6vw,52px)}
+.atas p{max-width:62ch;margin:8px 0 0;font-weight:700;opacity:.95}
+.barisan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:18px;max-width:1240px;margin-inline:auto}
+.barisan figure{margin:0;text-align:center}
+.barisan svg{width:100%;height:auto;display:block}
+.barisan figcaption{font-family:"Baloo 2";font-size:clamp(13px,2.4vw,20px);font-weight:800;padding-bottom:12px}
+@media(max-width:600px){.barisan{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header class="atas">
+  <div class="isi">
+    <h1>Katalog monster Jelajah Ilmu</h1>
+    <p>Enam garis monster orisinal. Setiap garis berawal dari telur, tumbuh tiga kali, dan membuka satu jurus di setiap tahap. Setiap jurus mengajarkan satu fakta sains. Pilih monster yang ingin dipakai di aplikasi.</p>
+  </div>
+  <div class="barisan" id="barisan"></div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.kartu{background:var(--kartu);border-radius:24px;overflow:hidden;border:1px solid var(--garis);box-shadow:0 6px 0 var(--garis)}
+.kepala{background:var(--w);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nomor{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--w);display:grid;place-items:center;font:800 22px "Baloo 2"}
+.kepala h2{font-size:28px}
+.kepala .sifat{font-weight:700;opacity:.92;font-size:15px}
+.label{margin-left:auto;background:rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-weight:800;font-size:13px}
+.tahap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px;background:var(--panggung)}
+.tahap figure{margin:0;text-align:center}
+.tahap svg{width:100%;height:auto;display:block}
+.tahap b{display:block;font:800 17px "Baloo 2";color:var(--w)}
+.tahap small{display:block;font-size:12.5px;color:var(--redup);line-height:1.35;padding:0 2px}
+.tahap .ke{font-size:11px;font-weight:800;color:var(--redup)}
+.jurus{list-style:none;margin:0;padding:6px 18px 18px}
+.jurus li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--garis)}
+.jurus li:first-child{border-top:0}
+.jurus .pil{grid-row:span 2;align-self:start;background:var(--w);color:#fff;border-radius:12px;padding:6px 10px;font:800 13px Nunito;text-align:center;min-width:64px}
+.jurus strong{font:800 19px "Baloo 2"}
+.jurus span:not(.pil){color:var(--redup);font-size:15px}
+.catatan{margin-top:28px;color:var(--redup);font-size:14px;max-width:70ch}
+</style>
+<main>
+  <section class="daftar" id="daftar" aria-live="polite"></section>
+  <p class="catatan">Gambar di halaman ini dibuat oleh kode yang sama dengan aplikasi, jadi tampilannya sama persis saat dipakai Harun dan Shanum. Label "Sudah di aplikasi" menandai tiga monster yang saat ini bisa dipilih di aplikasi.</p>
+</main>
+
+<script src="js/partner.js"></script>
+<script>
+{
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ke = ['Telur', 'Tahap 1', 'Tahap 2', 'Tahap 3'];
+
+  function kartu(m, i) {
+    const tahap = m.nama.map((n, t) => `<figure>${gambarPartner(m, t)}<span class="ke">${ke[t]}</span><b>${esc(n)}</b><small>${esc(m.deskripsi[t])}</small></figure>`).join('');
+    const jurus = m.jurus.map((j) => `<li><span class="pil">Tahap ${j.tahap}</span><strong>${esc(j.nama)}</strong><span>${esc(j.fakta)}</span></li>`).join('');
+    return `<article class="kartu" style="--w:${esc(m.warna)}">
+      <div class="kepala"><span class="nomor">${i + 1}</span><div><h2>${esc(m.elemen)}: ${esc(m.nama[3])}</h2><div class="sifat">${esc(m.sifat)}</div></div>
+        ${m.diAplikasi ? '<span class="label">Sudah di aplikasi</span>' : '<span class="label">Baru</span>'}</div>
+      <div class="tahap">${tahap}</div>
+      <ul class="jurus">${jurus}</ul>
+    </article>`;
+  }
+
+  fetch('data/katalog-monster.json')
+    .then((r) => r.json())
+    .then(({ monster }) => {
+      document.getElementById('barisan').innerHTML = monster.map((m) => `<figure>${gambarPartner(m, 3)}<figcaption>${esc(m.nama[3])}</figcaption></figure>`).join('');
+      document.getElementById('daftar').innerHTML = monster.map(kartu).join('');
+    })
+    .catch((e) => {
+      document.getElementById('daftar').textContent = 'Data katalog gagal dimuat: ' + e.message;
+    });
+}
+</script>
+</body>
+</html>
