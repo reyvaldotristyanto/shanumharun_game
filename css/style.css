@@ -239,12 +239,16 @@ img.gbr.mini {
   font-weight: 700;
 }
 .tombol-ortu {
-  position: fixed;
-  right: 14px;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  font-size: 1.3rem;
-  opacity: 0.45;
-  padding: 10px;
+  align-self: center;
+  margin-top: 18px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: #fff;
+  border: 2px solid #cfd8dc;
+  color: #455a64;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 /* ---------- Pilih telur ---------- */
@@ -1175,23 +1179,86 @@ img.gbr.mini {
 }
 
 /* ---------- Jurus partner ---------- */
-.daftar-jurus { background: #fff; border-radius: 22px; padding: 14px; box-shadow: 0 5px 0 var(--bayang); display: flex; flex-direction: column; gap: 8px; }
-.daftar-jurus h3 { font-size: 1.3rem; font-weight: 900; text-align: center; }
-.jurus-buka, .jurus-kunci {
-  display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
-  border-radius: 16px; padding: 10px 12px; min-height: 64px;
+.daftar-jurus {
+  background: #fff;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 5px 0 var(--bayang);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.jurus-buka { background: var(--warna); color: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .2); }
-.jurus-buka:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
-.jurus-kunci { background: #ECEFF1; color: #607D8B; }
-.jurus-buka b, .jurus-kunci b { display: block; font-size: 1.15rem; font-weight: 900; }
-.jurus-buka small, .jurus-kunci small { display: block; font-size: .92rem; font-weight: 700; line-height: 1.3; opacity: .95; }
-.petir-jurus { font-size: 1.7rem; flex: none; }
+.daftar-jurus h3 {
+  font-size: 1.3rem;
+  font-weight: 900;
+  text-align: center;
+}
+.jurus-buka,
+.jurus-kunci {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  border-radius: 16px;
+  padding: 10px 12px;
+  min-height: 64px;
+}
+.jurus-buka {
+  background: var(--warna);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+.jurus-buka:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+.jurus-kunci {
+  background: #eceff1;
+  color: #607d8b;
+}
+.jurus-buka b,
+.jurus-kunci b {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.jurus-buka small,
+.jurus-kunci small {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0.95;
+}
+.petir-jurus {
+  font-size: 1.7rem;
+  flex: none;
+}
 .jurus-baru {
-  background: linear-gradient(135deg, #FFF8E1, #FFE082); border: 4px solid #FFB300; border-radius: 20px;
-  padding: 12px 16px; max-width: 340px; display: flex; flex-direction: column; gap: 2px; animation: muncul .5s cubic-bezier(.2, 1.4, .4, 1);
+  background: linear-gradient(135deg, #fff8e1, #ffe082);
+  border: 4px solid #ffb300;
+  border-radius: 20px;
+  padding: 12px 16px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: muncul 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
-.jurus-baru span { font-weight: 900; color: #E65100; font-size: .95rem; }
-.jurus-baru b { font-size: 1.4rem; font-weight: 900; }
-.jurus-baru small { font-size: 1rem; font-weight: 700; }
-.grid-telur { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.jurus-baru span {
+  font-weight: 900;
+  color: #e65100;
+  font-size: 0.95rem;
+}
+.jurus-baru b {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.jurus-baru small {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.grid-telur {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}

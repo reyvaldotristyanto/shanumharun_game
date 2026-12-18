@@ -343,7 +343,7 @@ function layarProfil() {
   tampil(
     `<header class="judul-app"><h1>${esc(S.cfg.namaAplikasi)}</h1><p>Siapa yang mau belajar hari ini?</p></header>
     <section class="grid-profil">${kartu}</section>
-    <button class="tombol-ortu" data-aksi="ortu" aria-label="Menu orang tua">⚙️</button>`,
+    <button class="tombol-ortu" data-aksi="ortu">⚙️ Menu orang tua (reset, waktu, suara)</button>`,
     "layar-profil",
   );
   on(".kartu-profil", (e, el) => {
