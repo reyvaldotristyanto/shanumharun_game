@@ -1,0 +1,47 @@
+{
+  "mapel": [
+    {
+      "id": "biologi",
+      "nama": "Biologi",
+      "ikon": "🌿",
+      "warna": "#43A047",
+      "file": "data/biologi.json",
+      "aktif": true
+    },
+    {
+      "id": "fisika",
+      "nama": "Fisika",
+      "ikon": "🧲",
+      "warna": "#FB8C00",
+      "aktif": false
+    },
+    {
+      "id": "matematika",
+      "nama": "Matematika",
+      "ikon": "🔢",
+      "warna": "#1E88E5",
+      "aktif": false
+    },
+    {
+      "id": "inggris",
+      "nama": "Bahasa Inggris",
+      "ikon": "🔤",
+      "warna": "#E53935",
+      "aktif": false
+    },
+    {
+      "id": "sejarah",
+      "nama": "Sejarah",
+      "ikon": "🏛️",
+      "warna": "#8D6E63",
+      "aktif": false
+    },
+    {
+      "id": "geografi",
+      "nama": "Geografi",
+      "ikon": "🗺️",
+      "warna": "#00897B",
+      "aktif": false
+    }
+  ]
+}

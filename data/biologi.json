@@ -1,0 +1,1214 @@
+{
+  "id": "biologi",
+  "nama": "Biologi",
+  "ikon": "🌿",
+  "warna": "#43A047",
+  "topik": [
+    {
+      "id": "suara-hewan",
+      "nama": "Suara Hewan",
+      "ikon": "🐮",
+      "level": 1,
+      "soal": [
+        {
+          "id": "bio-1-suara-01",
+          "tipe": "pilih",
+          "teks": "Mooo! Hewan apa yang bersuara mooo?",
+          "pilihan": [
+            { "gambar": "🐄", "label": "Sapi" },
+            { "gambar": "🐱", "label": "Kucing" },
+            { "gambar": "🐔", "label": "Ayam" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Sapi bersuara mooo. Sapi memberi kita susu."
+        },
+        {
+          "id": "bio-1-suara-02",
+          "tipe": "pilih",
+          "teks": "Meong, meong! Hewan apa itu?",
+          "pilihan": [
+            { "gambar": "🐶", "label": "Anjing" },
+            { "gambar": "🐱", "label": "Kucing" },
+            { "gambar": "🐑", "label": "Domba" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Kucing bersuara meong. Kucing suka tidur lama sekali."
+        },
+        {
+          "id": "bio-1-suara-03",
+          "tipe": "pilih",
+          "teks": "Kukuruyuk! Siapa yang berkokok di pagi hari?",
+          "pilihan": [
+            { "gambar": "🐓", "label": "Ayam jago" },
+            { "gambar": "🦆", "label": "Bebek" },
+            { "gambar": "🐄", "label": "Sapi" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Ayam jago berkokok kukuruyuk untuk membangunkan kita di pagi hari."
+        },
+        {
+          "id": "bio-1-suara-04",
+          "tipe": "pilih",
+          "teks": "Guk guk! Hewan apa yang menggonggong?",
+          "pilihan": [
+            { "gambar": "🐸", "label": "Katak" },
+            { "gambar": "🐱", "label": "Kucing" },
+            { "gambar": "🐶", "label": "Anjing" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Anjing menggonggong guk guk. Anjing bisa mencium bau dari jauh."
+        },
+        {
+          "id": "bio-1-suara-05",
+          "tipe": "pilih",
+          "teks": "Kwek kwek! Siapa itu?",
+          "pilihan": [
+            { "gambar": "🐔", "label": "Ayam" },
+            { "gambar": "🦆", "label": "Bebek" },
+            { "gambar": "🐐", "label": "Kambing" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Bebek bersuara kwek kwek. Bebek pandai berenang."
+        },
+        {
+          "id": "bio-1-suara-06",
+          "tipe": "pilih",
+          "teks": "Mbeeek! Hewan apa yang mengembik?",
+          "pilihan": [
+            { "gambar": "🐐", "label": "Kambing" },
+            { "gambar": "🐄", "label": "Sapi" },
+            { "gambar": "🐶", "label": "Anjing" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Kambing mengembik mbeeek. Kambing suka makan daun dan rumput."
+        },
+        {
+          "id": "bio-1-suara-07",
+          "tipe": "pilih",
+          "teks": "Kwok kwok! Hewan apa yang suka melompat di dekat kolam?",
+          "pilihan": [
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🐸", "label": "Katak" },
+            { "gambar": "🐦", "label": "Burung" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Katak bersuara kwok kwok. Katak pandai melompat jauh."
+        },
+        {
+          "id": "bio-1-suara-08",
+          "tipe": "pilih",
+          "teks": "Aum! Hewan apa yang mengaum keras?",
+          "pilihan": [
+            { "gambar": "🐰", "label": "Kelinci" },
+            { "gambar": "🐭", "label": "Tikus" },
+            { "gambar": "🦁", "label": "Singa" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Singa mengaum keras. Suara aumannya terdengar sampai jauh."
+        },
+        {
+          "id": "bio-1-suara-09",
+          "tipe": "pilih",
+          "teks": "Cuit cuit! Hewan mana yang berkicau?",
+          "pilihan": [
+            { "gambar": "🐦", "label": "Burung" },
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🐢", "label": "Kura-kura" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Burung berkicau cuit cuit. Burung punya sayap dan bulu."
+        }
+      ]
+    },
+    {
+      "id": "makanan-hewan",
+      "nama": "Hewan Makan Apa?",
+      "ikon": "🥕",
+      "level": 1,
+      "soal": [
+        {
+          "id": "bio-1-makan-01",
+          "tipe": "cocokkan",
+          "teks": "Cocokkan hewan dengan makanannya!",
+          "pasangan": [
+            [
+              { "gambar": "🐰", "label": "Kelinci" },
+              { "gambar": "🥕", "label": "Wortel" }
+            ],
+            [
+              { "gambar": "🐒", "label": "Monyet" },
+              { "gambar": "🍌", "label": "Pisang" }
+            ],
+            [
+              { "gambar": "🐄", "label": "Sapi" },
+              { "gambar": "🌿", "label": "Rumput" }
+            ],
+            [
+              { "gambar": "🐱", "label": "Kucing" },
+              { "gambar": "🐟", "label": "Ikan" }
+            ]
+          ],
+          "penjelasan": "Kelinci makan wortel, monyet makan pisang, sapi makan rumput, dan kucing makan ikan."
+        },
+        {
+          "id": "bio-1-makan-02",
+          "tipe": "pilih",
+          "teks": "Kelinci suka makan apa?",
+          "pilihan": [
+            { "gambar": "🥕", "label": "Wortel" },
+            { "gambar": "🍖", "label": "Daging" },
+            { "gambar": "🍬", "label": "Permen" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Kelinci suka wortel dan sayuran. Kelinci tidak makan daging."
+        },
+        {
+          "id": "bio-1-makan-03",
+          "tipe": "pilih",
+          "teks": "Lebah mengisap madu dari mana?",
+          "pilihan": [
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🌸", "label": "Bunga" },
+            { "gambar": "🧀", "label": "Keju" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Lebah mengisap sari manis dari bunga. Lebah lalu mengubahnya menjadi madu."
+        },
+        {
+          "id": "bio-1-makan-04",
+          "tipe": "pilih",
+          "teks": "Panda suka makan apa?",
+          "pilihan": [
+            { "gambar": "🍦", "label": "Es krim" },
+            { "gambar": "🍖", "label": "Daging" },
+            { "gambar": "🎋", "label": "Bambu" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Panda makan bambu hampir sepanjang hari."
+        },
+        {
+          "id": "bio-1-makan-05",
+          "tipe": "pilih",
+          "teks": "Ulat makan apa?",
+          "pilihan": [
+            { "gambar": "🍃", "label": "Daun" },
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🍞", "label": "Roti" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Ulat makan daun. Ulat makan banyak sekali supaya cepat besar."
+        },
+        {
+          "id": "bio-1-makan-06",
+          "tipe": "cocokkan",
+          "teks": "Cocokkan lagi hewan dengan makanannya!",
+          "pasangan": [
+            [
+              { "gambar": "🐦", "label": "Burung" },
+              { "gambar": "🌾", "label": "Biji-bijian" }
+            ],
+            [
+              { "gambar": "🐿️", "label": "Tupai" },
+              { "gambar": "🌰", "label": "Kacang" }
+            ],
+            [
+              { "gambar": "🐨", "label": "Koala" },
+              { "gambar": "🍃", "label": "Daun" }
+            ],
+            [
+              { "gambar": "🐻", "label": "Beruang" },
+              { "gambar": "🍯", "label": "Madu" }
+            ]
+          ],
+          "penjelasan": "Burung makan biji, tupai makan kacang, koala makan daun, dan beruang suka madu."
+        }
+      ]
+    },
+    {
+      "id": "rumah-hewan",
+      "nama": "Rumah Hewan",
+      "ikon": "🏡",
+      "level": 1,
+      "soal": [
+        {
+          "id": "bio-1-rumah-01",
+          "tipe": "pilih",
+          "teks": "Ikan hidup di mana?",
+          "pilihan": [
+            { "gambar": "🌳", "label": "Pohon" },
+            { "gambar": "🌊", "label": "Air" },
+            { "gambar": "🏜️", "label": "Gurun" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Ikan hidup di air. Ikan bernapas di dalam air."
+        },
+        {
+          "id": "bio-1-rumah-02",
+          "tipe": "pilih",
+          "teks": "Burung membuat sarang di mana?",
+          "pilihan": [
+            { "gambar": "🌳", "label": "Pohon" },
+            { "gambar": "🌊", "label": "Laut" },
+            { "gambar": "🧊", "label": "Es" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Banyak burung membuat sarang di pohon untuk telurnya."
+        },
+        {
+          "id": "bio-1-rumah-03",
+          "tipe": "pilih",
+          "teks": "Unta hidup di tempat yang panas dan berpasir. Di mana itu?",
+          "pilihan": [
+            { "gambar": "🧊", "label": "Kutub es" },
+            { "gambar": "🌊", "label": "Laut" },
+            { "gambar": "🏜️", "label": "Gurun" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Unta hidup di gurun. Unta kuat berjalan jauh di pasir yang panas."
+        },
+        {
+          "id": "bio-1-rumah-04",
+          "tipe": "pilih",
+          "teks": "Penguin suka tempat yang sangat dingin. Di mana rumahnya?",
+          "pilihan": [
+            { "gambar": "🏜️", "label": "Gurun" },
+            { "gambar": "🧊", "label": "Kutub es" },
+            { "gambar": "🌳", "label": "Hutan" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Kebanyakan penguin hidup di daerah dingin di bagian selatan Bumi, seperti Antartika."
+        },
+        {
+          "id": "bio-1-rumah-05",
+          "tipe": "pilih",
+          "teks": "Monyet suka memanjat di mana?",
+          "pilihan": [
+            { "gambar": "🌊", "label": "Laut" },
+            { "gambar": "🏜️", "label": "Gurun" },
+            { "gambar": "🌳", "label": "Pohon" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Monyet pandai memanjat pohon di hutan."
+        },
+        {
+          "id": "bio-1-rumah-06",
+          "tipe": "kelompokkan",
+          "teks": "Hewan ini tinggal di darat atau di air?",
+          "kelompok": [
+            { "label": "Darat", "gambar": "🌳" },
+            { "label": "Air", "gambar": "🌊" }
+          ],
+          "item": [
+            { "gambar": "🐟", "label": "Ikan", "kelompok": 1 },
+            { "gambar": "🐘", "label": "Gajah", "kelompok": 0 },
+            { "gambar": "🐙", "label": "Gurita", "kelompok": 1 },
+            { "gambar": "🐰", "label": "Kelinci", "kelompok": 0 },
+            { "gambar": "🐬", "label": "Lumba-lumba", "kelompok": 1 },
+            { "gambar": "🦒", "label": "Jerapah", "kelompok": 0 }
+          ],
+          "penjelasan": "Ikan, gurita, dan lumba-lumba tinggal di air. Gajah, kelinci, dan jerapah tinggal di darat."
+        }
+      ]
+    },
+    {
+      "id": "tubuhku",
+      "nama": "Tubuhku",
+      "ikon": "👀",
+      "level": 1,
+      "soal": [
+        {
+          "id": "bio-1-tubuh-01",
+          "tipe": "pilih",
+          "teks": "Kita melihat dengan apa?",
+          "pilihan": [
+            { "gambar": "👁️", "label": "Mata" },
+            { "gambar": "👂", "label": "Telinga" },
+            { "gambar": "👃", "label": "Hidung" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Kita melihat dengan mata."
+        },
+        {
+          "id": "bio-1-tubuh-02",
+          "tipe": "pilih",
+          "teks": "Kita mendengar suara dengan apa?",
+          "pilihan": [
+            { "gambar": "👁️", "label": "Mata" },
+            { "gambar": "👄", "label": "Mulut" },
+            { "gambar": "👂", "label": "Telinga" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Kita mendengar dengan telinga."
+        },
+        {
+          "id": "bio-1-tubuh-03",
+          "tipe": "pilih",
+          "teks": "Kita mencium wangi bunga dengan apa?",
+          "pilihan": [
+            { "gambar": "✋", "label": "Tangan" },
+            { "gambar": "👃", "label": "Hidung" },
+            { "gambar": "👂", "label": "Telinga" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Kita mencium bau dengan hidung."
+        },
+        {
+          "id": "bio-1-tubuh-04",
+          "tipe": "pilih",
+          "teks": "Kita merasakan manis dan asin dengan apa?",
+          "pilihan": [
+            { "gambar": "👅", "label": "Lidah" },
+            { "gambar": "👃", "label": "Hidung" },
+            { "gambar": "👁️", "label": "Mata" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lidah membantu kita merasakan manis, asin, asam, dan pahit."
+        },
+        {
+          "id": "bio-1-tubuh-05",
+          "tipe": "pilih",
+          "teks": "Untuk berlari, kita memakai apa?",
+          "pilihan": [
+            { "gambar": "👂", "label": "Telinga" },
+            { "gambar": "👅", "label": "Lidah" },
+            { "gambar": "🦵", "label": "Kaki" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Kita berlari dengan kaki."
+        },
+        {
+          "id": "bio-1-tubuh-06",
+          "tipe": "pilih",
+          "teks": "Makanan mana yang membuat tubuh sehat?",
+          "pilihan": [
+            { "gambar": "🍭", "label": "Permen" },
+            { "gambar": "🍎", "label": "Apel" },
+            { "gambar": "🍩", "label": "Donat" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Buah seperti apel membuat tubuh sehat dan kuat."
+        },
+        {
+          "id": "bio-1-tubuh-07",
+          "tipe": "pilih",
+          "teks": "Sebelum makan, kita harus apa?",
+          "pilihan": [
+            { "gambar": "🧼", "label": "Cuci tangan" },
+            { "gambar": "📺", "label": "Nonton TV" },
+            { "gambar": "🛏️", "label": "Tidur" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cuci tangan dengan sabun supaya kuman pergi."
+        }
+      ]
+    },
+    {
+      "id": "bayi-hewan",
+      "nama": "Bayi Hewan",
+      "ikon": "🐣",
+      "level": 1,
+      "soal": [
+        {
+          "id": "bio-1-bayi-01",
+          "tipe": "pilih",
+          "teks": "Bayi ayam keluar dari mana?",
+          "pilihan": [
+            { "gambar": "🌳", "label": "Pohon" },
+            { "gambar": "🥚", "label": "Telur" },
+            { "gambar": "🌊", "label": "Air" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Bayi ayam keluar dari telur. Itu disebut menetas."
+        },
+        {
+          "id": "bio-1-bayi-02",
+          "tipe": "pilih",
+          "teks": "Ini anak siapa?",
+          "gambar": "🐥",
+          "pilihan": [
+            { "gambar": "🐶", "label": "Anjing" },
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🐔", "label": "Ayam" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Itu anak ayam. Anak ayam disebut juga piyik."
+        },
+        {
+          "id": "bio-1-bayi-03",
+          "tipe": "urutkan",
+          "teks": "Urutkan! Dari telur menjadi ayam.",
+          "urutan": [
+            { "gambar": "🥚", "label": "Telur" },
+            { "gambar": "🐣", "label": "Menetas" },
+            { "gambar": "🐔", "label": "Ayam" }
+          ],
+          "penjelasan": "Telur menetas, lalu anak ayam tumbuh menjadi ayam besar."
+        },
+        {
+          "id": "bio-1-bayi-04",
+          "tipe": "kelompokkan",
+          "teks": "Hewan ini bertelur atau melahirkan?",
+          "kelompok": [
+            { "label": "Bertelur", "gambar": "🥚" },
+            { "label": "Melahirkan", "gambar": "🍼" }
+          ],
+          "item": [
+            { "gambar": "🐔", "label": "Ayam", "kelompok": 0 },
+            { "gambar": "🐱", "label": "Kucing", "kelompok": 1 },
+            { "gambar": "🐢", "label": "Penyu", "kelompok": 0 },
+            { "gambar": "🐄", "label": "Sapi", "kelompok": 1 },
+            { "gambar": "🐊", "label": "Buaya", "kelompok": 0 },
+            { "gambar": "🐶", "label": "Anjing", "kelompok": 1 }
+          ],
+          "penjelasan": "Ayam, penyu, dan buaya bertelur. Kucing, sapi, dan anjing melahirkan anaknya."
+        },
+        {
+          "id": "bio-1-bayi-05",
+          "tipe": "pilih",
+          "teks": "Bayi kupu-kupu bentuknya seperti apa?",
+          "pilihan": [
+            { "gambar": "🐟", "label": "Ikan" },
+            { "gambar": "🐛", "label": "Ulat" },
+            { "gambar": "🐦", "label": "Burung" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Bayi kupu-kupu berbentuk ulat. Nanti ulat berubah menjadi kupu-kupu."
+        }
+      ]
+    },
+    {
+      "id": "siklus-hidup",
+      "nama": "Siklus Hidup",
+      "ikon": "🦋",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-siklus-01",
+          "tipe": "urutkan",
+          "teks": "Urutkan siklus hidup kupu-kupu!",
+          "urutan": [
+            { "gambar": "🥚", "label": "Telur" },
+            { "gambar": "🐛", "label": "Ulat" },
+            { "gambar": "img/kepompong.svg", "label": "Kepompong" },
+            { "gambar": "🦋", "label": "Kupu-kupu" }
+          ],
+          "penjelasan": "Telur menetas menjadi ulat. Ulat membuat kepompong, lalu keluar sebagai kupu-kupu. Perubahan bentuk ini disebut metamorfosis sempurna."
+        },
+        {
+          "id": "bio-2-siklus-02",
+          "tipe": "urutkan",
+          "teks": "Urutkan siklus hidup katak!",
+          "urutan": [
+            { "gambar": "🥚", "label": "Telur" },
+            { "gambar": "img/berudu.svg", "label": "Berudu" },
+            { "gambar": "img/katak-muda.svg", "label": "Katak muda" },
+            { "gambar": "🐸", "label": "Katak dewasa" }
+          ],
+          "penjelasan": "Telur katak menetas menjadi berudu yang hidup di air. Berudu tumbuh kaki dan menjadi katak muda yang masih berekor. Akhirnya ekornya hilang dan ia menjadi katak dewasa."
+        },
+        {
+          "id": "bio-2-siklus-03",
+          "tipe": "urutkan",
+          "teks": "Urutkan pertumbuhan ayam!",
+          "urutan": [
+            { "gambar": "🥚", "label": "Telur" },
+            { "gambar": "🐣", "label": "Menetas" },
+            { "gambar": "🐥", "label": "Anak ayam" },
+            { "gambar": "🐔", "label": "Ayam dewasa" }
+          ],
+          "penjelasan": "Ayam tidak mengalami metamorfosis. Anak ayam sudah mirip induknya, hanya lebih kecil."
+        },
+        {
+          "id": "bio-2-siklus-04",
+          "tipe": "pilih",
+          "teks": "Perubahan bentuk dari ulat menjadi kupu-kupu disebut apa?",
+          "pilihan": [
+            { "label": "Metamorfosis" },
+            { "label": "Fotosintesis" },
+            { "label": "Hibernasi" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Metamorfosis artinya perubahan bentuk tubuh saat hewan tumbuh."
+        },
+        {
+          "id": "bio-2-siklus-05",
+          "tipe": "benarsalah",
+          "teks": "Berudu bernapas dengan insang, seperti ikan.",
+          "gambar": "img/berudu.svg",
+          "jawaban": true,
+          "penjelasan": "Benar. Berudu hidup di air dan bernapas dengan insang. Setelah menjadi katak, ia bernapas dengan paru-paru dan kulitnya."
+        },
+        {
+          "id": "bio-2-siklus-06",
+          "tipe": "pilih",
+          "teks": "Di dalam kepompong, ulat sedang apa?",
+          "gambar": "img/kepompong.svg",
+          "pilihan": [
+            { "label": "Tidur selamanya" },
+            { "label": "Berubah menjadi kupu-kupu" },
+            { "label": "Makan banyak daun" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Di dalam kepompong, tubuh ulat berubah total menjadi kupu-kupu."
+        },
+        {
+          "id": "bio-2-siklus-07",
+          "tipe": "benarsalah",
+          "teks": "Ulat yang berubah menjadi kupu-kupu disebut evolusi.",
+          "gambar": "🦋",
+          "jawaban": false,
+          "penjelasan": "Salah. Itu disebut metamorfosis. Evolusi adalah perubahan makhluk hidup selama jutaan tahun, dari generasi ke generasi. Evolusi bukan perubahan satu hewan."
+        },
+        {
+          "id": "bio-2-siklus-08",
+          "tipe": "benarsalah",
+          "teks": "Kupu-kupu sering bertelur di daun yang nanti dimakan ulatnya.",
+          "gambar": "🍃",
+          "jawaban": true,
+          "penjelasan": "Benar. Begitu menetas, ulat langsung punya makanan di dekatnya."
+        }
+      ]
+    },
+    {
+      "id": "pemakan",
+      "nama": "Pemakan Apa?",
+      "ikon": "🦁",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-pemakan-01",
+          "tipe": "kelompokkan",
+          "teks": "Kelompokkan hewan menurut makanannya!",
+          "kelompok": [
+            { "label": "Herbivora", "gambar": "🌿" },
+            { "label": "Karnivora", "gambar": "🍖" },
+            { "label": "Omnivora", "gambar": "🍽️" }
+          ],
+          "item": [
+            { "gambar": "🐄", "label": "Sapi", "kelompok": 0 },
+            { "gambar": "🦁", "label": "Singa", "kelompok": 1 },
+            { "gambar": "🐻", "label": "Beruang", "kelompok": 2 },
+            { "gambar": "🐐", "label": "Kambing", "kelompok": 0 },
+            { "gambar": "🐯", "label": "Harimau", "kelompok": 1 },
+            { "gambar": "🐔", "label": "Ayam", "kelompok": 2 },
+            { "gambar": "🦒", "label": "Jerapah", "kelompok": 0 },
+            { "gambar": "🦈", "label": "Hiu", "kelompok": 1 }
+          ],
+          "penjelasan": "Herbivora makan tumbuhan. Karnivora makan daging. Omnivora makan tumbuhan dan daging. Ayam termasuk omnivora karena makan biji dan juga serangga."
+        },
+        {
+          "id": "bio-2-pemakan-02",
+          "tipe": "pilih",
+          "teks": "Hewan pemakan tumbuhan disebut apa?",
+          "pilihan": [
+            { "label": "Herbivora" },
+            { "label": "Karnivora" },
+            { "label": "Omnivora" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Herbivora artinya pemakan tumbuhan."
+        },
+        {
+          "id": "bio-2-pemakan-03",
+          "tipe": "pilih",
+          "teks": "Manusia makan sayur dan juga daging. Manusia termasuk apa?",
+          "pilihan": [
+            { "label": "Herbivora" },
+            { "label": "Karnivora" },
+            { "label": "Omnivora" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Omnivora makan tumbuhan dan daging, sama seperti manusia."
+        },
+        {
+          "id": "bio-2-pemakan-04",
+          "tipe": "benarsalah",
+          "teks": "Gigi singa tajam untuk merobek daging.",
+          "gambar": "🦁",
+          "jawaban": true,
+          "penjelasan": "Benar. Karnivora punya gigi taring yang tajam."
+        },
+        {
+          "id": "bio-2-pemakan-05",
+          "tipe": "benarsalah",
+          "teks": "Sapi adalah karnivora.",
+          "gambar": "🐄",
+          "jawaban": false,
+          "penjelasan": "Salah. Sapi adalah herbivora. Giginya lebar dan datar untuk mengunyah rumput."
+        },
+        {
+          "id": "bio-2-pemakan-06",
+          "tipe": "pilih",
+          "teks": "Hewan mana yang karnivora?",
+          "pilihan": [
+            { "gambar": "🐇", "label": "Kelinci" },
+            { "gambar": "🐺", "label": "Serigala" },
+            { "gambar": "🐘", "label": "Gajah" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Serigala berburu hewan lain. Kelinci dan gajah makan tumbuhan."
+        }
+      ]
+    },
+    {
+      "id": "rantai-makanan",
+      "nama": "Rantai Makanan",
+      "ikon": "🔗",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-rantai-01",
+          "tipe": "urutkan",
+          "teks": "Urutkan rantai makanan, mulai dari yang dimakan pertama!",
+          "urutan": [
+            { "gambar": "🌾", "label": "Padi" },
+            { "gambar": "🦗", "label": "Belalang" },
+            { "gambar": "🐸", "label": "Katak" },
+            { "gambar": "🐍", "label": "Ular" },
+            { "gambar": "🦅", "label": "Elang" }
+          ],
+          "penjelasan": "Belalang makan padi, katak makan belalang, ular makan katak, dan elang makan ular."
+        },
+        {
+          "id": "bio-2-rantai-02",
+          "tipe": "urutkan",
+          "teks": "Urutkan rantai makanan ini!",
+          "urutan": [
+            { "gambar": "🌱", "label": "Daun" },
+            { "gambar": "🐛", "label": "Ulat" },
+            { "gambar": "🐦", "label": "Burung" },
+            { "gambar": "🐍", "label": "Ular" }
+          ],
+          "penjelasan": "Ulat makan daun, burung makan ulat, dan ular memangsa burung."
+        },
+        {
+          "id": "bio-2-rantai-03",
+          "tipe": "pilih",
+          "teks": "Tumbuhan disebut produsen. Mengapa?",
+          "pilihan": [
+            { "label": "Membuat makanannya sendiri" },
+            { "label": "Memakan hewan lain" },
+            { "label": "Tidak butuh air" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tumbuhan membuat makanannya sendiri dengan bantuan cahaya matahari."
+        },
+        {
+          "id": "bio-2-rantai-04",
+          "tipe": "pilih",
+          "teks": "Dari mana tumbuhan mendapat energi untuk membuat makanan?",
+          "pilihan": [
+            { "gambar": "🌙", "label": "Bulan" },
+            { "gambar": "☀️", "label": "Matahari" },
+            { "gambar": "🪨", "label": "Batu" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Energi dalam rantai makanan berasal dari cahaya matahari."
+        },
+        {
+          "id": "bio-2-rantai-05",
+          "tipe": "benarsalah",
+          "teks": "Jika semua katak hilang, belalang bisa menjadi terlalu banyak.",
+          "gambar": "🦗",
+          "jawaban": true,
+          "penjelasan": "Benar. Tanpa katak, tidak ada yang memakan belalang. Belalang bisa merusak sawah."
+        },
+        {
+          "id": "bio-2-rantai-06",
+          "tipe": "pilih",
+          "teks": "Jamur dan bakteri menguraikan tumbuhan dan hewan yang mati. Mereka disebut apa?",
+          "pilihan": [
+            { "label": "Produsen" },
+            { "label": "Pemangsa" },
+            { "label": "Pengurai" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Pengurai mengubah makhluk yang mati menjadi tanah yang subur."
+        }
+      ]
+    },
+    {
+      "id": "organ-tubuh",
+      "nama": "Organ Tubuh",
+      "ikon": "🫀",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-organ-01",
+          "tipe": "cocokkan",
+          "teks": "Cocokkan organ dengan tugasnya!",
+          "pasangan": [
+            [
+              { "gambar": "🫀", "label": "Jantung" },
+              { "label": "Memompa darah" }
+            ],
+            [{ "gambar": "🫁", "label": "Paru-paru" }, { "label": "Bernapas" }],
+            [{ "gambar": "🧠", "label": "Otak" }, { "label": "Berpikir" }],
+            [
+              { "gambar": "🦴", "label": "Tulang" },
+              { "label": "Menopang tubuh" }
+            ]
+          ],
+          "penjelasan": "Setiap organ punya tugas masing-masing. Mereka bekerja sama setiap hari."
+        },
+        {
+          "id": "bio-2-organ-02",
+          "tipe": "pilih",
+          "teks": "Organ apa yang memompa darah ke seluruh tubuh?",
+          "pilihan": [
+            { "gambar": "🫁", "label": "Paru-paru" },
+            { "gambar": "🧠", "label": "Otak" },
+            { "gambar": "🫀", "label": "Jantung" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Jantung memompa darah. Coba rasakan detaknya di dadamu!"
+        },
+        {
+          "id": "bio-2-organ-03",
+          "tipe": "pilih",
+          "teks": "Makanan dicerna di mana?",
+          "pilihan": [
+            { "label": "Lambung dan usus" },
+            { "label": "Paru-paru" },
+            { "label": "Otak" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Makanan masuk dari mulut ke lambung, lalu ke usus. Di sana makanan dicerna."
+        },
+        {
+          "id": "bio-2-organ-04",
+          "tipe": "benarsalah",
+          "teks": "Jantung berhenti bekerja saat kita tidur.",
+          "gambar": "🫀",
+          "jawaban": false,
+          "penjelasan": "Salah. Jantung terus berdetak siang dan malam, bahkan saat kita tidur."
+        },
+        {
+          "id": "bio-2-organ-05",
+          "tipe": "pilih",
+          "teks": "Berapa jumlah tulang di tubuh orang dewasa?",
+          "pilihan": [
+            { "label": "50" },
+            { "label": "206" },
+            { "label": "1000" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Orang dewasa punya 206 tulang."
+        },
+        {
+          "id": "bio-2-organ-06",
+          "tipe": "benarsalah",
+          "teks": "Bayi punya lebih banyak tulang daripada orang dewasa.",
+          "gambar": "👶",
+          "jawaban": true,
+          "penjelasan": "Benar. Bayi lahir dengan sekitar 270 tulang. Sebagian tulang menyatu saat bayi tumbuh besar."
+        },
+        {
+          "id": "bio-2-organ-07",
+          "tipe": "benarsalah",
+          "teks": "Otak mengatur gerakan tubuh kita.",
+          "gambar": "🧠",
+          "jawaban": true,
+          "penjelasan": "Benar. Otak mengirim pesan lewat saraf ke seluruh tubuh."
+        }
+      ]
+    },
+    {
+      "id": "tumbuhan",
+      "nama": "Tumbuhan",
+      "ikon": "🌻",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-tumbuhan-01",
+          "tipe": "cocokkan",
+          "teks": "Cocokkan bagian tumbuhan dengan tugasnya!",
+          "pasangan": [
+            [
+              { "gambar": "img/akar.svg", "label": "Akar" },
+              { "label": "Menyerap air dari tanah" }
+            ],
+            [
+              { "gambar": "🍃", "label": "Daun" },
+              { "label": "Membuat makanan" }
+            ],
+            [
+              { "gambar": "🪵", "label": "Batang" },
+              { "label": "Mengalirkan air dan makanan" }
+            ],
+            [{ "gambar": "🌸", "label": "Bunga" }, { "label": "Membuat biji" }]
+          ],
+          "penjelasan": "Akar menyerap air, batang mengalirkannya, daun membuat makanan, dan bunga membuat biji."
+        },
+        {
+          "id": "bio-2-tumbuhan-02",
+          "tipe": "pilih",
+          "teks": "Apa yang dibutuhkan tumbuhan untuk tumbuh?",
+          "pilihan": [
+            { "label": "Gula dan susu" },
+            { "label": "Cahaya, air, dan udara" },
+            { "label": "Gelap dan es" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Tumbuhan butuh cahaya matahari, air, udara, dan zat dari tanah."
+        },
+        {
+          "id": "bio-2-tumbuhan-03",
+          "tipe": "pilih",
+          "teks": "Proses tumbuhan membuat makanannya sendiri disebut apa?",
+          "pilihan": [
+            { "label": "Metamorfosis" },
+            { "label": "Hibernasi" },
+            { "label": "Fotosintesis" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Foto artinya cahaya. Sintesis artinya menyusun. Tumbuhan menyusun makanan dengan bantuan cahaya."
+        },
+        {
+          "id": "bio-2-tumbuhan-04",
+          "tipe": "benarsalah",
+          "teks": "Tumbuhan menghasilkan oksigen yang kita hirup.",
+          "gambar": "🌳",
+          "jawaban": true,
+          "penjelasan": "Benar. Saat fotosintesis, tumbuhan melepaskan oksigen ke udara."
+        },
+        {
+          "id": "bio-2-tumbuhan-05",
+          "tipe": "benarsalah",
+          "teks": "Jamur adalah tumbuhan.",
+          "gambar": "🍄",
+          "jawaban": false,
+          "penjelasan": "Salah. Jamur tidak punya daun hijau dan tidak bisa berfotosintesis. Jamur punya kelompok sendiri."
+        },
+        {
+          "id": "bio-2-tumbuhan-06",
+          "tipe": "pilih",
+          "teks": "Zat hijau daun yang membantu fotosintesis disebut apa?",
+          "pilihan": [
+            { "label": "Klorofil" },
+            { "label": "Oksigen" },
+            { "label": "Nektar" }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Klorofil membuat daun berwarna hijau dan menangkap cahaya matahari."
+        },
+        {
+          "id": "bio-2-tumbuhan-07",
+          "tipe": "urutkan",
+          "teks": "Urutkan pertumbuhan tanaman!",
+          "urutan": [
+            { "gambar": "img/biji.svg", "label": "Biji" },
+            { "gambar": "🌱", "label": "Kecambah" },
+            { "gambar": "🌿", "label": "Tanaman muda" },
+            { "gambar": "🌻", "label": "Berbunga" }
+          ],
+          "penjelasan": "Biji tumbuh menjadi kecambah, lalu tanaman muda, lalu tanaman dewasa yang berbunga."
+        },
+        {
+          "id": "bio-2-tumbuhan-08",
+          "tipe": "benarsalah",
+          "teks": "Kaktus menyimpan air di batangnya yang tebal.",
+          "gambar": "🌵",
+          "jawaban": true,
+          "penjelasan": "Benar. Karena itu kaktus bisa hidup di gurun yang jarang hujan."
+        }
+      ]
+    },
+    {
+      "id": "kelompok-hewan",
+      "nama": "Kelompok Hewan",
+      "ikon": "🐾",
+      "level": 2,
+      "soal": [
+        {
+          "id": "bio-2-kelompok-01",
+          "tipe": "kelompokkan",
+          "teks": "Masukkan hewan ke kelompoknya!",
+          "kelompok": [
+            { "label": "Mamalia", "gambar": "🍼" },
+            { "label": "Burung", "gambar": "🪶" },
+            { "label": "Reptil", "gambar": "🦎" },
+            { "label": "Amfibi", "gambar": "🐸" },
+            { "label": "Ikan", "gambar": "🐟" }
+          ],
+          "item": [
+            { "gambar": "🐋", "label": "Paus", "kelompok": 0 },
+            { "gambar": "🐧", "label": "Penguin", "kelompok": 1 },
+            { "gambar": "🐊", "label": "Buaya", "kelompok": 2 },
+            { "gambar": "🐸", "label": "Katak", "kelompok": 3 },
+            { "gambar": "🦈", "label": "Hiu", "kelompok": 4 },
+            { "gambar": "🦇", "label": "Kelelawar", "kelompok": 0 },
+            { "gambar": "🐢", "label": "Kura-kura", "kelompok": 2 }
+          ],
+          "penjelasan": "Paus dan kelelawar menyusui anaknya, jadi mereka mamalia. Penguin punya bulu, jadi ia burung."
+        },
+        {
+          "id": "bio-2-kelompok-02",
+          "tipe": "benarsalah",
+          "teks": "Paus adalah ikan.",
+          "gambar": "🐋",
+          "jawaban": false,
+          "penjelasan": "Salah. Paus adalah mamalia. Paus bernapas dengan paru-paru dan menyusui anaknya."
+        },
+        {
+          "id": "bio-2-kelompok-03",
+          "tipe": "benarsalah",
+          "teks": "Kelelawar adalah burung karena bisa terbang.",
+          "gambar": "🦇",
+          "jawaban": false,
+          "penjelasan": "Salah. Kelelawar adalah mamalia. Kelelawar berbulu rambut dan menyusui anaknya."
+        },
+        {
+          "id": "bio-2-kelompok-04",
+          "tipe": "pilih",
+          "teks": "Apa ciri utama mamalia?",
+          "pilihan": [
+            { "label": "Bernapas dengan insang" },
+            { "label": "Menyusui anaknya" },
+            { "label": "Punya sisik" }
+          ],
+          "jawaban": 1,
+          "penjelasan": "Semua mamalia menyusui anaknya. Manusia juga mamalia."
+        },
+        {
+          "id": "bio-2-kelompok-05",
+          "tipe": "pilih",
+          "teks": "Berapa jumlah kaki serangga?",
+          "gambar": "🐞",
+          "pilihan": [{ "label": "4" }, { "label": "6" }, { "label": "8" }],
+          "jawaban": 1,
+          "penjelasan": "Semua serangga punya 6 kaki."
+        },
+        {
+          "id": "bio-2-kelompok-06",
+          "tipe": "benarsalah",
+          "teks": "Laba-laba termasuk serangga.",
+          "gambar": "🕷️",
+          "jawaban": false,
+          "penjelasan": "Salah. Laba-laba punya 8 kaki, sedangkan serangga punya 6 kaki. Laba-laba punya kelompok sendiri."
+        },
+        {
+          "id": "bio-2-kelompok-07",
+          "tipe": "pilih",
+          "teks": "Katak bisa hidup di air dan di darat. Katak termasuk kelompok apa?",
+          "pilihan": [
+            { "label": "Reptil" },
+            { "label": "Ikan" },
+            { "label": "Amfibi" }
+          ],
+          "jawaban": 2,
+          "penjelasan": "Amfibi artinya hidup di dua alam, yaitu air dan darat."
+        }
+      ]
+    }
+  ],
+  "koleksi": [
+    {
+      "id": "kucing",
+      "nama": "Kucing",
+      "gambar": "🐱",
+      "fakta": "Kucing bisa tidur sekitar 12 sampai 16 jam setiap hari."
+    },
+    {
+      "id": "sapi",
+      "nama": "Sapi",
+      "gambar": "🐄",
+      "fakta": "Lambung sapi punya 4 ruang untuk mencerna rumput."
+    },
+    {
+      "id": "ayam",
+      "nama": "Ayam",
+      "gambar": "🐔",
+      "fakta": "Burung, termasuk ayam, adalah kerabat dekat dinosaurus."
+    },
+    {
+      "id": "katak",
+      "nama": "Katak",
+      "gambar": "🐸",
+      "fakta": "Katak tidak minum dengan mulut. Katak menyerap air lewat kulitnya."
+    },
+    {
+      "id": "kupu",
+      "nama": "Kupu-kupu",
+      "gambar": "🦋",
+      "fakta": "Kupu-kupu merasakan makanan dengan kakinya."
+    },
+    {
+      "id": "lebah",
+      "nama": "Lebah",
+      "gambar": "🐝",
+      "fakta": "Lebah membuat madu dan membantu bunga membuat biji."
+    },
+    {
+      "id": "semut",
+      "nama": "Semut",
+      "gambar": "🐜",
+      "fakta": "Semut bisa mengangkat benda yang jauh lebih berat dari tubuhnya."
+    },
+    {
+      "id": "gajah",
+      "nama": "Gajah",
+      "gambar": "🐘",
+      "fakta": "Gajah adalah hewan darat terbesar. Belalainya bisa mengambil makanan dan menyemprotkan air."
+    },
+    {
+      "id": "jerapah",
+      "nama": "Jerapah",
+      "gambar": "🦒",
+      "fakta": "Jerapah adalah hewan tertinggi di dunia."
+    },
+    {
+      "id": "paus",
+      "nama": "Paus Biru",
+      "gambar": "🐋",
+      "fakta": "Paus biru adalah hewan terbesar yang pernah diketahui, lebih besar dari dinosaurus."
+    },
+    {
+      "id": "lumba",
+      "nama": "Lumba-lumba",
+      "gambar": "🐬",
+      "fakta": "Lumba-lumba bernapas dengan paru-paru. Ia harus naik ke permukaan untuk mengambil udara."
+    },
+    {
+      "id": "gurita",
+      "nama": "Gurita",
+      "gambar": "🐙",
+      "fakta": "Gurita punya 3 jantung dan 8 lengan."
+    },
+    {
+      "id": "burunghantu",
+      "nama": "Burung Hantu",
+      "gambar": "🦉",
+      "fakta": "Burung hantu bisa memutar kepalanya sangat jauh, hampir sampai ke belakang."
+    },
+    {
+      "id": "penguin",
+      "nama": "Penguin",
+      "gambar": "🐧",
+      "fakta": "Penguin adalah burung yang tidak bisa terbang, tetapi jago berenang."
+    },
+    {
+      "id": "kura",
+      "nama": "Kura-kura",
+      "gambar": "🐢",
+      "fakta": "Tempurung kura-kura menyatu dengan tulang punggung dan tulang rusuknya."
+    },
+    {
+      "id": "unta",
+      "nama": "Unta",
+      "gambar": "🐪",
+      "fakta": "Punuk unta menyimpan lemak, bukan air."
+    },
+    {
+      "id": "kelelawar",
+      "nama": "Kelelawar",
+      "gambar": "🦇",
+      "fakta": "Kelelawar adalah satu-satunya mamalia yang bisa terbang."
+    },
+    {
+      "id": "hiu",
+      "nama": "Hiu",
+      "gambar": "🦈",
+      "fakta": "Hiu sudah hidup di Bumi sejak sebelum zaman dinosaurus."
+    },
+    {
+      "id": "cheetah",
+      "nama": "Cheetah",
+      "gambar": "🐆",
+      "fakta": "Cheetah adalah hewan darat tercepat di dunia."
+    },
+    {
+      "id": "kuda",
+      "nama": "Kuda",
+      "gambar": "🐴",
+      "fakta": "Kuda bisa tidur sambil berdiri."
+    },
+    {
+      "id": "ular",
+      "nama": "Ular",
+      "gambar": "🐍",
+      "fakta": "Ular mencium bau dengan bantuan lidahnya yang bercabang."
+    },
+    {
+      "id": "kaktus",
+      "nama": "Kaktus",
+      "gambar": "🌵",
+      "fakta": "Duri kaktus sebenarnya adalah daun yang berubah bentuk."
+    },
+    {
+      "id": "jamur",
+      "nama": "Jamur",
+      "gambar": "🍄",
+      "fakta": "Jamur bukan tumbuhan dan bukan hewan. Jamur punya kelompok sendiri."
+    },
+    {
+      "id": "pohon",
+      "nama": "Pohon",
+      "gambar": "🌳",
+      "fakta": "Pohon menghasilkan oksigen yang kita hirup setiap hari."
+    },
+    {
+      "id": "komodo",
+      "nama": "Komodo",
+      "gambar": "🦎",
+      "langka": true,
+      "fakta": "Komodo adalah kadal terbesar di dunia. Ia hanya hidup di Pulau Komodo dan pulau sekitarnya di Nusa Tenggara Timur."
+    },
+    {
+      "id": "orangutan",
+      "nama": "Orangutan",
+      "gambar": "🦧",
+      "langka": true,
+      "fakta": "Orangutan artinya orang hutan. Kera besar ini hidup di hutan Sumatra dan Kalimantan."
+    },
+    {
+      "id": "badakjawa",
+      "nama": "Badak Jawa",
+      "gambar": "🦏",
+      "langka": true,
+      "fakta": "Badak Jawa sangat langka. Badak ini hanya tersisa di Taman Nasional Ujung Kulon, Banten."
+    },
+    {
+      "id": "anoa",
+      "nama": "Anoa",
+      "gambar": "🐃",
+      "langka": true,
+      "fakta": "Anoa adalah kerbau kecil yang hanya ada di Sulawesi."
+    },
+    {
+      "id": "cenderawasih",
+      "nama": "Cenderawasih",
+      "gambar": "🐦",
+      "langka": true,
+      "fakta": "Cenderawasih dari Papua dijuluki burung surga karena bulunya sangat indah."
+    },
+    {
+      "id": "jalakbali",
+      "nama": "Jalak Bali",
+      "gambar": "🕊️",
+      "langka": true,
+      "fakta": "Jalak Bali berbulu putih dengan kulit biru di sekitar matanya. Burung ini hanya ada di Bali."
+    },
+    {
+      "id": "tarsius",
+      "nama": "Tarsius",
+      "gambar": "🐒",
+      "langka": true,
+      "fakta": "Tarsius dari Sulawesi sangat kecil dan bermata besar. Ia aktif di malam hari."
+    },
+    {
+      "id": "rafflesia",
+      "nama": "Rafflesia",
+      "gambar": "🌺",
+      "langka": true,
+      "fakta": "Rafflesia arnoldii adalah bunga tunggal terbesar di dunia. Bunga ini tumbuh di hutan Sumatra."
+    },
+    {
+      "id": "harimausumatra",
+      "nama": "Harimau Sumatra",
+      "gambar": "🐅",
+      "langka": true,
+      "fakta": "Harimau Sumatra adalah satu-satunya harimau yang masih hidup di Indonesia."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "namaAplikasi": "Jelajah Ilmu",
+  "versiKonten": "1.0.0",
+  "profil": [
+    {
+      "id": "harun",
+      "nama": "Harun",
+      "level": [1],
+      "warna": "#2E9BFF",
+      "kecepatanSuara": 0.85,
+      "soalPerRonde": 5,
+      "batasMenitHarian": 20,
+      "bantuanSetelahSalah": 2
+    },
+    {
+      "id": "shanum",
+      "nama": "Shanum",
+      "level": [2],
+      "warna": "#FF5C9A",
+      "kecepatanSuara": 1.0,
+      "soalPerRonde": 6,
+      "batasMenitHarian": 30,
+      "bantuanSetelahSalah": 3
+    }
+  ],
+  "partner": [
+    {
+      "id": "embun",
+      "telur": "Telur Biru",
+      "petunjuk": "Telur biru ini berisi monster air yang suka berenang.",
+      "warna": "#4FC3F7",
+      "warnaGelap": "#0277BD",
+      "nama": ["Telur Biru", "Embun", "Tirta", "Samudra"]
+    },
+    {
+      "id": "tunas",
+      "telur": "Telur Hijau",
+      "petunjuk": "Telur hijau ini berisi monster tumbuhan yang suka matahari.",
+      "warna": "#8BD46A",
+      "warnaGelap": "#2E7D32",
+      "nama": ["Telur Hijau", "Tunas", "Dahan", "Rimba"]
+    },
+    {
+      "id": "awan",
+      "telur": "Telur Ungu",
+      "petunjuk": "Telur ungu ini berisi monster awan yang bisa membuat hujan.",
+      "warna": "#B9A4F0",
+      "warnaGelap": "#5E35B1",
+      "nama": ["Telur Ungu", "Kabut", "Mega", "Guntur"]
+    }
+  ],
+  "bintangTahap": [0, 3, 40, 120],
+  "bonusRonde": 2,
+  "peluangKartuLangka": 0.25,
+  "pujian": [
+    "Hebat!",
+    "Pintar sekali!",
+    "Betul!",
+    "Keren!",
+    "Luar biasa!",
+    "Jawabanmu tepat!"
+  ],
+  "semangat": [
+    "Hampir! Coba lagi ya.",
+    "Belum tepat. Ayo coba lagi!",
+    "Tidak apa-apa. Coba yang lain."
+  ],
+  "aktivitasIstirahat": [
+    "Cari 3 benda berwarna hijau di rumah!",
+    "Lompat seperti katak 10 kali!",
+    "Cari semut atau serangga di luar rumah bersama Ayah atau Bunda.",
+    "Gambar hewan kesukaanmu di kertas!",
+    "Minum air putih, lalu peluk Ayah atau Bunda!",
+    "Siram tanaman di rumah, yuk!"
+  ]
+}

@@ -1,0 +1,99 @@
+/* Service worker: menyimpan aplikasi di perangkat supaya bisa dipakai offline.
+   Setiap kali mengubah kode (js, css, html), naikkan angka VERSI agar perangkat mengambil versi baru.
+   File data (.json) selalu dicoba ambil dari internet dulu, lalu memakai salinan offline jika gagal. */
+const VERSI = "jelajah-ilmu-v1";
+const ASET = [
+  "./",
+  "index.html",
+  "css/style.css",
+  "js/partner.js",
+  "js/app.js",
+  "manifest.webmanifest",
+  "data/pengaturan.json",
+  "data/mapel.json",
+  "data/biologi.json",
+  "img/kepompong.svg",
+  "img/berudu.svg",
+  "img/katak-muda.svg",
+  "img/akar.svg",
+  "img/biji.svg",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(
+    caches
+      .open(VERSI)
+      .then((c) => c.addAll(ASET))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k !== VERSI).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+function denganBatasWaktu(promise, ms) {
+  return new Promise((ok, gagal) => {
+    const t = setTimeout(() => gagal(new Error("timeout")), ms);
+    promise.then(
+      (r) => {
+        clearTimeout(t);
+        ok(r);
+      },
+      (e) => {
+        clearTimeout(t);
+        gagal(e);
+      },
+    );
+  });
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin)
+    return;
+  const url = new URL(req.url);
+
+  if (url.pathname.endsWith(".json")) {
+    // Data: internet dulu (agar konten baru cepat masuk), salinan offline sebagai cadangan.
+    e.respondWith(
+      denganBatasWaktu(fetch(req, { cache: "no-cache" }), 3000)
+        .then((res) => {
+          if (res.ok) {
+            const salin = res.clone();
+            caches.open(VERSI).then((c) => c.put(req, salin));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true })),
+    );
+    return;
+  }
+
+  // Kode dan gambar: salinan offline dulu, internet sebagai cadangan.
+  e.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(
+      (ada) =>
+        ada ||
+        fetch(req).then((res) => {
+          if (res.ok) {
+            const salin = res.clone();
+            caches.open(VERSI).then((c) => c.put(req, salin));
+          }
+          return res;
+        }),
+    ),
+  );
+});
