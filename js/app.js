@@ -1369,67 +1369,66 @@ function laporan(d,p) {
 
 
 
-// Articulated solar dragon. Local coordinates are relative to the breastplate.
-function surya(t=0, still=true){
- const pi=Math.PI, sin=Math.sin, u=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))), ease=(a,b)=>(1-Math.cos(pi*u(a,b)))/2;
- const draw=ease(.3,1.7), strike=ease(1.75,2.12), rest=ease(3.4,4.65), power=draw-rest, thrust=strike-rest;
- const gold='#ffc442', red='#de3827', ink='#261628', light='#fff6aa', metal='#413049';
- const path=(d,f,sw=2,c=ink)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+sw+'" stroke-linejoin="round"/>';
- const group=(tr,body)=>'<g transform="'+tr+'">'+body+'</g>',at=(x,y,b)=>group('translate('+x+' '+y+')',b),rot=(a,b)=>group('rotate('+a+')',b);
- const dot=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
- const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const sun=(r)=>repeat(12,i=>rot(i*30,path('M-3 -'+r+'l3 -10 3 10Z',gold,0)))+dot(0,0,r,gold)+dot(0,0,r-3,red)+dot(0,0,r-6,light);
- const wing=repeat(9,i=>rot(14*i-67,path('M0 0 Q48 -45 116 -23 Q95 -22 86 -10 L104 -14 Q75 16 0 9Z',i%2?'#f8541a':gold,1,'#ac2a22')+path('M10 0Q70 -26 109 -22Q74 -15 61 0Z',i%2?gold:light,0)+path('M0 0Q35 -14 60 -10L42 2L51 1L4 14Z',red,1,'#961833')));
- const leg=path('M-12 0L17 -11L29 27L20 37L31 65L49 74L-1 74L5 37Z',metal)+path('M-13 0L17 -10L25 16L8 26Z M0 39L18 32L29 60L6 65Z',red)+path('M-4 29L16 19L28 28L14 42Z M4 64L26 57L48 73L23 68L30 74H0Z',gold);
- const head=path('M-18 8L-32 -8L-15 -5L-29 -22L-4 -13L6 -23L11 -12L34 -10L45 -17L52 -10L46 3L14 15L6 31L-20 20L-9 5L-31 13Z',red)+path('M-2 -10Q-46 -5 -45 -36Q-35 -19 8 -19L15 -10Z',metal)+path('M-42 -31L-20 -18L-28 -12Z M-19 -4L12 -17L25 -13L7 -10L-25 6Z',gold,1)+path('M0 4L47 -10L51 -5L44 5L17 15L8 30L-2 22Z','#ffe09e',1)+path('M5 -7L21 -8L14 -1L9 -2Z','#64ffff',1)+dot(14,-5,2,ink)+dot(44,-13,1.6,ink)+path('M21 5L47 -3','none',1);
- const angle=-22-27*power+49*thrust;
- const spear=path('M-152 0L-126 -9L-116 -4H91L125 -16L115 -6L171 0L115 6L125 16L91 4H-116L-126 9Z',gold)+path('M-120 -2H100V2H-120Z',metal,0)+path('M112 -4L166 0L112 4Z',light,0)+at(111,0,rot(t*120,sun(13)))+dot(111,0,21*power,'#fff99790')+dot(111,0,10*power,'white');
- let body=path('M-9 50Q-110 100 -131 29Q-155 127 18 81Z',red)+at(-131,34,rot(9*sin(t*7),path('M0 8Q-42 -7 -9 -49L-12 -22L3 -39Q24 -17 0 8Z',gold,1,red)));
- for(const sign of [-1,1])body+=group('scale('+sign+' 1)',at(25,-6,rot(-21+13*sin(4*t)+18*thrust-12*power,wing))+at(14,51,rot(-sign*thrust*12,leg)));
- body+=at(3,-62,rot(18*t,sun(44)))+at(2,-60,rot(-9*power+14*thrust,head));
- body+=path('M-52 -19L-10 -10L0 -22L10 -10L50 -21L33 18L22 49L42 106L0 89L-40 107L-24 46L-32 20Z',red)+path('M-53 -19L-9 -5L0 -20L10 -4L48 -20L22 11L0 32L-22 10Z M-26 30L0 44L24 30L0 64Z',gold)+path('M-19 45L0 59L18 44L1 112Z','#911935')+path('M0 65L7 76L0 93L-7 76Z',gold,1)+sun(19);
- const x=8+thrust*39-power*12,y=28-thrust*27;
- const arm=(a,b,c,d)=>{let dx=c-a,dy=d-b,len=Math.hypot(dx,dy),h=Math.sqrt(Math.max(0,47**2-len**2/4)),ex=(a+c)/2-h*dy/len,ey=(b+d)/2+h*dx/len;
- return path('M'+a+' '+b+'L'+ex+' '+ey+'L'+c+' '+d,'none',17,metal)+dot(ex,ey,10,gold)+dot(a,b,15,ink)+dot(a,b,12,red)+dot(a,b,7,gold)+dot(c,d,11,ink)+dot(c,d,8,red)};
- const grip=(i)=>arm(i*38,-2,x+i*35*Math.cos(angle*pi/180),y+i*35*sin(angle*pi/180));
- body+=grip(1)+dot(0,0,power*33,'#fff88570')+dot(0,0,power*17,'white')+at(x,y,rot(angle,spear))+grip(-1);
- return body;
+const atlasFajar="js/arunika.jpg";
+function rupa(pt,t){
+ if(pt.id!=="api"||t!==4)return gambarPartner(pt,t);
+ return '<svg class="svg-partner" viewBox="0 0 352 352" role="img" aria-label="Arunika" style="border-radius:24%;overflow:hidden"><image href="'+atlasFajar+'" width="1448" height="1086" x="-5" y="-5"/></svg>';
 }
 function pentas(preview=false){
  if(document.querySelector('#fajar'))return;
  const box=document.createElement('dialog');
  box.id='fajar';
- box.style.cssText='width:min(96vw,800px);max-height:95dvh;margin:auto;padding:0;border:1px solid #edb552;border-radius:24px;text-align:center;background:#161531;color:#fff2cc;box-shadow:0 0 0 120vmax #09051ed9';
- box.innerHTML='<div style="padding:18px 0 6px;letter-spacing:3px;font:bold 12px sans-serif">'+(preview?'PRATINJAU':'JURUS BARU')+' · ARUNIKA</div><strong style="font:bold 30px Georgia;color:#ffca65">Tombak Fajar</strong><svg viewBox="0 0 720 410" style="display:block;width:100%;max-height:56dvh"><defs><linearGradient id="langit" x2="0" y2="1"><stop stop-color="#161531"/><stop offset="1" stop-color="#94345a"/></linearGradient></defs><rect width="720" height="410" fill="url(#langit)"/><g id="cakra"></g></svg><p style="color:white;margin:10px;padding:0 10px" id="cerita"></p><button class="tombol-kecil">Ulangi</button> <button class="tombol-kecil">Tutup</button><div style="height:16px"></div>';
+ box.style.cssText='width:min(94vw,510px);max-height:96dvh;margin:auto;padding:0;border:1px solid #bc7838;border-radius:22px;text-align:center;background:#100e22;color:#fff2cc;box-shadow:0 0 0 120vmax #070519eb';
+ box.innerHTML='<div style="padding:13px 0 9px;letter-spacing:3px;font:bold 11px sans-serif;color:#ffd487">'+(preview?'PRATINJAU':'JURUS BARU')+' · ARUNIKA</div><canvas width="720" height="720" style="display:block;width:min(100%,60dvh);margin:auto" aria-label="Arunika mengayunkan Tombak Fajar"></canvas><p style="color:white;margin:9px auto;max-width:38ch;min-height:2.6em;padding:0 12px;font:16px/1.3 sans-serif">Memuat Arunika…</p><button class="tombol-kecil">Ulangi</button> <button class="tombol-kecil">Tutup</button><div style="height:14px"></div>';
  document.body.append(box);box.showModal();
- const stage=box.querySelector('#cakra'),label=box.querySelector('#cerita');
- let id,prev=S.kembali;
+ const c=box.querySelector('canvas').getContext('2d'),caption=box.querySelector('p'),pic=new Image(),prev=S.kembali;
+ let id;
  function close(){cancelAnimationFrame(id);box.remove();S.kembali=prev}
  S.kembali=close;box.oncancel=close;
+ const buttons=box.querySelectorAll('button');
+ buttons[0].onclick=play;buttons[1].onclick=close;
+ pic.onload=play;pic.onerror=()=>caption.textContent="Gambar belum termuat. Buka lagi saat terhubung internet.";pic.src=atlasFajar;
  function play(){
+ if(!pic.naturalWidth||!box.isConnected)return;
  cancelAnimationFrame(id);
  const start=performance.now(),simple=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let last=-100;
+ const times=[0,.72,.85,.98,1.34,1.46,1.82,2.59,2.68,2.78,3.48,3.86];
+ const tips=[[325,55],[308,97],[299,161],[310,210],[326,43],[302,25],[267,30],[330,184],[318,168],[285,163],[305,165],[308,92]];
+ function light(x,y,r,a){
+ if(a<=0)return;
+ const g=c.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,'rgba(255,255,220,'+a+')');g.addColorStop(.27,'rgba(255,174,28,'+a*.72+')');g.addColorStop(1,'rgba(255,60,0,0)');
+ c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+ }
  function frame(now){
  if(!box.isConnected)return;
- const t=simple?5:Math.min(5,(now-start)/1000);
- if(t<5)id=requestAnimationFrame(frame);
- if(now-last<39&&t<5)return;last=now;
- const k=Math.max(0,Math.min(1,(t-2.08)*1.6)),rise=Math.max(0,Math.min(1,(t-2.6)/1.65)),glow=Math.sin(Math.PI*k);
- const cy=315-194*rise;
- let scene='<rect width="720" height="410" opacity="'+rise*.77+'" fill="#ff8235"/>';
- for(let i=0;i<60;i++)scene+='<circle cx="'+(i*113%720)+'" cy="'+((i*43+500-t*19)%400)+'" r="'+(1+i%3)+'" fill="#ffe57d" opacity=".62"/>';
- scene+='<g transform="translate(583 '+cy+')" opacity="'+rise+'"><circle r="104" fill="#ffdb6a" opacity=".3"/><circle r="72" fill="#ffcf53"/><circle r="63" fill="#fff6bb"/></g><path fill="#5a3351" d="M0 220L100 151L240 287L408 188L565 313L720 188V410H0Z"/><path fill="#231b39" d="M0 252L152 345L332 272L543 362L720 264V410H0Z"/>';
- scene+='<g transform="translate('+(236+38*glow)+' '+(213+5*Math.sin(5*t)-19*glow)+')">'+surya(t)+'</g>';
- if(glow>0)scene+='<path d="M394 214 Q510 147 '+(405+180*k)+' 299" stroke="#ff9719" stroke-width="'+glow*42+'" fill="none"/><path d="M394 214 Q510 147 '+(405+180*k)+' 299" stroke="white" stroke-width="'+glow*14+'" fill="none"/>';
- stage.innerHTML=scene;
- label.textContent=t<1.8?'Bintang belajarmu mengisi inti surya.':t<3?'Tombak Fajar, terangi lembah!':'Fajar tiba! Bumi berputar sehingga Matahari tampak terbit di timur.';
+ const t=simple?5.4:Math.min(5.4,(now-start)/1000),u=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=(a,b)=>(1-Math.cos(Math.PI*u(a,b)))/2;
+ const i=times.filter(x=>x<=t).length-1,charge=ease(1.4,2.58)-ease(2.7,3.55),hit=u(2.68,2.78)-ease(2.8,3.5);
+ const zoom=1+.12*ease(0,1.29)-.12*ease(1.3,1.58)+.06*charge+.05*hit;
+ c.save();c.translate(360+hit*7*Math.sin(78*t),360+hit*5*Math.cos(69*t));c.scale(zoom,zoom);c.translate(-360,-360);
+ c.drawImage(pic,i%4*362+4,Math.floor(i/4)*362+4,354,354,0,0,720,720);
+ c.globalCompositeOperation='lighter';
+ let [x,y]=tips[i].map(n=>(n-4)*720/354);
+ light(x,y,75+charge*105,.24+.45*charge);
+ for(let j=0;j<64;j++){
+ const f=(j*.618+t*.77)%1,angle=j*2.4+t*2.8;
+ if(charge>0)light(x+Math.cos(angle)*f*265,y+Math.sin(angle)*f*220,3+j%6,charge*(1-f));
+ const py=745-((j*97+t*(50+j%7*14))%790);
+ light((j*193+24*Math.sin(j+t*2))%720,py,3+j%6,.64);
+ if(hit>0){
+ c.fillStyle='rgba(255,190,88,'+hit*.48+')';
+ c.fillRect((j*73+t*1800)%980-200,j*67%720,50+j*2,1+j%3);
+ }
+ }
+ light(715,330,370,hit*.78);c.restore();
+ const end=ease(3.85,5.1);
+ c.fillStyle='rgba(255,143,42,'+end*.13+')';c.fillRect(0,0,720,720);
+ const shade=c.createLinearGradient(0,540,0,720);shade.addColorStop(0,'transparent');shade.addColorStop(1,'#100e22');c.fillStyle=shade;c.fillRect(0,540,720,180);
+ c.fillStyle='#fff0bc';c.textAlign='center';c.font='italic bold 54px Georgia';c.fillText('Tombak Fajar',360,680);
+ const text=t<1.34?'Bintang belajarmu membangunkan Arunika.':t<2.59?'Cahaya berkumpul di ujung tombak…':t<3.86?'Tombak Fajar, tembus kegelapan!':'Di Bumi, Matahari tampak terbit di timur karena Bumi berputar ke arah timur.';
+ if(caption.textContent!==text)caption.textContent=text;
+ if(t<5.4)id=requestAnimationFrame(frame);
  }
  frame(start);
  }
- const buttons=box.querySelectorAll('button');buttons[0].onclick=play;buttons[1].onclick=close; play();
-}
-function rupa(pt,t){
- if(pt.id==='api'&&t===4)return '<svg class="svg-partner" viewBox="-188 -170 376 330" role="img" aria-label="Arunika">'+surya()+'</svg>';
- return gambarPartner(pt,t);
 }
