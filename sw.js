@@ -1,7 +1,7 @@
 /* Service worker: menyimpan aplikasi di perangkat supaya bisa dipakai offline.
    Setiap kali mengubah kode (js, css, html), naikkan angka VERSI agar perangkat mengambil versi baru.
    File data (.json) selalu dicoba ambil dari internet dulu, lalu memakai salinan offline jika gagal. */
-const VERSI = "jelajah-ilmu-v7";
+const VERSI = "jelajah-ilmu-v8";
 const ASET = [
   "./",
   "index.html",
@@ -49,7 +49,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
       .open(VERSI)
-      .then((c) => c.addAll(ASET))
+      .then((c) => c.addAll(ASET.map(path => new Request(new URL(path, self.registration.scope), {cache:"reload"}))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -120,4 +120,5 @@ self.addEventListener("fetch", (e) => {
     ),
   );
 });
+
 
