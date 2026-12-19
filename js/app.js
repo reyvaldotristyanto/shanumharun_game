@@ -348,11 +348,11 @@ function layarProfil() {
   tampil(
     `<header class="judul-app"><h1>${esc(S.cfg.namaAplikasi)}</h1><p>Siapa yang mau belajar hari ini?</p></header>
     <section class="grid-profil">${kartu}</section>
-    <button class="tombol-kecil" id="lihatSurya">✨ Galeri 6 legenda</button>
+    <button class="tombol-kecil" id="lihatSurya">✨ Coba 6 monster</button>
     <button class="tombol-ortu" data-aksi="ortu">⚙️ Menu orang tua (reset, waktu, suara)</button>`,
     "layar-profil",
   );
-  on("#lihatSurya",galeri);
+  on("#lihatSurya",()=>galeri());
   on(".kartu-profil", (e, el) => {
     Bunyi.klik();
     S.pid = el.dataset.pid;
@@ -433,7 +433,7 @@ function layarBeranda() {
     </section>
     ${petualangan(d)}
     ${daftarJurusHTML(pt, tahap)}
-    <section class="menu-utama">
+    <button id="uji" class="tombol-kecil">Coba 6 monster · Ganti partner</button><section class="menu-utama">
       <button class="tombol-besar hijau" data-aksi="belajar">📚 Belajar</button>
       <button class="tombol-besar kuning" data-aksi="album">🃏 Album Hewan <small>${d.kartu.length}/${semuaKoleksi().length}</small></button>
     </section>`,
@@ -441,7 +441,7 @@ function layarBeranda() {
   );
   ikatAtas(layarProfil);
   on("[data-misi]",(e,b)=>waktuHabis()?layarIstirahat():mulaiRonde(b.dataset.misi,b.dataset.topik));
-  on("[data-aksi=partner]", (e, el) => {
+  on("#uji",()=>galeri());on("[data-aksi=partner]", (e, el) => { if(tahap)return pentas(false,pt.id,tahap);
     el.classList.remove("loncat");
     void el.offsetWidth;
     el.classList.add("loncat");
@@ -467,17 +467,7 @@ function layarBeranda() {
   });
   on(".jurus-buka", (e, el) => {
     const j = pt.jurus[+el.dataset.j];
-    if(legenda[pt.id]&&j.tahap===4)return pentas(false,pt.id);
-    const partner = $(".partner-besar");
-    partner.classList.remove("loncat");
-    void partner.offsetWidth;
-    partner.classList.add("loncat");
-    Bunyi.hadiah();
-    partner.style.setProperty("--aura", pt.warna);
-    partner.classList.remove("pancar");
-    void partner.offsetWidth;
-    partner.classList.add("pancar");
-  });
+    pentas(false,pt.id,j.tahap); });
   on(".jurus-kunci", (e, el) => {
     Suara.ucap(
       `Jurus ini terbuka di tahap ${el.dataset.tahap}. Ayo kumpulkan bintang!`,
@@ -988,7 +978,7 @@ async function layarHasil() {
     const kotakJurus = $("#jurusBaru");
     if (baru && kotakJurus) {
       kotakJurus.hidden = false;
-      if(legenda[pt.id]&&baru.tahap===4)pentas(false,pt.id);
+      if($("#partnerHasil"))pentas(false,pt.id,baru.tahap);
       kotakJurus.innerHTML = `<span>⚡ Jurus baru</span><b>${esc(baru.nama)}</b><small>${esc(baru.fakta)}</small>`;
       Bunyi.hadiah();
       await Suara.ucap(`Jurus baru! ${baru.nama}! ${baru.fakta}`);
@@ -1366,92 +1356,84 @@ function laporan(d,p) {
 
 
 const legenda={
- api:['Arunika','Tombak Fajar','255,174,28','Cahaya berkumpul di ujung tombak…','Tombak Fajar, tembus kegelapan!','Bumi berputar ke timur sehingga Matahari tampak terbit di timur.'],
- air:['Baruna','Trisula Pasang','35,186,255','Baruna memanggil ombak dari laut dalam…','Trisula Pasang, buka jalur pulang!','Tarikan gravitasi Bulan dan Matahari menyebabkan pasang surut laut.'],
- alam:['Wanajati','Palu Akar Bumi','94,255,95','Palu giok menyerap energi rimba…','Akar Bumi, lindungi hutan!','Akar membantu menahan tanah agar tidak mudah terkikis oleh air.'],
- listrik:['Bajra','Cakar Halilintar','56,153,255','Listrik mengalir ke dua cakar Bajra…','Cakar Halilintar, belah badai!','Kilat terlihat sebelum guntur terdengar karena cahaya lebih cepat daripada bunyi.'],
- bayang:['Niskala','Sabit Gerhana','195,88,255','Cahaya bulan membentuk bilah ungu…','Sabit Gerhana, singkap kabut malam!','Saat gerhana Bulan, Bumi berada di antara Matahari dan Bulan.'],
- langit:['Bayu','Panah Angkasa','77,235,255','Angin berpusar di tali busur Bayu…','Panah Angkasa, buka jalan di awan!','Angin adalah udara yang bergerak. Perbedaan tekanan udara dapat membuat angin bertiup.']
+ api:['Api · Batu','#ea5423','Cinder Pipcoal Kilnap Rolvex Calderoll','Ember Puff|Magma Shell|Inferno Spin|Caldera Break','Udara panas cenderung naik.|Magma adalah batuan cair di dalam Bumi.|Trenggiling menggulung untuk melindungi diri.|Kaldera bisa terbentuk saat puncak gunung api runtuh.'],
+ air:['Air · Suara','#137dbd','Ripple Blooplet Chimelle Sonaria Orchabyss','Bubble Pop|Echo Bell|Healing Melody|Abyssal Symphony','Gelembung udara naik di air.|Gema adalah bunyi yang memantul.|Bunyi berasal dari getaran.|Bunyi merambat lebih cepat di air daripada di udara.'],
+ alam:['Alam · Tanah','#208350','Pip Nibbud Mosscoil Grovault Terrarium','Berry Bounce|Vine Trap|Forest Shelter|Genesis Garden','Biji dapat tumbuh menjadi tanaman baru.|Sulur membantu tanaman memanjat.|Tajuk pohon memberi tempat teduh.|Tumbuhan memakai cahaya untuk membuat makanan.'],
+ listrik:['Listrik · Logam','#ab6500','Static Zippit Fluxbit Polarityx Voltaxis','Static Hop|Magnetic Pull|Plasma Web|Polarity Collapse','Listrik statis bisa menarik potongan kertas.|Magnet menarik besi.|Kilat membentuk plasma di udara.|Kutub magnet yang sama saling menolak.'],
+ bayang:['Mimpi · Bayangan','#8041b8','Dusk Winkit Dozelle Velveil Somnox','Sleep Dust|Dream Bubble|Phantom Cloak|Nightmare Eclipse','Tidur membantu tubuh beristirahat.|Tidur membantu kita mengingat pelajaran.|Bayangan muncul saat cahaya terhalang.|Gerhana Bulan terjadi saat Bulan masuk ke bayangan Bumi.'],
+ langit:['Kosmik · Angin','#394fbd','Orbit Finnyx Cirrofin Lunatide Asterwhale','Cloud Splash|Sky Current|Gravity Ring|Galaxy Cascade','Awan berisi butiran air atau kristal es.|Angin adalah udara yang bergerak.|Gravitasi menjaga Bulan mengorbit Bumi.|Bumi berada di galaksi Bima Sakti.']
 };
-const baris=id=>Object.keys(legenda).indexOf(id)-1;
-const atlas=id=>id==='api'?'js/arunika.jpg':'js/pose'+baris(id)+'.jpg';
+const baris=id=>Object.keys(legenda).indexOf(id);
+const atlas=id=>'js/spirit'+baris(id)+'.jpg';
 function temukan(){
- S.cfg.partner.push({id:'langit',telur:'Telur Awan',warna:'#008caf',warnaGelap:'#125281',petunjuk:'Ada kepakan sayap kecil di balik awan.',nama:['Telur Awan','Kapas','Elang Perak','Rajawali Awan'],jurus:[
- {tahap:1,nama:'Hembusan Kapas',fakta:'Udara yang bergerak bisa mendorong bulu.'},
- {tahap:2,nama:'Sayap Perak',fakta:'Sayap burung membantu menghasilkan gaya angkat.'},
- {tahap:3,nama:'Pusaran Awan',fakta:'Awan tersusun dari titik air kecil atau kristal es.'}]});
- for(const p of S.cfg.partner){
- const a=legenda[p.id];if(!a)continue;
- p.nama[4]=a[0];p.jurus.push({tahap:4,nama:a[1],fakta:a[5]});
- }
+ S.cfg.partner=Object.entries(legenda).map(([id,[tipe,warna,n,m,f]])=>{
+ const nama=n.split(' '),telur='Telur '+nama[0];
+ return {id,tipe,warna,warnaGelap:'#233153',nama,telur,petunjuk:tipe+' • '+nama[4],jurus:m.split('|').map((nama,i)=>({nama,tahap:i+1,fakta:f.split('|')[i]}))};
+ });
+}
+function crop(id,t){
+ const [y,b,x]=[[54,258,[0,211,385,598,863,1145]],[302,495,[0,183,385,594,813,1145]],[535,723,[0,176,378,540,815,1145]],[767,935,[0,156,329,527,792,1145]],[974,1142,[0,170,315,538,787,1145]],[1183,1336,[0,159,322,525,793,1145]]][baris(id)];
+ return [x[t],y,x[t+1]-x[t],b-y];
 }
 function rupa(pt,t){
- if(!legenda[pt.id]||pt.id==='api'&&t!==4)return gambarPartner(pt,t);
- const last=t===4,n=last?362:280,x=last?0:t*n,y=last?0:baris(pt.id)*n;
- return '<svg class="svg-partner" viewBox="0 0 '+(n-10)+' '+(n-10)+'" role="img" aria-label="'+esc(pt.nama[t])+'" style="border-radius:20%;overflow:hidden"><image href="'+(last?atlas(pt.id):'js/evo.jpg')+'" preserveAspectRatio="none" width="'+(last?1448:1122)+'" height="'+(last?1086:1402)+'" x="'+(-5-x)+'" y="'+(-5-y)+'"/></svg>';
+ const [x,y,w,h]=crop(pt.id,t);
+ return '<svg class="svg-partner" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+pt.nama[t]+'" style="border-radius:18%;overflow:hidden;width:100%;height:auto"><defs><clipPath id="clip'+pt.id+t+'"><rect width="'+w+'" height="'+h+'"/></clipPath></defs><g clip-path="url(#clip'+pt.id+t+')"><image href="js/guide.png" width="1145" height="1374" x="'+(-x)+'" y="'+(-y)+'"/></g></svg>';
 }
 function galeri(){
- const prev=S.kembali;
- tampil('<section style="background:#10142b;border-radius:24px;color:white;padding:16px;text-align:center"><button class="tombol-kecil" id="pulang">← Kembali</button><h2 style="color:#ffdb91;margin:16px">Galeri Legenda</h2><p>Ketuk jurus untuk menonton. Bintangmu tetap sama.</p>'+S.cfg.partner.map(p=>'<article style="margin:14px auto;padding:14px 8px;background:#212949;border-radius:16px;max-width:580px"><h3 style="color:white">'+p.nama[4]+'</h3><div style="display:flex;gap:4px;margin:12px auto">'+p.nama.map((n,i)=>'<div style="width:20%;min-width:0;font-size:11px;color:#fff;overflow-wrap:anywhere">'+rupa(p,i)+'<br>'+esc(n)+'<br><b style="color:#ffcf75">★ '+[0,3,40,120,300][i]+'</b></div>').join('')+'</div><button data-film="'+p.id+'" class="tombol-kecil">▶ '+legenda[p.id][1]+'</button></article>').join('')+'</section>');
- S.kembali=layarProfil;on('#pulang',layarProfil);on('[data-film]',(e,b)=>pentas(true,b.dataset.film));
+ const back=S.pid?layarBeranda:layarProfil;
+ tampil(`<section style="background:#10142b;border-radius:24px;color:white;padding:16px;text-align:center"><button class="tombol-kecil" id="pulang">← Kembali</button><h2 style="color:#ffdb91;margin:16px">Galeri Monster</h2><p>Coba jurus sepuasmu. Bintangmu tetap sama.</p>`+S.cfg.partner.map(p=>`<article style="margin:14px auto;padding:16px 8px;background:#212949;border-radius:16px;max-width:580px"><h3 style="color:white">${p.nama[4]}</h3><small style="color:#90eaff">${p.tipe}</small><div style="display:flex;gap:4px;margin:16px auto;align-items:end">${p.nama.map((n,i)=>`<div style="width:20%;min-width:0;font-size:11px;color:white;overflow-wrap:anywhere">${rupa(p,i)}<br>${n}<br><b style="color:#ffcf75">★ ${[0,3,40,120,300][i]}</b></div>`).join('')}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${p.jurus.map(j=>`<button data-film="${p.id}" data-t="${j.tahap}" style="color:white;background:#374671;border-radius:12px;font-size:13px;min-height:48px;padding:5px">▶ ${j.nama}</button>`).join('')}</div>${S.pid?`<button class="tombol-kecil" style="margin-top:12px" data-pilih="${p.id}">Pilih partner · ${p.nama[tahapPartner(dataAnak().bintang,p)]}</button>`:''}</article>`).join('')+'</section>');
+ S.kembali=back;on('#pulang',back);on('[data-film]',(e,b)=>pentas(true,b.dataset.film,+b.dataset.t));
+ on('[data-pilih]',(e,b)=>{dataAnak().partner=b.dataset.pilih;simpan();layarBeranda()});
 }
-
-function pentas(preview=false,element='api'){
- const [nama,jurus,rgb,siap,aksi,fakta]=legenda[element];
- if(document.querySelector('#fajar'))return;
- const box=document.createElement('dialog');
- box.id='fajar';
- box.style.cssText='width:min(94vw,510px);max-height:96dvh;margin:auto;padding:0;border:1px solid #bc7838;border-radius:22px;text-align:center;background:#100e22;color:#fff2cc;box-shadow:0 0 0 120vmax #070519eb';
- box.innerHTML='<div style="padding:13px 0 9px;letter-spacing:3px;font:bold 11px sans-serif;color:#ffd487">'+(preview?'PRATINJAU':'JURUS BARU')+' · ' +nama.toUpperCase()+'</div><canvas width="720" height="720" style="display:block;width:min(100%,60dvh);margin:auto" aria-label="'+nama+' menggunakan '+jurus+'"></canvas><p style="color:white;margin:9px auto;max-width:38ch;min-height:2.6em;padding:0 12px;font:16px/1.3 sans-serif">Memuat '+nama+'…</p><button class="tombol-kecil">Ulangi</button> <button class="tombol-kecil">Tutup</button><div style="height:14px"></div>';
- document.body.append(box);box.showModal();
- const c=box.querySelector('canvas').getContext('2d'),caption=box.querySelector('p'),pic=new Image(),prev=S.kembali;
- let id;
- function close(){cancelAnimationFrame(id);box.remove();S.kembali=prev}
- S.kembali=close;box.oncancel=close;
- const buttons=box.querySelectorAll('button');
- buttons[0].onclick=play;buttons[1].onclick=close;
- pic.onload=play;pic.onerror=()=>caption.textContent="Gambar belum termuat. Buka lagi saat terhubung internet.";pic.src=atlas(element);
+function pentas(preview=false,id='api',t=4){
+ document.querySelector('#film')?.remove();
+ const p=S.cfg.partner.find(a=>a.id===id),j=p.jurus[t-1],k=baris(id);
+ const d=document.createElement('dialog');
+ d.id='film';d.style.cssText='width:min(92vw,480px);max-height:94dvh;overflow:auto;background:#101630;color:white;text-align:center;padding:16px;border:0;border-radius:24px;margin:auto';
+ d.innerHTML=`<small style="color:#a4e7ff">${preview?'Uji coba':'Jurus'} · ${p.nama[t]} · ${p.tipe}</small><h2 style="color:#ffdb91;margin:8px">${j.nama}</h2><canvas width="720" height="720" style="width:min(100%,50dvh);border-radius:18px"></canvas><p style="margin:12px;color:white">${j.fakta}</p><button class="tombol-kecil">↻ Ulangi</button> <button class="tombol-kecil">Tutup</button>`;
+ document.body.append(d);d.showModal();d.onclose=()=>d.remove();
+ const c=d.querySelector('canvas').getContext('2d'),[repeat,close]=d.querySelectorAll('button'),im=new Image();
+ close.onclick=()=>d.close();repeat.disabled=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function play(){
- if(!pic.naturalWidth||!box.isConnected)return;
- cancelAnimationFrame(id);
- const start=performance.now(),simple=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const times=[0,.72,.85,.98,1.34,1.46,1.82,2.59,2.68,2.78,3.48,3.86];
- const tips=({air:[[310,70],[310,100],[300,110],[300,231],[300,80],[298,64],[285,86],[300,132],[310,130],[300,150],[290,155],[301,60]],alam:[[200,132],[180,148],[200,170],[244,200],[105,89],[90,82],[110,67],[277,244],[287,294],[302,289],[188,203],[203,110]],listrik:[[97,230],[105,215],[133,197],[138,187],[88,95],[85,92],[101,90],[280,190],[300,185],[300,179],[180,210],[101,218]],bayang:[[270,245],[270,241],[270,232],[265,200],[149,90],[110,88],[142,68],[280,160],[302,176],[300,166],[260,248],[270,240]],langit:Array(12).fill([275,148])})[element]||[[325,55],[308,97],[299,161],[310,210],[326,43],[302,25],[267,30],[330,184],[318,168],[285,163],[305,165],[308,92]];
- function light(x,y,r,a){
- if(a<=0)return;
- const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,'rgba(255,255,220,'+a+')');g.addColorStop(.27,'rgba('+rgb+','+a*.72+')');g.addColorStop(1,'rgba(255,60,0,0)');
- c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+ repeat.disabled=true;
+ let start;
+ function draw(now){
+ if(!d.open||!d.isConnected)return;
+ start??=now;
+ const u=Math.min(1,(now-start)/5000),a=reduce?.55:u,pi=Math.PI,pulse=Math.sin(pi*a)**2;
+ c.save();c.fillStyle='#101630';c.fillRect(0,0,720,720);c.translate(360,360);
+ if(t===4){
+ const w=im.width/4,h=im.height/3,z=720+84*pulse;
+ const f=11*a,i=Math.floor(f),v=f-i;
+ function pose(n){c.drawImage(im,n%4*w+4,Math.floor(n/4)*h+4,w-8,h-8,-z/2,-z/2,z,z)}
+ pose(i);if(i<11){c.globalAlpha=v*v*(3-2*v);pose(i+1);c.globalAlpha=1}
+ }else{
+ const [x,y,w,h]=crop(id,t),s=595/Math.max(w,h);
+ c.fillStyle=p.warna;c.fillRect(-360,-360,720,720);
+ c.save();c.translate(0,-38*pulse);c.rotate(.09*Math.sin(4*pi*a)*pulse);
+ c.beginPath();c.roundRect(-w*s/2,-h*s/2,w*s,h*s,48);c.clip();
+ c.drawImage(im,x,y,w,h,-w*s/2,-h*s/2,w*s,h*s);c.restore();
  }
- function frame(now){
- if(!box.isConnected)return;
- const t=simple?5.4:Math.min(5.4,(now-start)/1000),u=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=(a,b)=>(1-Math.cos(Math.PI*u(a,b)))/2;
- const i=times.filter(x=>x<=t).length-1,charge=ease(1.4,2.58)-ease(2.7,3.55),hit=u(2.68,2.78)-ease(2.8,3.5);
- const zoom=1+.12*ease(0,1.29)-.12*ease(1.3,1.58)+.06*charge+.05*hit;
- c.save();c.translate(360+hit*7*Math.sin(78*t),360+hit*5*Math.cos(69*t));c.scale(zoom,zoom);c.translate(-360,-360);
- c.drawImage(pic,i%4*362+4,Math.floor(i/4)*362+4,354,354,0,0,720,720);
- c.globalCompositeOperation='lighter';
- let [x,y]=tips[i].map(n=>(n-4)*720/354);
- light(x,y,75+charge*105,.24+.45*charge);
- for(let j=0;j<64;j++){
- const f=(j*.618+t*.77)%1,angle=j*2.4+t*2.8;
- if(charge>0)light(x+Math.cos(angle)*f*265,y+Math.sin(angle)*f*220,3+j%6,charge*(1-f));
- const py=745-((j*97+t*(50+j%7*14))%790);
- light((j*193+24*Math.sin(j+t*2))%720,py,3+j%6,.64);
- if(hit>0){
- c.fillStyle='rgba('+rgb+','+hit*.48+')';
- c.fillRect((j*73+t*1800)%980-200,j*67%720,50+j*2,1+j%3);
+ c.strokeStyle=c.fillStyle=['#ffb429','#63efff','#8dff64','#ffe437','#cf87ff','#ffe2a2'][k];c.shadowColor=c.fillStyle;c.shadowBlur=12;
+ for(let n=0;n<16+t*6;n++){
+ const q=(a*(1+t*.42)+n*.618)%1,r=100+q*365,theta=n*2.4+a*pi*(k===5?3:1);
+ c.save();c.globalAlpha=pulse*Math.sin(q*pi);c.rotate(theta);c.translate(r,0);c.lineWidth=5;c.beginPath();
+ if(k===0){c.moveTo(-62,0);c.quadraticCurveTo(16,-23,24,0);c.quadraticCurveTo(16,14,-62,0);c.fill()}
+ if(k===1){c.arc(0,0,7+22*q,0,2*pi);c.stroke()}
+ if(k===2){c.rotate(q*9);c.ellipse(0,0,24,8,0,0,2*pi);c.fill()}
+ if(k===3){c.moveTo(-83,0);c.lineTo(-20,-14);c.lineTo(-30,10);c.lineTo(50,0);c.stroke()}
+ if(k===4){c.arc(0,0,23,0,pi*1.5);c.quadraticCurveTo(-9,12,23,0);c.fill()}
+ if(k===5){c.moveTo(0,-28);c.lineTo(6,-6);c.lineTo(20,0);c.lineTo(6,6);c.lineTo(0,28);c.lineTo(-6,6);c.lineTo(-20,0);c.lineTo(-6,-6);c.fill()}
+ c.restore();
  }
+ c.restore();
+ if(u<1&&!reduce)requestAnimationFrame(draw);else repeat.disabled=false;
  }
- light(715,330,370,hit*.78);c.restore();
- const end=ease(3.85,5.1);
- c.fillStyle='rgba('+rgb+','+end*.13+')';c.fillRect(0,0,720,720);
- const shade=c.createLinearGradient(0,540,0,720);shade.addColorStop(0,'transparent');shade.addColorStop(1,'#100e22');c.fillStyle=shade;c.fillRect(0,540,720,180);
- c.fillStyle='#fff0bc';c.textAlign='center';c.font='italic bold 54px Georgia';c.fillText(jurus,360,680);
- const text=t<1.34?'Bintang belajarmu membangunkan '+nama+'.':t<2.59?siap:t<3.86?aksi:fakta;
- if(caption.textContent!==text)caption.textContent=text;
- if(t<5.4)id=requestAnimationFrame(frame);
+ requestAnimationFrame(draw);
  }
- frame(start);
- }
+ repeat.onclick=play;im.onload=play;im.onerror=()=>{d.querySelector('p').textContent='Gambar belum termuat. Coba buka kembali galeri.'};im.src=t===4?atlas(id):'js/guide.png';
 }
+const gerak=document.createElement('style');
+gerak.textContent='@keyframes napas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%) rotate(1deg)}}@media(prefers-reduced-motion:no-preference){.partner-besar svg,article .svg-partner{animation:napas 5s ease-in-out infinite}}#film::backdrop{background:#060920dc}';
+document.head.append(gerak);
