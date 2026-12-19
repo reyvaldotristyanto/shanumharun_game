@@ -1,0 +1,1091 @@
+{
+  "id": "geografi",
+  "nama": "Geografi",
+  "ikon": "🗺️",
+  "warna": "#00897B",
+  "aktif": true,
+  "file": "data/geografi.json",
+  "topik": [
+    {
+      "id": "geografi-1-0",
+      "nama": "Darat dan air",
+      "ikon": "🏝️",
+      "level": 1,
+      "soal": [
+        {
+          "id": "geografi-1-0-0",
+          "tipe": "pilih",
+          "teks": "Daratan tinggi dengan puncak disebut apa?",
+          "pilihan": [
+            {
+              "label": "Gunung"
+            },
+            {
+              "label": "Pantai"
+            },
+            {
+              "label": "Laut"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Gunung menjulang tinggi di darat."
+        },
+        {
+          "id": "geografi-1-0-1",
+          "tipe": "pilih",
+          "teks": "Di mana ombak bertemu pasir di tepi laut?",
+          "pilihan": [
+            {
+              "label": "Pantai"
+            },
+            {
+              "label": "Hutan"
+            },
+            {
+              "label": "Gunung"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Pantai berada di tepi laut."
+        },
+        {
+          "id": "geografi-1-0-2",
+          "tipe": "pilih",
+          "teks": "Air mengalir menuju laut lewat apa?",
+          "pilihan": [
+            {
+              "label": "Sungai"
+            },
+            {
+              "label": "Jalan"
+            },
+            {
+              "label": "Bukit"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Sungai mengalir dari tempat tinggi ke tempat rendah."
+        },
+        {
+          "id": "geografi-1-0-3",
+          "tipe": "pilih",
+          "teks": "Daratan yang dikelilingi air disebut apa?",
+          "pilihan": [
+            {
+              "label": "Pulau"
+            },
+            {
+              "label": "Danau"
+            },
+            {
+              "label": "Laut"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Di sekeliling pulau ada air."
+        },
+        {
+          "id": "geografi-1-0-4",
+          "tipe": "pilih",
+          "teks": "Tempat yang penuh pohon disebut apa?",
+          "pilihan": [
+            {
+              "label": "Hutan"
+            },
+            {
+              "label": "Laut"
+            },
+            {
+              "label": "Pantai"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Di hutan banyak pohon tumbuh bersama."
+        },
+        {
+          "id": "geografi-1-0-5",
+          "tipe": "pilih",
+          "teks": "Genangan air luas yang dikelilingi daratan disebut apa?",
+          "pilihan": [
+            {
+              "label": "Danau"
+            },
+            {
+              "label": "Bukit"
+            },
+            {
+              "label": "Pulau"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Danau berisi air dan dikelilingi daratan."
+        }
+      ]
+    },
+    {
+      "id": "geografi-1-1",
+      "nama": "Kenali bendera",
+      "ikon": "🏳️",
+      "level": 1,
+      "soal": [
+        {
+          "id": "geografi-1-1-0",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Indonesia"
+            },
+            {
+              "label": "Jepang"
+            },
+            {
+              "label": "Polandia"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Merah di atas, putih di bawah.",
+          "visual": {
+            "flag": "id"
+          }
+        },
+        {
+          "id": "geografi-1-1-1",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Jepang"
+            },
+            {
+              "label": "Prancis"
+            },
+            {
+              "label": "Indonesia"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lingkaran merah di tengah bidang putih.",
+          "visual": {
+            "flag": "jp"
+          }
+        },
+        {
+          "id": "geografi-1-1-2",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Prancis"
+            },
+            {
+              "label": "Italia"
+            },
+            {
+              "label": "Jepang"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Biru, putih, merah berjajar dari kiri.",
+          "visual": {
+            "flag": "fr"
+          }
+        },
+        {
+          "id": "geografi-1-1-3",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Italia"
+            },
+            {
+              "label": "Belanda"
+            },
+            {
+              "label": "Prancis"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hijau, putih, merah berjajar dari kiri.",
+          "visual": {
+            "flag": "it"
+          }
+        },
+        {
+          "id": "geografi-1-1-4",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Belanda"
+            },
+            {
+              "label": "Polandia"
+            },
+            {
+              "label": "Italia"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Merah, putih, biru dari atas ke bawah.",
+          "visual": {
+            "flag": "nl"
+          }
+        },
+        {
+          "id": "geografi-1-1-5",
+          "tipe": "pilih",
+          "teks": "Ini bendera negara mana?",
+          "pilihan": [
+            {
+              "label": "Polandia"
+            },
+            {
+              "label": "Indonesia"
+            },
+            {
+              "label": "Belanda"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Putih di atas, merah di bawah.",
+          "visual": {
+            "flag": "pl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geografi-1-2",
+      "nama": "Kiri dan kanan",
+      "ikon": "🧭",
+      "level": 1,
+      "soal": [
+        {
+          "id": "geografi-1-2-0",
+          "tipe": "pilih",
+          "teks": "Dari sekolah, satu kotak ke kanan. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "rumah"
+            },
+            {
+              "label": "taman"
+            },
+            {
+              "label": "kebun"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari sekolah, rumah ada di sebelah kanan.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 0,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-1",
+          "tipe": "pilih",
+          "teks": "Dari rumah, satu kotak ke kanan. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "pasar"
+            },
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari rumah, pasar ada di sebelah kanan.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 1,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-2",
+          "tipe": "pilih",
+          "teks": "Dari kebun, satu kotak ke kiri. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari kebun, danau ada di sebelah kiri.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 5,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-3",
+          "tipe": "pilih",
+          "teks": "Dari toko, satu kotak ke kiri. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            },
+            {
+              "label": "rumah"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari toko, stasiun ada di sebelah kiri.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 7,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-4",
+          "tipe": "pilih",
+          "teks": "Dari taman, satu kotak ke kanan. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari taman, danau ada di sebelah kanan.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 3,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-5",
+          "tipe": "pilih",
+          "teks": "Dari museum, satu kotak ke kiri. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "toko"
+            },
+            {
+              "label": "sekolah"
+            },
+            {
+              "label": "pasar"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari museum, toko ada di sebelah kiri.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 8,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-6",
+          "tipe": "pilih",
+          "teks": "Dari danau, satu kotak ke kiri. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "taman"
+            },
+            {
+              "label": "kebun"
+            },
+            {
+              "label": "toko"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari danau, taman ada di sebelah kiri.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 4,
+            "level": 1
+          }
+        },
+        {
+          "id": "geografi-1-2-7",
+          "tipe": "pilih",
+          "teks": "Dari stasiun, satu kotak ke kanan. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "toko"
+            },
+            {
+              "label": "sekolah"
+            },
+            {
+              "label": "pasar"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari stasiun, toko ada di sebelah kanan.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 6,
+            "level": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "geografi-2-3",
+      "nama": "Navigasi kota",
+      "ikon": "🧭",
+      "level": 2,
+      "soal": [
+        {
+          "id": "geografi-2-3-0",
+          "tipe": "pilih",
+          "teks": "Dari taman, 1 kotak ke utara, lalu satu kotak ke timur. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "rumah"
+            },
+            {
+              "label": "taman"
+            },
+            {
+              "label": "kebun"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari sekolah, rumah ada di sebelah timur.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 3,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-1",
+          "tipe": "pilih",
+          "teks": "Dari danau, 1 kotak ke utara, lalu satu kotak ke timur. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "pasar"
+            },
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari rumah, pasar ada di sebelah timur.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 4,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-2",
+          "tipe": "pilih",
+          "teks": "Dari museum, 1 kotak ke utara, lalu satu kotak ke barat. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari kebun, danau ada di sebelah barat.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 8,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-3",
+          "tipe": "pilih",
+          "teks": "Dari rumah, 2 kotak ke selatan, lalu satu kotak ke barat. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            },
+            {
+              "label": "rumah"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari toko, stasiun ada di sebelah barat.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 1,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-4",
+          "tipe": "pilih",
+          "teks": "Dari stasiun, 1 kotak ke utara, lalu satu kotak ke timur. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "danau"
+            },
+            {
+              "label": "stasiun"
+            },
+            {
+              "label": "museum"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari taman, danau ada di sebelah timur.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 6,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-5",
+          "tipe": "pilih",
+          "teks": "Dari pasar, 2 kotak ke selatan, lalu satu kotak ke barat. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "toko"
+            },
+            {
+              "label": "sekolah"
+            },
+            {
+              "label": "pasar"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari museum, toko ada di sebelah barat.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 2,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-6",
+          "tipe": "pilih",
+          "teks": "Dari toko, 1 kotak ke utara, lalu satu kotak ke barat. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "taman"
+            },
+            {
+              "label": "kebun"
+            },
+            {
+              "label": "toko"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari danau, taman ada di sebelah barat.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 7,
+            "level": 2
+          }
+        },
+        {
+          "id": "geografi-2-3-7",
+          "tipe": "pilih",
+          "teks": "Dari sekolah, 2 kotak ke selatan, lalu satu kotak ke timur. Sampai di mana?",
+          "pilihan": [
+            {
+              "label": "toko"
+            },
+            {
+              "label": "sekolah"
+            },
+            {
+              "label": "pasar"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dari stasiun, toko ada di sebelah timur.",
+          "visual": {
+            "grid": [
+              "sekolah",
+              "rumah",
+              "pasar",
+              "taman",
+              "danau",
+              "kebun",
+              "stasiun",
+              "toko",
+              "museum"
+            ],
+            "start": 0,
+            "level": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "geografi-2-4",
+      "nama": "Pulau Indonesia",
+      "ikon": "🏝️",
+      "level": 2,
+      "soal": [
+        {
+          "id": "geografi-2-4-0",
+          "tipe": "pilih",
+          "teks": "Pulau besar di sebelah barat laut Jawa?",
+          "pilihan": [
+            {
+              "label": "Sumatra"
+            },
+            {
+              "label": "Sulawesi"
+            },
+            {
+              "label": "Papua"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Sumatra dan Jawa dipisahkan Selat Sunda.",
+          "visual": {
+            "nusantara": true
+          }
+        },
+        {
+          "id": "geografi-2-4-1",
+          "tipe": "pilih",
+          "teks": "Dari Jawa ke Kalimantan, arah utamanya ke mana?",
+          "pilihan": [
+            {
+              "label": "Utara"
+            },
+            {
+              "label": "Selatan"
+            },
+            {
+              "label": "Barat"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Kalimantan berada di utara Jawa, di seberang Laut Jawa.",
+          "visual": {
+            "nusantara": true
+          }
+        },
+        {
+          "id": "geografi-2-4-2",
+          "tipe": "pilih",
+          "teks": "Pulau di antara Kalimantan dan Maluku?",
+          "pilihan": [
+            {
+              "label": "Sulawesi"
+            },
+            {
+              "label": "Sumatra"
+            },
+            {
+              "label": "Jawa"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Sulawesi ada di timur Kalimantan dan barat Maluku.",
+          "visual": {
+            "nusantara": true
+          }
+        },
+        {
+          "id": "geografi-2-4-3",
+          "tipe": "pilih",
+          "teks": "Pulau mana yang paling timur pada skema?",
+          "pilihan": [
+            {
+              "label": "Papua"
+            },
+            {
+              "label": "Jawa"
+            },
+            {
+              "label": "Bali"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Bagian barat Pulau Papua termasuk Indonesia.",
+          "visual": {
+            "nusantara": true
+          }
+        },
+        {
+          "id": "geografi-2-4-4",
+          "tipe": "pilih",
+          "teks": "Pulau tepat di sebelah timur Jawa?",
+          "pilihan": [
+            {
+              "label": "Bali"
+            },
+            {
+              "label": "Sumatra"
+            },
+            {
+              "label": "Kalimantan"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Selat Bali memisahkan Jawa dan Bali.",
+          "visual": {
+            "nusantara": true
+          }
+        },
+        {
+          "id": "geografi-2-4-5",
+          "tipe": "pilih",
+          "teks": "Dari Papua menuju Maluku, kamu bergerak ke arah mana?",
+          "pilihan": [
+            {
+              "label": "Barat"
+            },
+            {
+              "label": "Timur"
+            },
+            {
+              "label": "Selatan"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Pada skema ini, arah barat ada di kiri.",
+          "visual": {
+            "nusantara": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "geografi-2-5",
+      "nama": "Keliling dunia",
+      "ikon": "🌏",
+      "level": 2,
+      "soal": [
+        {
+          "id": "geografi-2-5-0",
+          "tipe": "pilih",
+          "teks": "Tokyo berada di Jepang. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Asia"
+            },
+            {
+              "label": "Afrika"
+            },
+            {
+              "label": "Eropa"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tokyo adalah kota di Jepang, bagian dari Asia."
+        },
+        {
+          "id": "geografi-2-5-1",
+          "tipe": "pilih",
+          "teks": "Brasília berada di Brasil. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Amerika Selatan"
+            },
+            {
+              "label": "Afrika"
+            },
+            {
+              "label": "Eropa"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Brasília adalah kota di Brasil, bagian dari Amerika Selatan."
+        },
+        {
+          "id": "geografi-2-5-2",
+          "tipe": "pilih",
+          "teks": "Nairobi berada di Kenya. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Afrika"
+            },
+            {
+              "label": "Amerika Utara"
+            },
+            {
+              "label": "Amerika Selatan"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Nairobi adalah kota di Kenya, bagian dari Afrika."
+        },
+        {
+          "id": "geografi-2-5-3",
+          "tipe": "pilih",
+          "teks": "Roma berada di Italia. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Eropa"
+            },
+            {
+              "label": "Asia"
+            },
+            {
+              "label": "Afrika"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Roma adalah kota di Italia, bagian dari Eropa."
+        },
+        {
+          "id": "geografi-2-5-4",
+          "tipe": "pilih",
+          "teks": "Ottawa berada di Kanada. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Amerika Utara"
+            },
+            {
+              "label": "Afrika"
+            },
+            {
+              "label": "Eropa"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Ottawa adalah kota di Kanada, bagian dari Amerika Utara."
+        },
+        {
+          "id": "geografi-2-5-5",
+          "tipe": "pilih",
+          "teks": "Jakarta berada di Indonesia. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Asia"
+            },
+            {
+              "label": "Amerika Utara"
+            },
+            {
+              "label": "Amerika Selatan"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Jakarta adalah kota di Indonesia, bagian dari Asia."
+        },
+        {
+          "id": "geografi-2-5-6",
+          "tipe": "pilih",
+          "teks": "Lima berada di Peru. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Amerika Selatan"
+            },
+            {
+              "label": "Asia"
+            },
+            {
+              "label": "Afrika"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima adalah kota di Peru, bagian dari Amerika Selatan."
+        },
+        {
+          "id": "geografi-2-5-7",
+          "tipe": "pilih",
+          "teks": "Accra berada di Ghana. Di benua mana kota itu?",
+          "pilihan": [
+            {
+              "label": "Afrika"
+            },
+            {
+              "label": "Eropa"
+            },
+            {
+              "label": "Amerika Utara"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Accra adalah kota di Ghana, bagian dari Afrika."
+        }
+      ]
+    }
+  ],
+  "koleksi": []
+}

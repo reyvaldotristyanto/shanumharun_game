@@ -1,0 +1,1553 @@
+{
+  "id": "matematika",
+  "nama": "Matematika",
+  "ikon": "🔢",
+  "warna": "#1E88E5",
+  "aktif": true,
+  "file": "data/matematika.json",
+  "topik": [
+    {
+      "id": "matematika-1-0",
+      "nama": "Hitung benda",
+      "ikon": "🍎",
+      "level": 1,
+      "soal": [
+        {
+          "id": "matematika-1-0-0",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "1"
+            },
+            {
+              "label": "2"
+            },
+            {
+              "label": "3"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hitung satu per satu sampai 1.",
+          "visual": {
+            "apel": 1
+          }
+        },
+        {
+          "id": "matematika-1-0-1",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "2"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "1"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hitung satu per satu sampai 2.",
+          "visual": {
+            "apel": 2
+          }
+        },
+        {
+          "id": "matematika-1-0-2",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "3"
+            },
+            {
+              "label": "4"
+            },
+            {
+              "label": "2"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hitung satu per satu sampai 3.",
+          "visual": {
+            "apel": 3
+          }
+        },
+        {
+          "id": "matematika-1-0-3",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "3"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hitung satu per satu sampai 4.",
+          "visual": {
+            "apel": 4
+          }
+        },
+        {
+          "id": "matematika-1-0-4",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "5"
+            },
+            {
+              "label": "6"
+            },
+            {
+              "label": "4"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Hitung satu per satu sampai 5.",
+          "visual": {
+            "apel": 5
+          }
+        },
+        {
+          "id": "matematika-1-0-5",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "7"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima di baris atas dan 1 lagi. Jumlahnya 6.",
+          "visual": {
+            "apel": 6
+          }
+        },
+        {
+          "id": "matematika-1-0-6",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "8"
+            },
+            {
+              "label": "6"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima di baris atas dan 2 lagi. Jumlahnya 7.",
+          "visual": {
+            "apel": 7
+          }
+        },
+        {
+          "id": "matematika-1-0-7",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "8"
+            },
+            {
+              "label": "9"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima di baris atas dan 3 lagi. Jumlahnya 8.",
+          "visual": {
+            "apel": 8
+          }
+        },
+        {
+          "id": "matematika-1-0-8",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "9"
+            },
+            {
+              "label": "10"
+            },
+            {
+              "label": "8"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima di baris atas dan 4 lagi. Jumlahnya 9.",
+          "visual": {
+            "apel": 9
+          }
+        },
+        {
+          "id": "matematika-1-0-9",
+          "tipe": "pilih",
+          "teks": "Ada berapa apel?",
+          "pilihan": [
+            {
+              "label": "10"
+            },
+            {
+              "label": "11"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Lima di baris atas dan 5 lagi. Jumlahnya 10.",
+          "visual": {
+            "apel": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "matematika-1-1",
+      "nama": "Tambah",
+      "ikon": "➕",
+      "level": 1,
+      "soal": [
+        {
+          "id": "matematika-1-1-0",
+          "tipe": "pilih",
+          "teks": "Ada 2 ikan. Datang 2 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "2 + 2 = 4.",
+          "visual": {
+            "ikan": 2,
+            "ubah": 2
+          }
+        },
+        {
+          "id": "matematika-1-1-1",
+          "tipe": "pilih",
+          "teks": "Ada 3 ikan. Datang 3 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "3 + 3 = 6.",
+          "visual": {
+            "ikan": 3,
+            "ubah": 3
+          }
+        },
+        {
+          "id": "matematika-1-1-2",
+          "tipe": "pilih",
+          "teks": "Ada 4 ikan. Datang 4 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "8"
+            },
+            {
+              "label": "7"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "4 + 4 = 8.",
+          "visual": {
+            "ikan": 4,
+            "ubah": 4
+          }
+        },
+        {
+          "id": "matematika-1-1-3",
+          "tipe": "pilih",
+          "teks": "Ada 5 ikan. Datang 1 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "5 + 1 = 6.",
+          "visual": {
+            "ikan": 5,
+            "ubah": 1
+          }
+        },
+        {
+          "id": "matematika-1-1-4",
+          "tipe": "pilih",
+          "teks": "Ada 1 ikan. Datang 2 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "3"
+            },
+            {
+              "label": "2"
+            },
+            {
+              "label": "4"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "1 + 2 = 3.",
+          "visual": {
+            "ikan": 1,
+            "ubah": 2
+          }
+        },
+        {
+          "id": "matematika-1-1-5",
+          "tipe": "pilih",
+          "teks": "Ada 2 ikan. Datang 3 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "5"
+            },
+            {
+              "label": "4"
+            },
+            {
+              "label": "6"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "2 + 3 = 5.",
+          "visual": {
+            "ikan": 2,
+            "ubah": 3
+          }
+        },
+        {
+          "id": "matematika-1-1-6",
+          "tipe": "pilih",
+          "teks": "Ada 3 ikan. Datang 4 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "6"
+            },
+            {
+              "label": "8"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "3 + 4 = 7.",
+          "visual": {
+            "ikan": 3,
+            "ubah": 4
+          }
+        },
+        {
+          "id": "matematika-1-1-7",
+          "tipe": "pilih",
+          "teks": "Ada 4 ikan. Datang 1 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "5"
+            },
+            {
+              "label": "4"
+            },
+            {
+              "label": "6"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "4 + 1 = 5.",
+          "visual": {
+            "ikan": 4,
+            "ubah": 1
+          }
+        },
+        {
+          "id": "matematika-1-1-8",
+          "tipe": "pilih",
+          "teks": "Ada 5 ikan. Datang 2 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "6"
+            },
+            {
+              "label": "8"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "5 + 2 = 7.",
+          "visual": {
+            "ikan": 5,
+            "ubah": 2
+          }
+        },
+        {
+          "id": "matematika-1-1-9",
+          "tipe": "pilih",
+          "teks": "Ada 1 ikan. Datang 3 lagi. Kini ada berapa?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "1 + 3 = 4.",
+          "visual": {
+            "ikan": 1,
+            "ubah": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "matematika-1-2",
+      "nama": "Kurangi",
+      "ikon": "➖",
+      "level": 1,
+      "soal": [
+        {
+          "id": "matematika-1-2-0",
+          "tipe": "pilih",
+          "teks": "Ada 6 ikan. 2 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "6 − 2 = 4.",
+          "visual": {
+            "ikan": 6,
+            "ubah": -2
+          }
+        },
+        {
+          "id": "matematika-1-2-1",
+          "tipe": "pilih",
+          "teks": "Ada 7 ikan. 3 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "7 − 3 = 4.",
+          "visual": {
+            "ikan": 7,
+            "ubah": -3
+          }
+        },
+        {
+          "id": "matematika-1-2-2",
+          "tipe": "pilih",
+          "teks": "Ada 8 ikan. 4 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "8 − 4 = 4.",
+          "visual": {
+            "ikan": 8,
+            "ubah": -4
+          }
+        },
+        {
+          "id": "matematika-1-2-3",
+          "tipe": "pilih",
+          "teks": "Ada 9 ikan. 1 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "8"
+            },
+            {
+              "label": "7"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "9 − 1 = 8.",
+          "visual": {
+            "ikan": 9,
+            "ubah": -1
+          }
+        },
+        {
+          "id": "matematika-1-2-4",
+          "tipe": "pilih",
+          "teks": "Ada 10 ikan. 2 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "8"
+            },
+            {
+              "label": "7"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "10 − 2 = 8.",
+          "visual": {
+            "ikan": 10,
+            "ubah": -2
+          }
+        },
+        {
+          "id": "matematika-1-2-5",
+          "tipe": "pilih",
+          "teks": "Ada 5 ikan. 3 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "2"
+            },
+            {
+              "label": "1"
+            },
+            {
+              "label": "3"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "5 − 3 = 2.",
+          "visual": {
+            "ikan": 5,
+            "ubah": -3
+          }
+        },
+        {
+          "id": "matematika-1-2-6",
+          "tipe": "pilih",
+          "teks": "Ada 6 ikan. 4 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "2"
+            },
+            {
+              "label": "1"
+            },
+            {
+              "label": "3"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "6 − 4 = 2.",
+          "visual": {
+            "ikan": 6,
+            "ubah": -4
+          }
+        },
+        {
+          "id": "matematika-1-2-7",
+          "tipe": "pilih",
+          "teks": "Ada 7 ikan. 1 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "7 − 1 = 6.",
+          "visual": {
+            "ikan": 7,
+            "ubah": -1
+          }
+        },
+        {
+          "id": "matematika-1-2-8",
+          "tipe": "pilih",
+          "teks": "Ada 8 ikan. 2 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "8 − 2 = 6.",
+          "visual": {
+            "ikan": 8,
+            "ubah": -2
+          }
+        },
+        {
+          "id": "matematika-1-2-9",
+          "tipe": "pilih",
+          "teks": "Ada 9 ikan. 3 pergi. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "9 − 3 = 6.",
+          "visual": {
+            "ikan": 9,
+            "ubah": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "matematika-2-3",
+      "nama": "Tambah puluhan",
+      "ikon": "🧮",
+      "level": 2,
+      "soal": [
+        {
+          "id": "matematika-2-3-0",
+          "tipe": "pilih",
+          "teks": "Ada 16 buku cerita dan 10 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "26"
+            },
+            {
+              "label": "28"
+            },
+            {
+              "label": "25"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 0. Hasilnya 26."
+        },
+        {
+          "id": "matematika-2-3-1",
+          "tipe": "pilih",
+          "teks": "Ada 20 buku cerita dan 11 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "31"
+            },
+            {
+              "label": "33"
+            },
+            {
+              "label": "30"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 1. Hasilnya 31."
+        },
+        {
+          "id": "matematika-2-3-2",
+          "tipe": "pilih",
+          "teks": "Ada 24 buku cerita dan 12 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "36"
+            },
+            {
+              "label": "38"
+            },
+            {
+              "label": "35"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 2. Hasilnya 36."
+        },
+        {
+          "id": "matematika-2-3-3",
+          "tipe": "pilih",
+          "teks": "Ada 28 buku cerita dan 13 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "41"
+            },
+            {
+              "label": "43"
+            },
+            {
+              "label": "40"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 3. Hasilnya 41."
+        },
+        {
+          "id": "matematika-2-3-4",
+          "tipe": "pilih",
+          "teks": "Ada 32 buku cerita dan 14 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "46"
+            },
+            {
+              "label": "48"
+            },
+            {
+              "label": "45"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 4. Hasilnya 46."
+        },
+        {
+          "id": "matematika-2-3-5",
+          "tipe": "pilih",
+          "teks": "Ada 36 buku cerita dan 15 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "51"
+            },
+            {
+              "label": "53"
+            },
+            {
+              "label": "50"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 5. Hasilnya 51."
+        },
+        {
+          "id": "matematika-2-3-6",
+          "tipe": "pilih",
+          "teks": "Ada 40 buku cerita dan 16 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "56"
+            },
+            {
+              "label": "58"
+            },
+            {
+              "label": "55"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 6. Hasilnya 56."
+        },
+        {
+          "id": "matematika-2-3-7",
+          "tipe": "pilih",
+          "teks": "Ada 44 buku cerita dan 17 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "61"
+            },
+            {
+              "label": "63"
+            },
+            {
+              "label": "60"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 7. Hasilnya 61."
+        },
+        {
+          "id": "matematika-2-3-8",
+          "tipe": "pilih",
+          "teks": "Ada 48 buku cerita dan 18 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "66"
+            },
+            {
+              "label": "68"
+            },
+            {
+              "label": "65"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 8. Hasilnya 66."
+        },
+        {
+          "id": "matematika-2-3-9",
+          "tipe": "pilih",
+          "teks": "Ada 52 buku cerita dan 19 buku sains. Berapa buku semuanya?",
+          "pilihan": [
+            {
+              "label": "71"
+            },
+            {
+              "label": "73"
+            },
+            {
+              "label": "70"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Tambah 10 dulu, lalu 9. Hasilnya 71."
+        }
+      ]
+    },
+    {
+      "id": "matematika-2-4",
+      "nama": "Kurangi puluhan",
+      "ikon": "🎯",
+      "level": 2,
+      "soal": [
+        {
+          "id": "matematika-2-4-0",
+          "tipe": "pilih",
+          "teks": "Dari 16 tiket, 10 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "8"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 6 + 10 = 16."
+        },
+        {
+          "id": "matematika-2-4-1",
+          "tipe": "pilih",
+          "teks": "Dari 20 tiket, 11 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "9"
+            },
+            {
+              "label": "11"
+            },
+            {
+              "label": "8"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 9 + 11 = 20."
+        },
+        {
+          "id": "matematika-2-4-2",
+          "tipe": "pilih",
+          "teks": "Dari 24 tiket, 12 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "12"
+            },
+            {
+              "label": "14"
+            },
+            {
+              "label": "11"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 12 + 12 = 24."
+        },
+        {
+          "id": "matematika-2-4-3",
+          "tipe": "pilih",
+          "teks": "Dari 28 tiket, 13 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "15"
+            },
+            {
+              "label": "17"
+            },
+            {
+              "label": "14"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 15 + 13 = 28."
+        },
+        {
+          "id": "matematika-2-4-4",
+          "tipe": "pilih",
+          "teks": "Dari 32 tiket, 14 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "18"
+            },
+            {
+              "label": "20"
+            },
+            {
+              "label": "17"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 18 + 14 = 32."
+        },
+        {
+          "id": "matematika-2-4-5",
+          "tipe": "pilih",
+          "teks": "Dari 36 tiket, 15 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "21"
+            },
+            {
+              "label": "23"
+            },
+            {
+              "label": "20"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 21 + 15 = 36."
+        },
+        {
+          "id": "matematika-2-4-6",
+          "tipe": "pilih",
+          "teks": "Dari 40 tiket, 16 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "24"
+            },
+            {
+              "label": "26"
+            },
+            {
+              "label": "23"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 24 + 16 = 40."
+        },
+        {
+          "id": "matematika-2-4-7",
+          "tipe": "pilih",
+          "teks": "Dari 44 tiket, 17 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "27"
+            },
+            {
+              "label": "29"
+            },
+            {
+              "label": "26"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 27 + 17 = 44."
+        },
+        {
+          "id": "matematika-2-4-8",
+          "tipe": "pilih",
+          "teks": "Dari 48 tiket, 18 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "30"
+            },
+            {
+              "label": "32"
+            },
+            {
+              "label": "29"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 30 + 18 = 48."
+        },
+        {
+          "id": "matematika-2-4-9",
+          "tipe": "pilih",
+          "teks": "Dari 52 tiket, 19 sudah terjual. Berapa yang tersisa?",
+          "pilihan": [
+            {
+              "label": "33"
+            },
+            {
+              "label": "35"
+            },
+            {
+              "label": "32"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Cek dengan penjumlahan. 33 + 19 = 52."
+        }
+      ]
+    },
+    {
+      "id": "matematika-2-5",
+      "nama": "Kelompok sama",
+      "ikon": "✖️",
+      "level": 2,
+      "soal": [
+        {
+          "id": "matematika-2-5-0",
+          "tipe": "pilih",
+          "teks": "Ada 3 rak. Tiap rak berisi 2 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "8"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "2 + 2 + 2 = 6."
+        },
+        {
+          "id": "matematika-2-5-1",
+          "tipe": "pilih",
+          "teks": "Ada 4 rak. Tiap rak berisi 3 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "12"
+            },
+            {
+              "label": "14"
+            },
+            {
+              "label": "11"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "3 + 3 + 3 + 3 = 12."
+        },
+        {
+          "id": "matematika-2-5-2",
+          "tipe": "pilih",
+          "teks": "Ada 5 rak. Tiap rak berisi 4 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "20"
+            },
+            {
+              "label": "22"
+            },
+            {
+              "label": "19"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "4 + 4 + 4 + 4 + 4 = 20."
+        },
+        {
+          "id": "matematika-2-5-3",
+          "tipe": "pilih",
+          "teks": "Ada 2 rak. Tiap rak berisi 5 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "10"
+            },
+            {
+              "label": "12"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "5 + 5 = 10."
+        },
+        {
+          "id": "matematika-2-5-4",
+          "tipe": "pilih",
+          "teks": "Ada 3 rak. Tiap rak berisi 6 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "18"
+            },
+            {
+              "label": "20"
+            },
+            {
+              "label": "17"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "6 + 6 + 6 = 18."
+        },
+        {
+          "id": "matematika-2-5-5",
+          "tipe": "pilih",
+          "teks": "Ada 4 rak. Tiap rak berisi 7 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "28"
+            },
+            {
+              "label": "30"
+            },
+            {
+              "label": "27"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "7 + 7 + 7 + 7 = 28."
+        },
+        {
+          "id": "matematika-2-5-6",
+          "tipe": "pilih",
+          "teks": "Ada 5 rak. Tiap rak berisi 8 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "40"
+            },
+            {
+              "label": "42"
+            },
+            {
+              "label": "39"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "8 + 8 + 8 + 8 + 8 = 40."
+        },
+        {
+          "id": "matematika-2-5-7",
+          "tipe": "pilih",
+          "teks": "Ada 2 rak. Tiap rak berisi 9 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "18"
+            },
+            {
+              "label": "20"
+            },
+            {
+              "label": "17"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "9 + 9 = 18."
+        },
+        {
+          "id": "matematika-2-5-8",
+          "tipe": "pilih",
+          "teks": "Ada 3 rak. Tiap rak berisi 10 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "30"
+            },
+            {
+              "label": "32"
+            },
+            {
+              "label": "29"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "10 + 10 + 10 = 30."
+        },
+        {
+          "id": "matematika-2-5-9",
+          "tipe": "pilih",
+          "teks": "Ada 4 rak. Tiap rak berisi 11 buku. Berapa jumlah buku?",
+          "pilihan": [
+            {
+              "label": "44"
+            },
+            {
+              "label": "46"
+            },
+            {
+              "label": "43"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "11 + 11 + 11 + 11 = 44."
+        }
+      ]
+    },
+    {
+      "id": "matematika-2-6",
+      "nama": "Bagi rata",
+      "ikon": "🍱",
+      "level": 2,
+      "soal": [
+        {
+          "id": "matematika-2-6-0",
+          "tipe": "pilih",
+          "teks": "6 jeruk dibagi rata ke 3 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "2"
+            },
+            {
+              "label": "4"
+            },
+            {
+              "label": "1"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "2 × 3 = 6. Jadi tiap keranjang berisi 2 jeruk."
+        },
+        {
+          "id": "matematika-2-6-1",
+          "tipe": "pilih",
+          "teks": "12 jeruk dibagi rata ke 4 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "3"
+            },
+            {
+              "label": "5"
+            },
+            {
+              "label": "2"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "3 × 4 = 12. Jadi tiap keranjang berisi 3 jeruk."
+        },
+        {
+          "id": "matematika-2-6-2",
+          "tipe": "pilih",
+          "teks": "20 jeruk dibagi rata ke 5 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "6"
+            },
+            {
+              "label": "3"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "4 × 5 = 20. Jadi tiap keranjang berisi 4 jeruk."
+        },
+        {
+          "id": "matematika-2-6-3",
+          "tipe": "pilih",
+          "teks": "10 jeruk dibagi rata ke 2 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "5"
+            },
+            {
+              "label": "7"
+            },
+            {
+              "label": "4"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "5 × 2 = 10. Jadi tiap keranjang berisi 5 jeruk."
+        },
+        {
+          "id": "matematika-2-6-4",
+          "tipe": "pilih",
+          "teks": "18 jeruk dibagi rata ke 3 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "6"
+            },
+            {
+              "label": "8"
+            },
+            {
+              "label": "5"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "6 × 3 = 18. Jadi tiap keranjang berisi 6 jeruk."
+        },
+        {
+          "id": "matematika-2-6-5",
+          "tipe": "pilih",
+          "teks": "28 jeruk dibagi rata ke 4 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "9"
+            },
+            {
+              "label": "6"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "7 × 4 = 28. Jadi tiap keranjang berisi 7 jeruk."
+        },
+        {
+          "id": "matematika-2-6-6",
+          "tipe": "pilih",
+          "teks": "40 jeruk dibagi rata ke 5 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "8"
+            },
+            {
+              "label": "10"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "8 × 5 = 40. Jadi tiap keranjang berisi 8 jeruk."
+        },
+        {
+          "id": "matematika-2-6-7",
+          "tipe": "pilih",
+          "teks": "18 jeruk dibagi rata ke 2 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "9"
+            },
+            {
+              "label": "11"
+            },
+            {
+              "label": "8"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "9 × 2 = 18. Jadi tiap keranjang berisi 9 jeruk."
+        },
+        {
+          "id": "matematika-2-6-8",
+          "tipe": "pilih",
+          "teks": "30 jeruk dibagi rata ke 3 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "10"
+            },
+            {
+              "label": "12"
+            },
+            {
+              "label": "9"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "10 × 3 = 30. Jadi tiap keranjang berisi 10 jeruk."
+        },
+        {
+          "id": "matematika-2-6-9",
+          "tipe": "pilih",
+          "teks": "44 jeruk dibagi rata ke 4 keranjang. Berapa isi tiap keranjang?",
+          "pilihan": [
+            {
+              "label": "11"
+            },
+            {
+              "label": "13"
+            },
+            {
+              "label": "10"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "11 × 4 = 44. Jadi tiap keranjang berisi 11 jeruk."
+        }
+      ]
+    },
+    {
+      "id": "matematika-2-7",
+      "nama": "Detektif angka",
+      "ikon": "🔎",
+      "level": 2,
+      "soal": [
+        {
+          "id": "matematika-2-7-0",
+          "tipe": "pilih",
+          "teks": "Siti punya 3 kantong berisi 5 kelereng per kantong. Ia memberi 4 ke adik. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "11"
+            },
+            {
+              "label": "14"
+            },
+            {
+              "label": "19"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "3 × 5 = 15. Setelah diberikan 4, tersisa 11."
+        },
+        {
+          "id": "matematika-2-7-1",
+          "tipe": "pilih",
+          "teks": "Mana yang lebih banyak, 4 kotak isi 6 atau 5 kotak isi 5?",
+          "pilihan": [
+            {
+              "label": "5 kotak"
+            },
+            {
+              "label": "4 kotak"
+            },
+            {
+              "label": "Sama"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "4 × 6 = 24 dan 5 × 5 = 25. Selisihnya satu."
+        },
+        {
+          "id": "matematika-2-7-2",
+          "tipe": "pilih",
+          "teks": "Satu bus mini memuat 6 orang. Berapa bus paling sedikit untuk 14 orang?",
+          "pilihan": [
+            {
+              "label": "3"
+            },
+            {
+              "label": "2"
+            },
+            {
+              "label": "4"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dua bus memuat 12 orang. Dua orang lagi perlu bus ketiga."
+        },
+        {
+          "id": "matematika-2-7-3",
+          "tipe": "pilih",
+          "teks": "Dina menghitung 7 × 4 = 24. Berapa yang harus ditambah agar benar?",
+          "pilihan": [
+            {
+              "label": "4"
+            },
+            {
+              "label": "3"
+            },
+            {
+              "label": "7"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "24 adalah 6 × 4. Tambahkan satu kelompok berisi 4."
+        },
+        {
+          "id": "matematika-2-7-4",
+          "tipe": "pilih",
+          "teks": "Setengah dari 18 roti dibagikan. Lalu 2 roti dimakan. Berapa sisanya?",
+          "pilihan": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "8"
+            },
+            {
+              "label": "11"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Setengah dari 18 adalah 9. Sisanya 9 − 2 = 7."
+        },
+        {
+          "id": "matematika-2-7-5",
+          "tipe": "pilih",
+          "teks": "Berapa angka berikutnya dalam pola 3, 6, 12, 24 jika selalu dikali dua?",
+          "pilihan": [
+            {
+              "label": "48"
+            },
+            {
+              "label": "36"
+            },
+            {
+              "label": "27"
+            }
+          ],
+          "jawaban": 0,
+          "penjelasan": "Dua kali 24 sama dengan 24 + 24 = 48."
+        }
+      ]
+    }
+  ],
+  "koleksi": []
+}

@@ -20,7 +20,8 @@
       "nama": "Matematika",
       "ikon": "🔢",
       "warna": "#1E88E5",
-      "aktif": false
+      "aktif": true,
+      "file": "data/matematika.json"
     },
     {
       "id": "inggris",
@@ -41,7 +42,8 @@
       "nama": "Geografi",
       "ikon": "🗺️",
       "warna": "#00897B",
-      "aktif": false
+      "aktif": true,
+      "file": "data/geografi.json"
     }
   ]
 }
