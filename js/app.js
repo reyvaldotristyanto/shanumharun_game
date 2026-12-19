@@ -258,7 +258,7 @@ function waktuHabis(pid = S.pid) {
 
 /* ---------- Partner dan koleksi ---------- */
 function tahapPartner(bintang,pt=partnerAnak()) {
-  if(pt?.id==="api" && bintang>=300)return 4;
+  if(legenda[pt?.id] && bintang>=300)return 4;
   const t = S.cfg.bintangTahap;
   let k = 0;
   for (let i = 0; i < t.length; i++) if (bintang >= t[i]) k = i;
@@ -348,11 +348,11 @@ function layarProfil() {
   tampil(
     `<header class="judul-app"><h1>${esc(S.cfg.namaAplikasi)}</h1><p>Siapa yang mau belajar hari ini?</p></header>
     <section class="grid-profil">${kartu}</section>
-    <button class="tombol-kecil" id="lihatSurya">✨ Lihat jurus Arunika</button>
+    <button class="tombol-kecil" id="lihatSurya">✨ Galeri 6 legenda</button>
     <button class="tombol-ortu" data-aksi="ortu">⚙️ Menu orang tua (reset, waktu, suara)</button>`,
     "layar-profil",
   );
-  on("#lihatSurya",()=>pentas(true));
+  on("#lihatSurya",galeri);
   on(".kartu-profil", (e, el) => {
     Bunyi.klik();
     S.pid = el.dataset.pid;
@@ -408,7 +408,7 @@ function layarBeranda() {
   if (!pt) return layarPilihPartner(); // partner lama sudah tidak ada di pengaturan
   const tahap = tahapPartner(d.bintang,pt);
   const batas = S.cfg.bintangTahap;
-  const berikut = tahap===3 && pt.id==="api" ? 300 : batas[tahap+1];
+  const berikut = tahap===3 && legenda[pt.id] ? 300 : batas[tahap+1];
   const persen =
     berikut !== undefined
       ? Math.round(
@@ -467,7 +467,7 @@ function layarBeranda() {
   });
   on(".jurus-buka", (e, el) => {
     const j = pt.jurus[+el.dataset.j];
-    if(pt.id==="api"&&j.tahap===4)return pentas();
+    if(legenda[pt.id]&&j.tahap===4)return pentas(false,pt.id);
     const partner = $(".partner-besar");
     partner.classList.remove("loncat");
     void partner.offsetWidth;
@@ -988,7 +988,7 @@ async function layarHasil() {
     const kotakJurus = $("#jurusBaru");
     if (baru && kotakJurus) {
       kotakJurus.hidden = false;
-      if(pt.id==="api"&&baru.tahap===4)pentas();
+      if(legenda[pt.id]&&baru.tahap===4)pentas(false,pt.id);
       kotakJurus.innerHTML = `<span>⚡ Jurus baru</span><b>${esc(baru.nama)}</b><small>${esc(baru.fakta)}</small>`;
       Bunyi.hadiah();
       await Suara.ucap(`Jurus baru! ${baru.nama}! ${baru.fakta}`);
@@ -1266,11 +1266,7 @@ async function init() {
   S.simpan.anak ??= {};
   try {
     S.cfg = await muatJSON("data/pengaturan.json");
-    const api=S.cfg.partner.find(p=>p.id==="api");
-    if(api && !api.nama[4]){
-      api.nama.push("Arunika");
-      api.jurus.push({tahap:4,nama:"Tombak Fajar",fakta:"Rotasi Bumi membuat Matahari tampak terbit di timur."});
-    }
+    temukan();
     S.mapel = (await muatJSON("data/mapel.json")).mapel;
     for (const m of S.mapel) {
       if (!m.aktif || !m.file) continue;
@@ -1291,7 +1287,7 @@ async function init() {
   Suara.init();
   document.title = S.cfg.namaAplikasi;
   layarProfil();
-  if(location.hash==="#arunika")pentas(true);
+  if(location.hash==="#galeri")galeri(); else if(location.hash==="#arunika")pentas(true);
   if (galat.length)
     console.warn(
       "Mapel gagal dimuat:",
@@ -1369,17 +1365,44 @@ function laporan(d,p) {
 
 
 
-const atlasFajar="js/arunika.jpg";
-function rupa(pt,t){
- if(pt.id!=="api"||t!==4)return gambarPartner(pt,t);
- return '<svg class="svg-partner" viewBox="0 0 352 352" role="img" aria-label="Arunika" style="border-radius:24%;overflow:hidden"><image href="'+atlasFajar+'" width="1448" height="1086" x="-5" y="-5"/></svg>';
+const legenda={
+ api:['Arunika','Tombak Fajar','255,174,28','Cahaya berkumpul di ujung tombak…','Tombak Fajar, tembus kegelapan!','Bumi berputar ke timur sehingga Matahari tampak terbit di timur.'],
+ air:['Baruna','Trisula Pasang','35,186,255','Baruna memanggil ombak dari laut dalam…','Trisula Pasang, buka jalur pulang!','Tarikan gravitasi Bulan dan Matahari menyebabkan pasang surut laut.'],
+ alam:['Wanajati','Palu Akar Bumi','94,255,95','Palu giok menyerap energi rimba…','Akar Bumi, lindungi hutan!','Akar membantu menahan tanah agar tidak mudah terkikis oleh air.'],
+ listrik:['Bajra','Cakar Halilintar','56,153,255','Listrik mengalir ke dua cakar Bajra…','Cakar Halilintar, belah badai!','Kilat terlihat sebelum guntur terdengar karena cahaya lebih cepat daripada bunyi.'],
+ bayang:['Niskala','Sabit Gerhana','195,88,255','Cahaya bulan membentuk bilah ungu…','Sabit Gerhana, singkap kabut malam!','Saat gerhana Bulan, Bumi berada di antara Matahari dan Bulan.'],
+ langit:['Bayu','Panah Angkasa','77,235,255','Angin berpusar di tali busur Bayu…','Panah Angkasa, buka jalan di awan!','Angin adalah udara yang bergerak. Perbedaan tekanan udara dapat membuat angin bertiup.']
+};
+const baris=id=>Object.keys(legenda).indexOf(id)-1;
+const atlas=id=>id==='api'?'js/arunika.jpg':'js/pose'+baris(id)+'.jpg';
+function temukan(){
+ S.cfg.partner.push({id:'langit',telur:'Telur Awan',warna:'#008caf',warnaGelap:'#125281',petunjuk:'Ada kepakan sayap kecil di balik awan.',nama:['Telur Awan','Kapas','Elang Perak','Rajawali Awan'],jurus:[
+ {tahap:1,nama:'Hembusan Kapas',fakta:'Udara yang bergerak bisa mendorong bulu.'},
+ {tahap:2,nama:'Sayap Perak',fakta:'Sayap burung membantu menghasilkan gaya angkat.'},
+ {tahap:3,nama:'Pusaran Awan',fakta:'Awan tersusun dari titik air kecil atau kristal es.'}]});
+ for(const p of S.cfg.partner){
+ const a=legenda[p.id];if(!a)continue;
+ p.nama[4]=a[0];p.jurus.push({tahap:4,nama:a[1],fakta:a[5]});
+ }
 }
-function pentas(preview=false){
+function rupa(pt,t){
+ if(!legenda[pt.id]||pt.id==='api'&&t!==4)return gambarPartner(pt,t);
+ const last=t===4,n=last?362:280,x=last?0:t*n,y=last?0:baris(pt.id)*n;
+ return '<svg class="svg-partner" viewBox="0 0 '+(n-10)+' '+(n-10)+'" role="img" aria-label="'+esc(pt.nama[t])+'" style="border-radius:20%;overflow:hidden"><image href="'+(last?atlas(pt.id):'js/evo.jpg')+'" preserveAspectRatio="none" width="'+(last?1448:1122)+'" height="'+(last?1086:1402)+'" x="'+(-5-x)+'" y="'+(-5-y)+'"/></svg>';
+}
+function galeri(){
+ const prev=S.kembali;
+ tampil('<section style="background:#10142b;border-radius:24px;color:white;padding:16px;text-align:center"><button class="tombol-kecil" id="pulang">← Kembali</button><h2 style="color:#ffdb91;margin:16px">Galeri Legenda</h2><p>Ketuk jurus untuk menonton. Bintangmu tetap sama.</p>'+S.cfg.partner.map(p=>'<article style="margin:14px auto;padding:14px 8px;background:#212949;border-radius:16px;max-width:580px"><h3 style="color:white">'+p.nama[4]+'</h3><div style="display:flex;gap:4px;margin:12px auto">'+p.nama.map((n,i)=>'<div style="width:20%;min-width:0;font-size:11px;color:#fff;overflow-wrap:anywhere">'+rupa(p,i)+'<br>'+esc(n)+'<br><b style="color:#ffcf75">★ '+[0,3,40,120,300][i]+'</b></div>').join('')+'</div><button data-film="'+p.id+'" class="tombol-kecil">▶ '+legenda[p.id][1]+'</button></article>').join('')+'</section>');
+ S.kembali=layarProfil;on('#pulang',layarProfil);on('[data-film]',(e,b)=>pentas(true,b.dataset.film));
+}
+
+function pentas(preview=false,element='api'){
+ const [nama,jurus,rgb,siap,aksi,fakta]=legenda[element];
  if(document.querySelector('#fajar'))return;
  const box=document.createElement('dialog');
  box.id='fajar';
  box.style.cssText='width:min(94vw,510px);max-height:96dvh;margin:auto;padding:0;border:1px solid #bc7838;border-radius:22px;text-align:center;background:#100e22;color:#fff2cc;box-shadow:0 0 0 120vmax #070519eb';
- box.innerHTML='<div style="padding:13px 0 9px;letter-spacing:3px;font:bold 11px sans-serif;color:#ffd487">'+(preview?'PRATINJAU':'JURUS BARU')+' · ARUNIKA</div><canvas width="720" height="720" style="display:block;width:min(100%,60dvh);margin:auto" aria-label="Arunika mengayunkan Tombak Fajar"></canvas><p style="color:white;margin:9px auto;max-width:38ch;min-height:2.6em;padding:0 12px;font:16px/1.3 sans-serif">Memuat Arunika…</p><button class="tombol-kecil">Ulangi</button> <button class="tombol-kecil">Tutup</button><div style="height:14px"></div>';
+ box.innerHTML='<div style="padding:13px 0 9px;letter-spacing:3px;font:bold 11px sans-serif;color:#ffd487">'+(preview?'PRATINJAU':'JURUS BARU')+' · ' +nama.toUpperCase()+'</div><canvas width="720" height="720" style="display:block;width:min(100%,60dvh);margin:auto" aria-label="'+nama+' menggunakan '+jurus+'"></canvas><p style="color:white;margin:9px auto;max-width:38ch;min-height:2.6em;padding:0 12px;font:16px/1.3 sans-serif">Memuat '+nama+'…</p><button class="tombol-kecil">Ulangi</button> <button class="tombol-kecil">Tutup</button><div style="height:14px"></div>';
  document.body.append(box);box.showModal();
  const c=box.querySelector('canvas').getContext('2d'),caption=box.querySelector('p'),pic=new Image(),prev=S.kembali;
  let id;
@@ -1387,17 +1410,17 @@ function pentas(preview=false){
  S.kembali=close;box.oncancel=close;
  const buttons=box.querySelectorAll('button');
  buttons[0].onclick=play;buttons[1].onclick=close;
- pic.onload=play;pic.onerror=()=>caption.textContent="Gambar belum termuat. Buka lagi saat terhubung internet.";pic.src=atlasFajar;
+ pic.onload=play;pic.onerror=()=>caption.textContent="Gambar belum termuat. Buka lagi saat terhubung internet.";pic.src=atlas(element);
  function play(){
  if(!pic.naturalWidth||!box.isConnected)return;
  cancelAnimationFrame(id);
  const start=performance.now(),simple=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const times=[0,.72,.85,.98,1.34,1.46,1.82,2.59,2.68,2.78,3.48,3.86];
- const tips=[[325,55],[308,97],[299,161],[310,210],[326,43],[302,25],[267,30],[330,184],[318,168],[285,163],[305,165],[308,92]];
+ const tips=({air:[[310,70],[310,100],[300,110],[300,231],[300,80],[298,64],[285,86],[300,132],[310,130],[300,150],[290,155],[301,60]],alam:[[200,132],[180,148],[200,170],[244,200],[105,89],[90,82],[110,67],[277,244],[287,294],[302,289],[188,203],[203,110]],listrik:[[97,230],[105,215],[133,197],[138,187],[88,95],[85,92],[101,90],[280,190],[300,185],[300,179],[180,210],[101,218]],bayang:[[270,245],[270,241],[270,232],[265,200],[149,90],[110,88],[142,68],[280,160],[302,176],[300,166],[260,248],[270,240]],langit:Array(12).fill([275,148])})[element]||[[325,55],[308,97],[299,161],[310,210],[326,43],[302,25],[267,30],[330,184],[318,168],[285,163],[305,165],[308,92]];
  function light(x,y,r,a){
  if(a<=0)return;
  const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,'rgba(255,255,220,'+a+')');g.addColorStop(.27,'rgba(255,174,28,'+a*.72+')');g.addColorStop(1,'rgba(255,60,0,0)');
+ g.addColorStop(0,'rgba(255,255,220,'+a+')');g.addColorStop(.27,'rgba('+rgb+','+a*.72+')');g.addColorStop(1,'rgba(255,60,0,0)');
  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
  }
  function frame(now){
@@ -1416,16 +1439,16 @@ function pentas(preview=false){
  const py=745-((j*97+t*(50+j%7*14))%790);
  light((j*193+24*Math.sin(j+t*2))%720,py,3+j%6,.64);
  if(hit>0){
- c.fillStyle='rgba(255,190,88,'+hit*.48+')';
+ c.fillStyle='rgba('+rgb+','+hit*.48+')';
  c.fillRect((j*73+t*1800)%980-200,j*67%720,50+j*2,1+j%3);
  }
  }
  light(715,330,370,hit*.78);c.restore();
  const end=ease(3.85,5.1);
- c.fillStyle='rgba(255,143,42,'+end*.13+')';c.fillRect(0,0,720,720);
+ c.fillStyle='rgba('+rgb+','+end*.13+')';c.fillRect(0,0,720,720);
  const shade=c.createLinearGradient(0,540,0,720);shade.addColorStop(0,'transparent');shade.addColorStop(1,'#100e22');c.fillStyle=shade;c.fillRect(0,540,720,180);
- c.fillStyle='#fff0bc';c.textAlign='center';c.font='italic bold 54px Georgia';c.fillText('Tombak Fajar',360,680);
- const text=t<1.34?'Bintang belajarmu membangunkan Arunika.':t<2.59?'Cahaya berkumpul di ujung tombak…':t<3.86?'Tombak Fajar, tembus kegelapan!':'Di Bumi, Matahari tampak terbit di timur karena Bumi berputar ke arah timur.';
+ c.fillStyle='#fff0bc';c.textAlign='center';c.font='italic bold 54px Georgia';c.fillText(jurus,360,680);
+ const text=t<1.34?'Bintang belajarmu membangunkan '+nama+'.':t<2.59?siap:t<3.86?aksi:fakta;
  if(caption.textContent!==text)caption.textContent=text;
  if(t<5.4)id=requestAnimationFrame(frame);
  }
