@@ -1,7 +1,7 @@
 /* Service worker: menyimpan aplikasi di perangkat supaya bisa dipakai offline.
    Setiap kali mengubah kode (js, css, html), naikkan angka VERSI agar perangkat mengambil versi baru.
    File data (.json) selalu dicoba ambil dari internet dulu, lalu memakai salinan offline jika gagal. */
-const VERSI = "jelajah-ilmu-v9";
+const VERSI = "jelajah-ilmu-v10";
 const ASET = [
   "./",
   "index.html",
@@ -10,6 +10,13 @@ const ASET = [
   "js/partner.js",
   "js/app.js",
   "js/arunika.jpg",
+  "js/evo.jpg",
+  "js/pose0.jpg",
+  "js/pose1.jpg",
+  "js/pose2.jpg",
+  "js/pose3.jpg",
+  "js/pose4.jpg",
+
   "manifest.webmanifest",
   "data/pengaturan.json",
   "data/mapel.json",
