@@ -51,12 +51,13 @@ const tunda = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Tampilkan gambar: emoji atau file gambar (svg/png/jpg/webp). */
 function gbr(g, kelas = "") {
   if (!g) return "";
-  if (/\.(svg|png|jpe?g|webp|gif)$/i.test(g))
+  if (g.startsWith("data:image/svg+xml;base64,") || /\.(svg|png|jpe?g|webp|gif)$/i.test(g))
     return `<img class="gbr ${kelas}" src="${esc(g)}" alt="" draggable="false">`;
   return `<span class="gbr emoji ${kelas}">${esc(g)}</span>`;
 }
 
 function tampil(html, kelas = "") {
+  Suara.diam();
   const a = app();
   a.className = kelas;
   a.innerHTML = html;
@@ -133,7 +134,8 @@ const Suara = {
   },
   ucap(teks, opsi = {}) {
     return new Promise((selesai) => {
-      if (!this.ada) return selesai();
+      if (!this.ada || !(S.pid === "harun" && opsi.manual || !S.pid && opsi.rate)) return selesai();
+      const token=this.token=Symbol();
       const t = this.bersih(teks);
       if (!t) return selesai();
       speechSynthesis.cancel();
@@ -147,6 +149,7 @@ const Suara = {
       };
       const cadangan = setTimeout(akhiri, 1500 + t.length * 110);
       setTimeout(() => {
+        if(token!==this.token) return akhiri();
         const u = new SpeechSynthesisUtterance(t);
         u.lang = this.voice?.lang || "id-ID";
         if (this.voice) u.voice = this.voice;
@@ -159,6 +162,7 @@ const Suara = {
     });
   },
   diam() {
+    this.token=null;
     if (this.ada) speechSynthesis.cancel();
   },
 };
@@ -371,7 +375,7 @@ function layarPilihPartner(dipilih = null) {
   tampil(`${atas()}
     <h2 class="judul-layar">${esc(p.nama)}, pilih telur partnermu!</h2>
     <section class="grid-telur">${telur}</section>
-    ${dipilih ? '<button class="tombol-besar hijau" data-aksi="konfirmasi">Aku pilih telur ini! ✨</button>' : '<p class="petunjuk-teks">Ketuk telur untuk mendengar isinya.</p>'}`);
+    ${dipilih ? '<p class="petunjuk-teks">'+esc(S.cfg.partner.find(x=>x.id===dipilih).petunjuk)+'</p><button class="tombol-besar hijau" data-aksi="konfirmasi">Aku pilih telur ini! ✨</button>' : '<p class="petunjuk-teks">Ketuk telur untuk melihat petunjuk.</p>'}`);
   ikatAtas(layarProfil);
   on(".kartu-telur", (e, el) => {
     Bunyi.klik();
@@ -424,6 +428,7 @@ function layarBeranda() {
       <div class="bar"><div style="width:${Math.max(4, persen)}%"></div></div>
       <p class="teks-prog">${esc(teks)}</p>
     </section>
+    ${petualangan(d)}
     ${daftarJurusHTML(pt, tahap)}
     <section class="menu-utama">
       <button class="tombol-besar hijau" data-aksi="belajar">📚 Belajar</button>
@@ -432,6 +437,7 @@ function layarBeranda() {
     "layar-beranda",
   );
   ikatAtas(layarProfil);
+  on("[data-misi]",(e,b)=>waktuHabis()?layarIstirahat():mulaiRonde(b.dataset.misi,b.dataset.topik));
   on("[data-aksi=partner]", (e, el) => {
     el.classList.remove("loncat");
     void el.offsetWidth;
@@ -463,7 +469,10 @@ function layarBeranda() {
     void partner.offsetWidth;
     partner.classList.add("loncat");
     Bunyi.hadiah();
-    Suara.ucap(`${j.nama}! ${j.fakta}`);
+    partner.style.setProperty("--aura", pt.warna);
+    partner.classList.remove("pancar");
+    void partner.offsetWidth;
+    partner.classList.add("pancar");
   });
   on(".jurus-kunci", (e, el) => {
     Suara.ucap(
@@ -488,7 +497,7 @@ function daftarJurusHTML(pt, tahap) {
 
 /* ---------- Layar: pilih mata pelajaran ---------- */
 function layarMapel() {
-  const kartu = S.mapel
+  const kartu = S.mapel.filter(m=>m.aktif && aktifUntuk(m.id))
     .map(
       (
         m,
@@ -561,6 +570,7 @@ function mulaiRonde(mid, tid) {
     mid,
     tid,
     soal: acak(urut.slice(0, n)),
+    tepat:0,
     i: 0,
     bintang: 0,
     bintangAwal: d.bintang,
@@ -586,9 +596,9 @@ function tampilSoal() {
     `<nav class="atas">
       <button class="tombol-ikon" data-aksi="keluar" aria-label="Keluar">✖️</button>
       <div class="titik">${titik}</div>
-      <button class="tombol-ikon" data-aksi="ulang" aria-label="Dengar lagi">🔊</button>
+      ${S.pid==="harun" && Suara.ada ? '<button class="baca" data-aksi="ulang" aria-label="Bacakan soal">🔊 Baca</button>' : '<span></span>'}
     </nav>
-    <div class="soal-teks">${s.gambar ? gbr(s.gambar, "gambar-soal") : ""}<p>${esc(s.teks)}</p></div>
+    <div class="soal-teks">${s.gambar ? gbr(s.gambar, "gambar-soal") : ""}<p>${esc(s.teks)}</p></div>${visualSoal(s.visual)}
     <div id="area" class="area tipe-${esc(s.tipe)}"></div>
     <div id="umpan" class="umpan"></div>`,
     "layar-soal",
@@ -599,7 +609,7 @@ function tampilSoal() {
     layarTopik(r.mid);
   });
   on("[data-aksi=ulang]", () =>
-    Suara.ucap(`${s.ucap || s.teks} ${r.ucapTambahan}`),
+    Suara.ucap(`${s.ucap || s.teks} ${r.ucapTambahan}`,{manual:true}),
   );
   const fn = RENDER[s.tipe];
   if (!fn) {
@@ -609,7 +619,7 @@ function tampilSoal() {
     return;
   }
   fn(s, $("#area"));
-  Suara.ucap(`${s.ucap || s.teks} ${r.ucapTambahan}`);
+
 }
 
 function perluBantuan() {
@@ -644,6 +654,7 @@ async function selesaiSoal(pesan) {
   else rec.salah++;
   rec.akhir = Date.now();
   if (pertama) {
+    r.tepat++;
     r.bintang++;
     d.bintang++;
   }
@@ -654,8 +665,10 @@ async function selesaiSoal(pesan) {
   const umpan = $("#umpan");
   umpan.innerHTML = `<div class="kotak-umpan ${pertama ? "bagus" : "oke"}">
       <div class="pujian">${pertama ? "⭐ " : ""}${esc(judul)}</div>
+      ${S.pid==="harun" && Suara.ada && s.penjelasan ? '<button class="baca" data-bantu>🔊 Bacakan alasan</button>':''}
       ${s.penjelasan ? `<p>${esc(s.penjelasan)}</p>` : ""}
       <button class="tombol-besar hijau" data-aksi="lanjut">Lanjut ➜</button></div>`;
+  on("[data-bantu]",()=>Suara.ucap(s.penjelasan,{manual:true}),umpan);
   requestAnimationFrame(() => umpan.classList.add("tampil"));
   on(
     "[data-aksi=lanjut]",
@@ -687,14 +700,14 @@ RENDER.pilih = function (s, area) {
   area.innerHTML = `<div class="grid-pilihan ${bergambar ? "bergambar" : "teks"}">${opsi
     .map(
       (o, i) => `
-    <button class="pilihan" data-i="${i}">${o.gambar ? gbr(o.gambar) : ""}${o.label ? `<span class="label">${esc(o.label)}</span><span class="dengar" aria-label="Dengar">🔊</span>` : ""}</button>`,
+    <button class="pilihan" data-i="${i}">${o.gambar ? gbr(o.gambar) : ""}${o.label ? `<span class="label">${esc(o.label)}</span>${S.pid==="harun" && Suara.ada ? '<span class="dengar" aria-label="Dengar">🔊</span>':""}` : ""}</button>`,
     )
     .join("")}</div>`;
   area.querySelectorAll(".pilihan").forEach((b) =>
     b.addEventListener("click", (e) => {
       const o = opsi[+b.dataset.i];
       if (e.target.closest(".dengar")) {
-        Suara.ucap(o.label);
+        Suara.ucap(o.label,{manual:true});
         return;
       }
       if (S.ronde.selesai || b.classList.contains("salah")) return;
@@ -895,6 +908,7 @@ async function layarHasil() {
   d.ronde++;
   const tahapLama = tahapPartner(r.bintangAwal);
   const tahapBaru = tahapPartner(d.bintang);
+  catatRonde(d,r);
   const kartu = beriKartu();
   simpan();
   const habis = waktuHabis();
@@ -902,6 +916,7 @@ async function layarHasil() {
   tampil(
     `<section class="hasil">
       <h2>Ronde selesai!</h2>
+      <p>${r.tepat} dari ${r.soal.length} tepat di percobaan pertama · Misi ${Math.min(3,d.harian.topik.length)}/3</p>
       <div class="bintang-hasil">+${r.bintang} ⭐</div>
       <div class="partner-hasil" id="partnerHasil">${gambarPartner(pt, tahapLama)}</div>
       <div class="nama-partner" id="namaPartner">${esc(pt.nama[tahapLama])}</div>
@@ -1113,8 +1128,9 @@ function layarOrtu(pesan = "") {
         <button class="tombol-kecil" data-aksi="bonus" data-pid="${p.id}">+10 menit hari ini</button>
         <button class="tombol-kecil bahaya" data-aksi="reset" data-pid="${p.id}">Reset progres</button>
       </div>
-      <label>Kecepatan suara: <b id="kec-${p.id}">${kec.toFixed(2)}</b>
-        <input type="range" min="0.6" max="1.3" step="0.05" value="${kec}" data-aksi="kecepatan" data-pid="${p.id}"></label>
+      ${laporan(d,p)}
+      ${p.id==="harun"?`      <label>Kecepatan bantuan baca: <b id="kec-${p.id}">${kec.toFixed(2)}</b>
+        <input type="range" min="0.6" max="1.3" step="0.05" value="${kec}" data-aksi="kecepatan" data-pid="${p.id}"></label>`:"<p>Membaca mandiri tanpa narasi.</p>"}
       <table><thead><tr><th>Topik</th><th>Dikuasai</th><th>Salah</th></tr></thead><tbody>${topik}</tbody></table>
     </div>`;
     })
@@ -1145,6 +1161,15 @@ function layarOrtu(pesan = "") {
     "layar-ortu",
   );
   S.kembali = layarProfil;
+  document.querySelectorAll("[data-anak]").forEach(el=>el.onchange=()=>{
+    const d=dataAnak(el.dataset.anak);
+    const jeda=new Set(d.jeda||[]);
+    if(el.checked) jeda.delete(el.dataset.mapel); else jeda.add(el.dataset.mapel);
+    if(Object.keys(S.konten).every(k=>jeda.has(k))){
+      el.checked=true; window.alert("Pilih minimal satu pelajaran."); return;
+    }
+    d.jeda=[...jeda]; simpan();
+  });
 
   on("[data-aksi=keluar]", () => layarProfil());
   on("[data-aksi=bonus]", (e, el) => {
@@ -1284,3 +1309,51 @@ async function init() {
 }
 
 init();
+
+// Alat bantu visual. Semua gambar dibuat di perangkat.
+function visualSoal(v) {
+  if (!v) return "";
+  let isi;
+  if (v.apel) isi='<div class="buah">'+'<span>🍎</span>'.repeat(v.apel)+'</div>';
+  if (v.ikan) isi='🐟'.repeat(v.ikan+Math.min(0,v.ubah))+
+    (v.ubah>0?' <b>+</b> ':' ')+'<span class="'+(v.ubah<0?'pergi':'baru')+'">'+'🐟'.repeat(Math.abs(v.ubah))+'</span>';
+  if (v.flag) isi='<div role="img" aria-label="Bendera" class="flag '+esc(v.flag)+'"></div>';
+  if (v.grid) isi=(v.level===2?'<small>↑ Utara · Timur →</small>':'')+
+    '<div class="kota">'+v.grid.map((n,i)=>'<div class="'+(v.start===i?'mulai':'')+'">'+
+    ['🏫','🏠','🏪','🌳','💧','🌻','🚉','🛍️','🏛️'][i]+'<small>'+esc(n)+'</small></div>').join('')+'</div>';
+  if (v.nusantara) isi='<small>↑ Utara · Skema letak pulau, tanpa skala</small><div class="pulau"><span>Sumatra</span><span>Kalimantan</span><span>Sulawesi</span><span>Maluku</span><span>Papua</span><span>Jawa</span><span>Bali</span></div>';
+  return '<div class="alat">'+isi+'</div>';
+}
+
+function aktifUntuk(mid,pid=S.pid) {
+  return !dataAnak(pid).jeda?.includes(mid);
+}
+function catatRonde(d,r) {
+  const tanggal=hariIni();
+  if(d.harian?.tanggal!==tanggal) d.harian={tanggal,topik:[]};
+  if(!d.harian.topik.includes(r.tid)) d.harian.topik.push(r.tid);
+  d.riwayat=[{tanggal,tid:r.tid,tepat:r.tepat,total:r.soal.length},...(d.riwayat||[])].slice(0,30);
+}
+function petualangan(d) {
+  const sudah=d.harian?.tanggal===hariIni()?d.harian.topik:[];
+  const daftar=Object.values(S.konten).filter(k=>aktifUntuk(k.id))
+    .map(k=>({k,ts:k.topik.filter(t=>profil().level.includes(t.level)&&!sudah.includes(t.id))}))
+    .filter(x=>x.ts.length);
+  const n=sudah.length;
+  if(n>=3||!daftar.length) return '<p class="misi">🏆 Misi selesai! Tiga topik hari ini.</p>';
+  const {k,ts}=daftar[(new Date().getDay()+n)%daftar.length];
+  const t=ts.sort((a,b)=>penguasaan(a)-penguasaan(b))[0];
+  return '<button class="misi" data-misi="'+esc(k.id)+'" data-topik="'+esc(t.id)+'"><small>JEJAK HARI INI · '+n+'/3 '+['🌱','⛺','🏔️'][n]+'</small><b>'+esc(k.ikon)+' '+esc(t.nama)+' →</b><small>Selesaikan 3 topik berbeda</small></button>';
+}
+function laporan(d,p) {
+  const mapel=Object.values(S.konten);
+  const topik=mapel.flatMap(k=>k.topik);
+  const riwayat=(d.riwayat||[]).slice(0,5);
+  const baris=riwayat.map(x=>'<li>'+esc(x.tanggal)+' · '+esc(topik.find(t=>t.id===x.tid)?.nama||'Latihan')+' · '+Number(x.tepat)+'/'+Number(x.total)+'</li>').join('');
+  const fokus=riwayat.filter(x=>x.tepat<x.total).sort((a,b)=>a.tepat/a.total-b.tepat/b.total)[0];
+  return '<details><summary>Latihan terakhir & materi</summary><p>Benar pada percobaan pertama (5 ronde terakhir)</p><ul>'+baris+'</ul>'+
+    (!baris?'<p>Belum ada ronde sejak pembaruan.</p>':fokus?'<p>Coba ulang bersama: '+esc(topik.find(t=>t.id===fokus.tid)?.nama||'')+'</p>':'<p>Semua tepat. Coba topik baru!</p>')+
+    '<p>Pelajaran yang ditampilkan</p>'+mapel.map(k=>'<label><input type="checkbox" data-anak="'+p.id+'" data-mapel="'+k.id+'" '+(aktifUntuk(k.id,p.id)?'checked':'')+'> '+esc(k.nama)+'</label>').join('')+'</details>';
+}
+
+
