@@ -1,7 +1,7 @@
 /* Service worker: menyimpan aplikasi di perangkat supaya bisa dipakai offline.
    Setiap kali mengubah kode (js, css, html), naikkan angka VERSI agar perangkat mengambil versi baru.
    File data (.json) selalu dicoba ambil dari internet dulu, lalu memakai salinan offline jika gagal. */
-const VERSI = "jelajah-ilmu-v4";
+const VERSI = "jelajah-ilmu-v5";
 const ASET = [
   "./",
   "index.html",
@@ -12,6 +12,8 @@ const ASET = [
   "data/pengaturan.json",
   "data/mapel.json",
   "data/biologi.json",
+  "data/geografi.json",
+  "data/matematika.json",
   "img/kepompong.svg",
   "img/berudu.svg",
   "img/katak-muda.svg",
@@ -57,7 +59,7 @@ self.addEventListener("activate", (e) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k !== VERSI).map((k) => caches.delete(k)),
+          keys.filter((k) => k.startsWith("jelajah-ilmu-") && k !== VERSI).map((k) => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),
@@ -117,3 +119,4 @@ self.addEventListener("fetch", (e) => {
     ),
   );
 });
+
